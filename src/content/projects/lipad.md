@@ -10,6 +10,7 @@ screens:
   - { image: ../../assets/projects/lipad-trip.png, caption: 'Trips that fit a ₱30,000 budget: round-trip flights, daily costs, dates and weather' }
   - { image: ../../assets/projects/lipad-book.png, caption: 'Book on the airline, Trip.com or Aviasales; Lipad never takes payment' }
   - { image: ../../assets/projects/lipad-calendar.png, caption: 'Price calendar: the cheapest fare for each day of the month' }
+  - { image: ../../assets/projects/lipad-phone.png, device: phone, caption: 'On a phone: flight search and the budget trip planner', bar: '#0c4a6e', barText: light }
 tagline: Cheap flights from the Philippines, and trips that fit your budget
 summary: Lipad ("to fly" in Filipino) is a flight search and price-compare site in the spirit of Skyscanner, built only on free public APIs. On top of the search is a trip budget planner. You give it your budget, dates, who's going and where you fly from, and it ranks destinations by how much money you'd have left, with round-trip flights, daily spending, the weather for those dates and the exchange rate.
 year: 2026

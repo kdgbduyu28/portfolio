@@ -10,6 +10,7 @@ screens:
   - { image: ../../assets/projects/kita-exceptions.png, caption: 'Exceptions found by reconciliation: a short payout, a fee charged twice, a return with no refund' }
   - { image: ../../assets/projects/kita-taxes.png, caption: 'Taxes: RR 16-2023 withholding per platform and quarter, checked against the BIR 2307s on file' }
   - { image: ../../assets/projects/kita-forecast.png, caption: 'A 13-week payout forecast and a borrowing capacity with every line of the formula shown' }
+  - { image: ../../assets/projects/kita-phone.png, device: phone, caption: 'On a phone: the same overview, laid out for one hand', bar: '#ffffff', barText: dark }
 tagline: Where a Philippine online seller's money went, across Shopee, Lazada, TikTok and their own store, with an AI copilot that has to show its sources
 summary: Kita ("earnings" in Filipino) gives an online seller one honest view of their money. It reconciles Shopee, Lazada and TikTok Shop reports, payment gateways and bank deposits into one ledger, flags short payouts, double-charged fees and missing refunds, checks the 1% withholding tax against BIR Form 2307s, forecasts the next 13 weeks of cash and shares a report with a lender. On top sits an AI copilot that answers questions like "why was my Lazada payout lower?" from the ledger, and the AI around it (report column mapping, 2307 reading, product matching) is built so code, not the model, decides what's true. All demo data is synthetic.
 year: 2026

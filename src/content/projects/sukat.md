@@ -10,6 +10,7 @@ screens:
   - { image: ../../assets/projects/sukat-brand.png, caption: 'A brand page: funnel and NPS by month, with significant changes ringed' }
   - { image: ../../assets/projects/sukat-compare.png, caption: 'Compare two groups: every brand side by side, real differences flagged' }
   - { image: ../../assets/projects/sukat-api.png, caption: 'The Django REST Framework API, documented with OpenAPI and Swagger UI' }
+  - { image: ../../assets/projects/sukat-phone.png, device: phone, caption: 'On a phone: filters, movers and NPS by month, in dark mode', bar: '#09090b', barText: light }
 tagline: Survey insights for UK car buyers, from a Django REST API that stays fast on millions of rows
 summary: Sukat ("measure" in Filipino) turns a large table of survey answers into dashboards people can filter and share. You can follow brand funnels and NPS month by month, weight results to the UK population, compare groups, build crosstabs, read and search what people wrote, and get findings written out in plain English. It shows which changes are real and which are noise. A Django REST Framework API over Postgres does the work, reading pre-aggregated summary tables so dashboards answer in milliseconds instead of scanning ten million ratings. All data is generated.
 year: 2026

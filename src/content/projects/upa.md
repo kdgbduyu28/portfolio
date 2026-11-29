@@ -10,6 +10,7 @@ screens:
   - { image: ../../assets/projects/upa-market.png, caption: 'Merkado: median rents, yield and trends from daily scraped listings' }
   - { image: ../../assets/projects/upa-stay.png, caption: 'A stay with its live availability calendar and night-by-night price' }
   - { image: ../../assets/projects/upa-hood.png, caption: 'Under the hood: the SQL behind each feature, some runnable live' }
+  - { image: ../../assets/projects/upa-phone.png, device: phone, caption: 'On a phone: stay search and the 1-bedroom rent market', bar: '#1c1918', barText: light }
 tagline: What rent really costs in the Philippines, and stays you can book, with PostgreSQL doing the hard parts
 summary: Upa ("rent" in Filipino) is a PostgreSQL showcase. One half is market data. A polite daily scraper collects thousands of public rental and sale listings, and Postgres turns them into medians, neighbourhood breakdowns, gross yields and an "Is this rent fair?" check. The other half is a booking site with demo hosts and stays. The database itself rules out double bookings, decides who sees which bookings and finds stays by typo-tolerant text and distance.
 year: 2026
