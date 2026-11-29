@@ -40,8 +40,9 @@ const actions = [
 const [primary, ...secondary] = actions;
 const firstPhone = data.screens.findIndex((s) => deviceOf(project, s) === 'phone');
 
+const people = team.map((m) => m.name).join(', ') || SITE.name;
 const info = [
-  ['Developer', team.map((m) => m.name).join(', ') || SITE.name],
+  ...(data.credit ? [['Created by', data.credit.name], ['Contributor', people]] : [['Developer', people]]),
   ['Role', data.role],
   ['Category', data.category],
   ['Platforms', data.platforms.join(', ')],
@@ -68,7 +69,25 @@ const info = [
           <div class="min-w-0 flex-1">
             <h1 class="h-display text-4xl leading-[1.05] sm:text-5xl">{data.title}</h1>
             <p class="mt-2 max-w-2xl text-lg text-muted">{data.tagline}</p>
-            <p class="mt-2 text-sm font-medium text-accent">{SITE.fullName}</p>
+            <p class="mt-2 text-sm font-medium text-accent">
+              {
+                data.credit ? (
+                  <>
+                    Contribution to{' '}
+                    {data.credit.url ? (
+                      <a href={data.credit.url} target="_blank" rel="noopener" class="underline underline-offset-2">
+                        {data.credit.name}
+                      </a>
+                    ) : (
+                      data.credit.name
+                    )}
+                    ’s project
+                  </>
+                ) : (
+                  SITE.fullName
+                )
+              }
+            </p>
           </div>
         </div>
         <div class="mt-6 flex flex-wrap items-center gap-3">

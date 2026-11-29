@@ -14,7 +14,7 @@ tagline: One library, one set of playlists and one queue for Spotify, YouTube Mu
 summary: Kanta is a music hub for Android. It doesn't sign in to any music service or stream anything itself. Instead it controls the music apps already on the phone through Android's media controls, the same system the lock screen uses, so you keep full songs and background playback. Music files on the phone play in Kanta's own player, with a real equalizer, crossfade and lossless output.
 year: 2026
 status: In progress
-order: 9
+order: 4
 featured: true
 accent: '#7c3aed'
 repo: https://github.com/kdgbduyu28/Kanta

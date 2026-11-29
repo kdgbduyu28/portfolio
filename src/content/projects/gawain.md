@@ -15,7 +15,7 @@ tagline: A chore and meal-planning app for working from home that fits housework
 summary: Chores repeat from the last time you actually did them, not on fixed dates. Gawain reads your calendar, suggests chores that fit before your next meeting, holds the washer reminder until your call ends, keeps a pantry and grocery list that reminds you when you leave the house, and plans a week of Filipino meals to a budget using this week's government prices. It can sync a household across devices and take events from smart-home buttons and sensors.
 year: 2026
 status: Live
-order: 5
+order: 3.9
 featured: true
 accent: '#047857'
 live: https://gawain-ccn.pages.dev

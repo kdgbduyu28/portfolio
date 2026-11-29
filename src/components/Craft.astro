@@ -13,6 +13,12 @@ const pick = (...ids: string[]) => ids.map((id) => projects.find((p) => p.id ===
 
 const tiles = [
   {
+    key: 'ai',
+    title: 'AI that shows its working',
+    text: 'LLM copilots and agents that answer from your own data through tools, cite their sources, check every number against the database, and are measured with evals before a model is trusted.',
+    apps: pick('kita', 'groundwork'),
+  },
+  {
     key: 'portal',
     title: 'Dashboards and portals people work in all day',
     text: 'Booking boards, patient tables, order queues and admin portals with search, filters, CSV import and export, reports, and statements ready to print.',
@@ -74,8 +80,8 @@ const tiles = [
     <p class="eyebrow">Craft</p>
     <h2 class="h-display mt-3 text-4xl sm:text-5xl">The details people feel.</h2>
     <p class="mt-4 text-lg text-muted">
-      On the web or on a phone, most of the work is the part a screenshot can't show. These are the ones I've shipped to
-      real users.
+      On the web or on a phone, most of the work is the part a screenshot can't show. Here's what I build, most of it shipped
+      to real users.
     </p>
   </div>
 
@@ -166,6 +172,16 @@ const tiles = [
                     <b>Pabili</b>Back in stock: your liked item
                   </p>
                 </div>
+              </div>
+            )}
+            {t.key === 'ai' && (
+              <div class="ai">
+                <p class="ai-q">Why was my Lazada payout lower?</p>
+                <p class="ai-a">
+                  Payout LAZADA-PO-00026 was <b>₱1,204.00</b> short of its orders and fees.
+                  <span class="ai-cite">[payout:00026]</span>
+                </p>
+                <p class="ai-check">✓ every ₱ amount found in a tool result</p>
               </div>
             )}
             {t.key === 'offline' && (
@@ -666,6 +682,38 @@ const tiles = [
   }
 
   /* Money */
+  .ai {
+    position: absolute;
+    inset: 16px 10% auto;
+    display: grid;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .ai-q {
+    justify-self: end;
+    max-width: 80%;
+    padding: 7px 11px;
+    border-radius: 14px 14px 4px 14px;
+    background: #0f8a4b;
+    color: #fff;
+  }
+  .ai-a {
+    max-width: 90%;
+    padding: 8px 11px;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--color-card);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .ai-cite {
+    margin-left: 4px;
+    font: 500 10.5px 'JetBrains Mono', monospace;
+    color: #0f8a4b;
+  }
+  .ai-check {
+    font: 500 10.5px 'JetBrains Mono', monospace;
+    color: #16a34a;
+  }
   .receipt {
     position: absolute;
     inset: 18px 18% auto;

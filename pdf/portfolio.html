@@ -10,7 +10,7 @@
 
 <!-- 01 Campus food-ordering platform -->
 <section class="page">
-  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>01 / 04</span></div>
+  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>01 / 05</span></div>
   <h1>Campus food-ordering platform <span class="badge live">In production</span></h1>
   <p class="lede">Ordering, delivery and payments for university campuses. Live on the App Store and Google Play, with four native apps and two web portals on one AWS backend.</p>
   <p class="meta">Sole engineer, independent contractor · Dec 2022 – present · Client kept confidential</p>
@@ -62,7 +62,7 @@
 
 <!-- 02 D-Touch Health Platform -->
 <section class="page">
-  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>02 / 04</span></div>
+  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>02 / 05</span></div>
   <h1>D-Touch Health Platform <span class="badge">Pre-launch</span></h1>
   <p class="lede">Clinic management SaaS web app for many clinics on one backend: booking board, tooth charting, prescriptions, treatment estimates, and billing with GCash and QR Ph.</p>
   <p class="meta">Sole engineer · Jan 2024 – present · Rewritten from Flutter to React Native · Running on test data only</p>
@@ -138,134 +138,154 @@
   </div>
 </section>
 
-<!-- 03 Presyo -->
+<!-- 03 Kita -->
 <section class="page">
-  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>03 / 04</span></div>
-  <h1>Presyo <span class="badge live">Live</span> <a class="link" href="https://presyo.pages.dev">presyo.pages.dev</a></h1>
-  <p class="lede">Philippine price tracker on the web. A Python pipeline reads government and store sources into an Expo web app with no backend.</p>
-  <p class="meta">Sole engineer · Python, Expo, GitHub Actions</p>
+  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>03 / 05</span></div>
+  <h1>Kita <span class="badge live">Live</span> <a class="link" href="https://kita-ph-aa0.pages.dev">kita-ph-aa0.pages.dev</a></h1>
+  <p class="lede">An online seller's money across Shopee, Lazada, TikTok Shop and their own store, reconciled, with an AI copilot that answers from the ledger and shows its sources.</p>
+  <p class="meta">Sole engineer · Python, FastAPI, PostgreSQL, React · Synthetic data · AI checked with a scripted model so far</p>
 
   <div class="stats">
-    <div><b>19</b><span>government and store sources</span></div>
-    <div><b>1,736</b><span>places covered</span></div>
-    <div><b>2×</b><span>updates a day</span></div>
+    <div><b>198</b><span>backend and frontend tests</span></div>
+    <div><b>30</b><span>SQL attack queries refused</span></div>
+    <div><b>6</b><span>eval sets on known answers</span></div>
   </div>
 
   <h2 class="label">How it fits together</h2>
   <div class="flow">
-    <div class="box"><b>Sources</b>DA, PSA, DOE, DTI, DOH, BSP, Meralco and others</div>
+    <div class="box"><b>React dashboard</b>Cloudflare Pages</div>
     <span class="arrow">→</span>
-    <div class="box key"><b>Python pipeline</b>GitHub Actions, twice a day</div>
+    <div class="box"><b>FastAPI</b>Reconciliation, agent</div>
     <span class="arrow">→</span>
-    <div class="box" style="flex:.8"><b>Static JSON</b>No server</div>
+    <div class="box key"><b>Model router</b>Ollama, Gemini, Claude</div>
     <span class="arrow">→</span>
-    <div class="box" style="flex:.8"><b>Expo app</b>Reads the JSON directly</div>
+    <div class="box"><b>PostgreSQL 17</b>RLS, pgvector</div>
   </div>
 
-  <div class="split wide" style="margin-top:23px">
-    <div>
-      <h2 class="label" style="margin-top:0">What it covers</h2>
-      <ul class="covers">
-        <li>Prices for 39 wet markets, shown on a map.</li>
-        <li>Gadget prices with history and price-drop alerts.</li>
-        <li>Two places compared side by side.</li>
-        <li>English and Filipino throughout.</li>
-        <li>Feeds the meal planner in Gawain with real prices.</li>
-      </ul>
+  <div class="browser" style="margin-top:20px"><div class="chrome"><i></i><i></i><i></i></div><img src="img/kita.jpg" alt="Kita exceptions page"></div>
 
-      <h2 class="label">Engineering stories</h2>
-      <div class="storyrows">
-        <div class="story">
-          <h3>Messy place names</h3>
-          <dl>
-            <dt>Problem</dt><dd>Sources write the same town many ways, like "Sta. Cruz" or "City of Cebu".</dd>
-            <dt>Fix</dt><dd>Matched every name to a list of 1,736 official places.</dd>
-            <dt>Result</dt><dd>Prices land in the right town.</dd>
-          </dl>
-        </div>
-        <div class="story">
-          <h3>One broken source doesn't stop the rest</h3>
-          <dl>
-            <dt>Problem</dt><dd>A bad government PDF could break the whole update.</dd>
-            <dt>Fix</dt><dd>Made each of the 19 sources fail on its own.</dd>
-            <dt>Result</dt><dd>A broken source skips only itself; the rest still update.</dd>
-          </dl>
-        </div>
-      </div>
+  <h2 class="label">How the AI is kept honest</h2>
+  <div class="stories3">
+    <div class="story">
+      <h3>No made-up amounts</h3>
+      <span class="k">Problem</span>A model can invent a figure.
+      <span class="k">Fix</span>Every peso amount must appear in a tool result, or it retries and warns.
+      <span class="k">Result</span>Code catches it before the seller sees it.
     </div>
-    <div>
-      <div class="phone"><img src="img/presyo.jpg" alt="Presyo home screen"></div>
-      <p class="caption">Home screen: market, fuel and gadget prices near you.</p>
+    <div class="story">
+      <h3>Text-to-SQL that can't hurt</h3>
+      <span class="k">Problem</span>A model writing SQL over money data.
+      <span class="k">Fix</span>One SELECT on read-only views, as a read-only role under row-level security.
+      <span class="k">Result</span>All 30 attack queries refused in CI.
+    </div>
+    <div class="story">
+      <h3>Changes need a click</h3>
+      <span class="k">Problem</span>An agent could act on a planted instruction.
+      <span class="k">Fix</span>It only drafts allow-listed changes, using ids from tool results.
+      <span class="k">Result</span>The seller approves; the app's own code runs it.
     </div>
   </div>
 </section>
 
-<!-- 04 More apps -->
+<!-- 04 Python -->
 <section class="page">
-  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>04 / 04</span></div>
-  <h1>More web and mobile apps</h1>
+  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>04 / 05</span></div>
+  <h1>Python backends and data</h1>
+
+  <div class="pyproj">
+    <div>
+      <h2>Sukat <span class="badge live plain">Live</span> <a class="link" href="https://sukat-insights.pages.dev">sukat-insights.pages.dev</a></h2>
+      <p>Survey insights dashboards for UK car buyers: brand funnels and NPS by month, weighting, crosstabs and searchable comments, from a Django REST Framework API over 10M ratings.</p>
+      <ul class="covers">
+        <li>Summary tables cut the brand funnel from 707 ms to 44 ms, with tests proving they match the raw data.</li>
+        <li>Changes are flagged only when a z test passes, with margins of error on every chart.</li>
+        <li>Rim weighting, Postgres full-text search, ETags and a monthly CSV import with COPY.</li>
+      </ul>
+      <p class="stack">Django, DRF, PostgreSQL, React · 240+ tests</p>
+    </div>
+    <div>
+      <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/sukat.jpg" alt="Sukat dashboard"></div>
+    </div>
+  </div>
+
+  <div class="pyproj phone-r">
+    <div>
+      <h2>Presyo <span class="badge live plain">Live</span> <a class="link" href="https://presyo.pages.dev">presyo.pages.dev</a></h2>
+      <p>What things cost in the Philippines today. A Python pipeline reads 19 government and store sources twice a day into static JSON for an Expo web app with no backend.</p>
+      <ul class="covers">
+        <li>Every place name is matched to a list of 1,736 official places, so "Sta. Cruz" and "Santa Cruz" land in the same town.</li>
+        <li>Each source fails on its own: a broken government PDF skips only itself.</li>
+        <li>Wet-market prices on a map, gadget price history with drop alerts, English and Filipino.</li>
+        <li>Feeds the meal planner in Gawain with real prices.</li>
+      </ul>
+      <p class="stack">Python, httpx, pdfplumber, shapely, GitHub Actions, Expo</p>
+    </div>
+    <div class="phone"><img src="img/presyo.jpg" alt="Presyo home screen"></div>
+  </div>
+
+  <div class="pyproj full">
+    <div>
+      <h2>Groundwork <span class="badge plain">Source only</span> <a class="link" href="https://github.com/kdgbduyu28/groundwork">GitHub ↗</a></h2>
+      <p>An AI agent that answers questions from documentation and checks its own citations. It searches, judges whether the results are good enough, searches again if not, and labels an answer "unverified" when a claim isn't backed by the passage it cites.</p>
+      <p class="stack">Python, LangGraph, Claude API, FastAPI, pgvector, Next.js · hybrid search with re-ranking · 50 golden test questions</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Native and Expo -->
+<section class="page">
+  <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>05 / 05</span></div>
+  <h1>Native Android and Expo apps</h1>
 
   <div class="apps4">
     <div class="app">
+      <div class="phone"><img src="img/tugma.jpg" alt="Tugma speakers screen"></div>
+      <h2>Tugma <span class="badge plain">In progress</span></h2>
+      <p>Open-source controller for Sonos, DLNA, Linkplay and Google Cast speakers, with headphone EQ. Not yet tested on real speakers.</p>
+      <p class="stack">Kotlin, Jetpack Compose · 209 tests</p>
+      <p class="links"><a href="https://github.com/kdgbduyu28/Tugma">GitHub ↗</a></p>
+    </div>
+    <div class="app">
+      <div class="phone"><img src="img/abot.jpg" alt="Abot sharing screen"></div>
+      <h2>Abot <span class="badge live plain">Live</span></h2>
+      <p>Sends files straight from your device over WebRTC, end to end; nothing is uploaded.</p>
+      <p class="stack">Expo, Cloudflare Workers</p>
+      <p class="links"><a href="https://abot-ph.pages.dev">abot-ph.pages.dev</a></p>
+    </div>
+    <div class="app">
       <div class="phone"><img src="img/pabili.jpg" alt="Pabili home screen"></div>
       <h2>Pabili <span class="badge live plain">Live</span></h2>
-      <p>Shopping app concept with cart, vouchers, checkout, order tracking, price alerts, live selling and a "Wrapped" summary.</p>
-      <p class="stack">Expo · Web (PWA) and Android</p>
+      <p>Shopping app concept with cart, vouchers, checkout, order tracking, live selling and price alerts.</p>
+      <p class="stack">Expo · Web and Android</p>
       <p class="links"><a href="https://pabili.pages.dev">pabili.pages.dev</a></p>
     </div>
     <div class="app">
       <div class="phone"><img src="img/gawain.jpg" alt="Gawain today screen"></div>
       <h2>Gawain <span class="badge live plain">Live</span></h2>
-      <p>Fits chores into the gaps between meetings, shares them in turns, and plans weekly meals priced with Presyo data.</p>
-      <p class="stack">Expo, Supabase · Web and Android · 188 tests</p>
+      <p>Fits chores between meetings and plans weekly meals priced with Presyo data.</p>
+      <p class="stack">Expo, Supabase · 188 tests</p>
       <p class="links"><a href="https://gawain-ccn.pages.dev">gawain-ccn.pages.dev</a></p>
-    </div>
-    <div class="app">
-      <div class="phone"><img src="img/bayarin.jpg" alt="Bayarin due screen"></div>
-      <h2>Bayarin <span class="badge live plain">Live</span></h2>
-      <p>Reads a bill photo on the device and fills in the amount and due date. Tracks a monthly budget and renewals.</p>
-      <p class="stack">Flutter, ML Kit · Web, Android, iOS</p>
-      <p class="links"><a href="https://bayarin-3q5.pages.dev">bayarin-3q5.pages.dev</a><br><a href="https://github.com/kdgbduyu28/Bayarin">GitHub ↗</a></p>
-    </div>
-    <div class="app">
-      <div class="phone"><img src="img/tugma.jpg" alt="Tugma speakers screen"></div>
-      <h2>Tugma <span class="badge plain">In progress</span></h2>
-      <p>Open-source speaker controller for Sonos, DLNA, Linkplay and Google Cast, with headphone EQ. Not yet tested on real speakers.</p>
-      <p class="stack">Kotlin · 209 tests</p>
-      <p class="links"><a href="https://github.com/kdgbduyu28/Tugma">GitHub ↗</a></p>
     </div>
   </div>
 
-  <div class="apps2 apps3 apps4r apps5r">
-    <div class="app">
-      <h2>Sukat <span class="badge live plain">Live</span></h2>
-      <p>Survey dashboards that flag only real changes, 16× faster from summary tables.</p>
-      <p class="stack">Django, DRF, React</p>
-      <p class="links"><a href="https://sukat-insights.pages.dev">sukat-insights.pages.dev</a></p>
-    </div>
+  <div class="apps2 apps3">
     <div class="app">
       <h2>Upa <span class="badge live plain">Live</span></h2>
-      <p>Rent stats from 5,000+ listings; Postgres blocks double bookings.</p>
-      <p class="stack">PostgreSQL, PostGIS</p>
+      <p>Rent statistics from 5,000+ scraped listings and a booking site where Postgres rules out double bookings.</p>
+      <p class="stack">Expo, PostgreSQL, PostGIS</p>
       <p class="links"><a href="https://upa-ph.pages.dev">upa-ph.pages.dev</a></p>
     </div>
     <div class="app">
       <h2>Lipad <span class="badge live plain">Live</span></h2>
-      <p>Flight search and a planner that ranks trips by budget left.</p>
-      <p class="stack">Expo, Cloudflare</p>
+      <p>Flight search on free APIs and a trip planner that ranks trips by budget left.</p>
+      <p class="stack">Expo, Cloudflare Functions</p>
       <p class="links"><a href="https://lipad.pages.dev">lipad.pages.dev</a></p>
     </div>
     <div class="app">
       <h2>Kanta <span class="badge plain">In progress</span></h2>
       <p>One queue for Spotify, YouTube Music, Apple Music and phone files. Not yet tested on a phone.</p>
       <p class="stack">Expo, Kotlin · 63 tests</p>
-      <p class="links"><a href="https://github.com/kdgbduyu28/Kanta/releases">APK</a> · <a href="https://github.com/kdgbduyu28/Kanta">GitHub ↗</a></p>
-    </div>
-    <div class="app">
-      <h2>Sine <span class="badge plain">In progress</span></h2>
-      <p>Android TV player with Dolby Vision, Atmos, Live TV, Jellyfin and Plex. Not yet tested on a TV.</p>
-      <p class="stack">Kotlin, Media3 · 252 tests</p>
-      <p class="links"><a href="https://github.com/kdgbduyu28/Sine">GitHub ↗</a></p>
+      <p class="links"><a href="https://github.com/kdgbduyu28/Kanta">GitHub ↗</a></p>
     </div>
   </div>
 
@@ -275,9 +295,9 @@
       <dl class="skills">
         <dt>Web &amp; frontend</dt><dd>React, TypeScript, Next.js, Tailwind, PWAs</dd>
         <dt>Mobile</dt><dd>Flutter, Dart, React Native, Expo, Kotlin</dd>
-        <dt>Backend</dt><dd>Node.js, Python, Django, REST, GraphQL</dd>
-        <dt>Cloud &amp; data</dt><dd>AWS Lambda, Supabase, PostgreSQL, Cloudflare</dd>
-        <dt>Tools</dt><dd>Stripe, GitHub Actions, fastlane, EAS, Docker</dd>
+        <dt>Backend</dt><dd>Python (FastAPI, Django), Node.js, GraphQL</dd>
+        <dt>AI</dt><dd>LLM agents, tool use, RAG, evals, MCP</dd>
+        <dt>Cloud &amp; tools</dt><dd>AWS Lambda, Supabase, PostgreSQL, Cloudflare, GitHub Actions, EAS</dd>
       </dl>
     </div>
     <div class="contact">
@@ -290,6 +310,5 @@
     </div>
   </div>
 </section>
-
 </body>
 </html>

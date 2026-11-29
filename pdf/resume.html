@@ -9,7 +9,7 @@
 <body>
 <main class="page resume">
   <h1>Timothy Maersk M. Borja</h1>
-  <p class="role">Full-Stack Web &amp; Mobile Developer · React · TypeScript · Flutter · React Native · Node.js · AWS</p>
+  <p class="role">Full-Stack Web &amp; Mobile Developer · React · TypeScript · Python · AI · Flutter · AWS</p>
   <p class="contact">
     <a href="mailto:timothyborja28@gmail.com">timothyborja28@gmail.com</a> · +63 967 407 0209 ·
     <a href="https://github.com/kdgbduyu28">github.com/kdgbduyu28</a> ·
@@ -17,7 +17,7 @@
     <span class="muted">Cavite, Philippines · Remote, worldwide · Open to contract or direct roles</span>
   </p>
   <hr class="rule">
-  <p class="summary">Full-stack developer with 4+ years shipping web and mobile apps, from the interface to the database. Sole engineer of a campus food-ordering platform on AWS and a multi-clinic SaaS on Supabase.</p>
+  <p class="summary">Full-stack developer, 4+ years: React and Flutter apps, AWS, Postgres and Python backends, and AI features.</p>
 
   <section>
     <h2 class="label">Experience</h2>
@@ -40,11 +40,17 @@
   <section>
     <h2 class="label">Projects <small>· sole engineer on all</small></h2>
     <div class="proj">
-      <div class="row"><span class="title">D-Touch Health Platform <span>· Clinic management SaaS</span></span><span class="muted">Pre-launch · Jan 2024 – present</span></div>
-      <p class="muted">React, TypeScript, React Native Web, Supabase, PostgreSQL</p>
+      <div class="row"><span class="title">D-Touch Health Platform <span>· Clinic SaaS · React, TypeScript, Supabase</span></span><span class="muted">Pre-launch · Jan 2024 – present</span></div>
       <ul>
         <li>Built four React and TypeScript web apps, also built for Android, on one Supabase backend for many clinics.</li>
         <li>Enforced every permission in the database with 96 row-level security policies.</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="row"><span class="title">Kita <span>· Seller finances with an AI copilot · Python, FastAPI, PostgreSQL, React</span></span><a href="https://kita-ph-aa0.pages.dev">kita-ph-aa0.pages.dev</a></div>
+      <ul>
+        <li>Agent loop for Ollama, Gemini or Claude with read-only tools; every peso amount must come from a tool result.</li>
+        <li>Guarded text-to-SQL under row-level security, hybrid RAG with pgvector, and an eval set per AI feature.</li>
       </ul>
     </div>
     <div class="proj">
@@ -52,24 +58,20 @@
       <p>Brand and NPS dashboards over 10M survey ratings; summary tables make queries 16× faster.</p>
     </div>
     <div class="proj">
-      <div class="row"><span class="title">Upa <span>· Rental market and booking site · PostgreSQL, PostGIS, Supabase, Expo</span></span><a href="https://upa-ph.pages.dev">upa-ph.pages.dev</a></div>
-      <p>Daily-scraped rent statistics for 14 cities and a booking site where Postgres constraints rule out double bookings.</p>
-    </div>
-    <div class="proj">
-      <div class="row"><span class="title">Lipad <span>· Flight search and trip budget planner · Expo, Cloudflare Functions</span></span><a href="https://lipad.pages.dev">lipad.pages.dev</a></div>
-      <p>Skyscanner-style fare search on free APIs, with a planner that ranks trips by budget left.</p>
+      <div class="row"><span class="title">Groundwork <span>· Documentation AI agent · Python, LangGraph, Claude API, pgvector</span></span><a href="https://github.com/kdgbduyu28/groundwork">github.com/kdgbduyu28</a></div>
+      <p>RAG agent that re-searches when results are weak and checks every claim against the passage it cites.</p>
     </div>
     <div class="proj">
       <div class="row"><span class="title">Presyo <span>· Philippine price tracker · Python, Expo, GitHub Actions</span></span><a href="https://presyo.pages.dev">presyo.pages.dev</a></div>
-      <p>Web app that tracks prices from 19 government and store sources and updates itself twice a day.</p>
+      <p>Python pipeline that reads 19 government and store sources twice a day into a web app with no backend.</p>
     </div>
     <div class="proj">
-      <div class="row"><span class="title">Bayarin <span>· Bills and renewals · Flutter, ML Kit</span></span><a href="https://bayarin-3q5.pages.dev">bayarin-3q5.pages.dev</a></div>
-      <p>Reads bill photos on the device, fills in the amount and due date, and tracks a monthly bill budget.</p>
+      <div class="row"><span class="title">Tugma <span>· Native Android speaker controller · Kotlin, Jetpack Compose</span></span><a href="https://github.com/kdgbduyu28/Tugma">github.com/kdgbduyu28</a></div>
+      <p>Open-source controller for Sonos, DLNA, Linkplay and Google Cast speakers, with headphone EQ; 209 unit tests.</p>
     </div>
     <div class="proj">
-      <div class="row"><span class="title">Tugma and Sine <span>· Native Android · Kotlin, Media3</span></span><a href="https://github.com/kdgbduyu28">github.com/kdgbduyu28</a></div>
-      <p>Open-source speaker controller for Sonos and Google Cast, and an Android TV video player; 460 unit tests.</p>
+      <div class="row"><span class="title">Abot, Upa, Lipad, Pabili <span>· Expo web and Android apps</span></span><a href="https://timothy-borja.pages.dev/projects">timothy-borja.pages.dev</a></div>
+      <p>WebRTC file transfer, a rental market and booking site on PostGIS, flight search and a shopping app.</p>
     </div>
   </section>
 
@@ -77,10 +79,10 @@
     <h2 class="label">Skills</h2>
     <dl class="skills">
       <dt>Web &amp; frontend</dt><dd>React, TypeScript, React Native Web, Next.js, Astro, Tailwind, HTML/CSS, PWAs</dd>
-      <dt>Mobile</dt><dd>Flutter, Dart, React Native, Expo, Kotlin</dd>
-      <dt>Backend</dt><dd>Node.js, TypeScript, Python, Django REST Framework, REST, GraphQL</dd>
-      <dt>Cloud &amp; data</dt><dd>AWS serverless (Lambda, Step Functions, DynamoDB), Supabase, PostgreSQL, Cloudflare</dd>
-      <dt>Tools</dt><dd>Stripe Connect, GitHub Actions, fastlane, EAS, Docker</dd>
+      <dt>Mobile</dt><dd>Flutter, Dart, React Native, Expo, Kotlin, fastlane, EAS</dd>
+      <dt>Backend</dt><dd>Python (FastAPI, Django REST Framework), Node.js, TypeScript, REST, GraphQL</dd>
+      <dt>AI</dt><dd>LLM agents and tool use, RAG with pgvector, guarded text-to-SQL, evals, MCP</dd>
+      <dt>Cloud &amp; tools</dt><dd>AWS serverless, Supabase, PostgreSQL, Cloudflare, Stripe Connect, GitHub Actions</dd>
     </dl>
   </section>
 

@@ -26,10 +26,10 @@ export const SITE: Record<SiteKey, string> = {
   role: 'Full-stack web & mobile developer',
   title: 'Tim Borja · Full-stack developer: web apps, mobile apps and the backends behind them',
   description:
-    'Full-stack web and mobile developer in the Philippines building web apps, SaaS dashboards, iOS and Android apps, and the AWS and Postgres backends behind them. Case studies, live demos, résumé and contact.',
+    'Full-stack web and mobile developer in the Philippines building web apps, SaaS dashboards, iOS and Android apps, AI features, and the AWS, Python and Postgres backends behind them. Case studies, live demos, résumé and contact.',
   headline: 'Web and mobile apps, from the screen to the database.',
   intro:
-    "Full-stack developer with 4+ years shipping web and mobile products: React and TypeScript web apps and admin portals, Flutter, React Native and native Android apps, AWS serverless and Postgres backends, payments, and the release pipeline. Most of what's here is live, so you can try it before you read about it.",
+    "Full-stack developer with 4+ years shipping web and mobile products: React and TypeScript web apps and admin portals, Flutter, React Native and native Android apps, AWS serverless, Python and Postgres backends, AI features that show their sources, payments, and the release pipeline. Most of what's here is live, so you can try it before you read about it.",
   location: 'Cavite, Philippines',
   availability: 'Available for contract or direct work · remote worldwide',
   email: 'timothyborja28@gmail.com',

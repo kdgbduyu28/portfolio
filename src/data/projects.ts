@@ -35,7 +35,7 @@ export const SKILL_GROUPS: { title: string; skills: { name: string; blurb: strin
     skills: [
       { name: 'AWS serverless', blurb: 'Lambda, API Gateway, AppSync, Step Functions, EventBridge and DynamoDB.' },
       { name: 'Node.js & GraphQL', blurb: 'REST and GraphQL APIs over dozens of services.' },
-      { name: 'Python & Django', blurb: 'Django REST Framework APIs on Postgres: validated filters, OpenAPI docs, pytest.' },
+      { name: 'Python APIs (Django, FastAPI)', blurb: 'FastAPI and Django REST Framework on Postgres: typed schemas, OpenAPI docs, job queues and pytest against a real database.' },
       { name: 'Payments (Stripe Connect)', blurb: 'Split tender, payouts, deposit holds, refunds and disputes, to the cent.' },
       { name: 'Supabase & PostgreSQL', blurb: 'Schemas, migrations, PL/pgSQL, triggers and full-text search.' },
       { name: 'Database security (RLS)', blurb: 'Many tenants on one database, kept apart by the database itself.' },
@@ -46,7 +46,7 @@ export const SKILL_GROUPS: { title: string; skills: { name: string; blurb: strin
     title: 'Data, AI & delivery',
     skills: [
       { name: 'Python data pipelines', blurb: 'Turning PDFs, CSVs and messy sites into clean, versioned data.' },
-      { name: 'AI agents & LLMs', blurb: 'LangGraph agents on Claude that check their own work.' },
+      { name: 'AI agents & LLMs', blurb: 'Copilots and agents on Claude, Gemini and local models: tool calls, read-only SQL, MCP, answers checked against the data, and evals per feature.' },
       { name: 'Search & retrieval', blurb: 'Hybrid vector and keyword search, re-ranking, measured with evals.' },
       { name: 'CI/CD & automation', blurb: 'GitHub Actions that test, fetch data, deploy on a schedule and publish Android APKs.' },
       { name: 'Testing', blurb: 'Vitest, pytest and database test suites that run on every change.' },

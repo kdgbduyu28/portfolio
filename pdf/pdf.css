@@ -185,3 +185,19 @@ b, strong { font-weight: 600; }
 .mock .note { background: #fff; border: 1px solid #e3e8e8; border-radius: 4px; padding: 4px 6px; }
 .apps5r .app h2 { gap: 6px; font-size: 13px; }
 .apps5r .badge { font-size: 9px; padding: 1px 6px; }
+
+/* Browser frame for web screenshots */
+.browser { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.browser .chrome { display: flex; gap: 5px; padding: 6px 9px; border-bottom: 1px solid var(--line); background: #f4f5f7; }
+.browser .chrome i { width: 7px; height: 7px; border-radius: 50%; background: #d3d6db; }
+.browser img { display: block; width: 100%; }
+
+/* Python page: one project per band, text left, screenshot right */
+.pyproj { display: grid; grid-template-columns: 1fr 3.2in; gap: 0.3in; align-items: start; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+.pyproj.phone-r { grid-template-columns: 1fr 1.55in; }
+.pyproj h2 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 11px; margin-bottom: 6px; }
+.pyproj h2 .link { margin-left: auto; font-size: 12.6px; font-weight: 500; }
+.pyproj .covers { margin-top: 6px; }
+.pyproj .covers li { margin-top: 3px; }
+.pyproj .stack { color: var(--muted); margin-top: 7px; }
+.pyproj.full { grid-template-columns: 1fr; }

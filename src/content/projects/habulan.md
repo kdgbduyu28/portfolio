@@ -1,21 +1,20 @@
 ---
 title: Habulan
 shortName: Habulan
-category: Games · Action RPG
+category: Games · Action-adventure
 platforms: [Android, Web]
 iconImage: ../../assets/projects/habulan-icon.png
-device: phone
-embed: true
+device: browser
 screens:
-  - { image: ../../assets/projects/habulan-combat.jpg, caption: 'Auto-attack, tap skills: Trumpo Whirlwind against a duwende swarm', bar: '#140b0e', barText: light }
-  - { image: ../../assets/projects/habulan-field.jpg, caption: 'Roam the field and walk up to a dungeon entrance to inspect it', bar: '#140b0e', barText: light }
-  - { image: ../../assets/projects/habulan-inspect.jpg, caption: 'Inspect before you commit: readiness per hero, enemies met, rewards and your record', bar: '#140b0e', barText: light }
-  - { image: ../../assets/projects/habulan-title.jpg, caption: 'Three heroes, each with their own story through the same dungeons', bar: '#140b0e', barText: light }
-tagline: A portrait dungeon crawler set in Filipino folklore, in short sessions
-summary: Habulan ("tag", the street game) is a 3D isometric action RPG for phones and the browser. You roam an open field, walk up to a dungeon, check whether your heroes are ready, and go in when you are. Your hero auto-attacks; you tap skills, dodge and drink potions against duwende, tiyanak and aswang. Three heroes, a Barbarian, a Mage and an Archer, each have their own story and share one bag of Diablo-style loot. Runs take five to ten minutes, with no energy timers or daily logins.
+  - { image: ../../assets/projects/habulan-footpath.jpg, caption: 'Old Footpath, World 1: Totoy follows the objective marker toward a ledge in the Haunted Forest' }
+  - { image: ../../assets/projects/habulan-lobby.jpg, caption: 'The campfire lobby: pick a hero, take quests, buy upgrades and change equipment' }
+  - { image: ../../assets/projects/habulan-map.jpg, caption: 'The world map: World 1, The Haunted Forest, with the hero-only extras still to find' }
+  - { image: ../../assets/projects/habulan-level.jpg, caption: 'Each level card: recommended level, missing extras, and the hero you take in' }
+tagline: A 3D action-adventure set in Filipino folklore, with lock-on combat and puzzles, for phones and the browser
+summary: Habulan ("tag", the street game) is a third-person 3D action-adventure. From a campfire lobby you pick one of three heroes, pick a level on the world map and play it through. Totoy fights up close with an arnis stick and a trash-can lid, Nene picks off weak points and distant switches with her slingshot, and Boy Teks controls the field with Teks cards. Every level can be finished by any hero, and each hides extras only one of them can reach. World 1, The Haunted Forest, has four levels, a dungeon and the Aswang as its boss.
 year: 2026
 status: Live
-order: 3.7
+order: 9
 featured: true
 accent: '#B3263A'
 live: https://habulan.pages.dev
@@ -26,41 +25,41 @@ role: Sole developer. Game design, programming, writing and release.
 stack: [Godot 4.7, GDScript, GL Compatibility renderer, GUT, KayKit low-poly assets, WebAssembly, GitHub Actions, Cloudflare Pages]
 skills: [Game development (Godot), Product design, Testing, CI/CD & automation, Cloudflare]
 highlights:
-  - One Godot project ships to Android (APK built by GitHub Actions on a version tag) and the browser (Cloudflare Pages)
-  - Portrait, fixed isometric camera; the walls between the camera and the hero are cut low so the hero is never hidden
-  - Multi-touch controls built by hand, so you can steer with one thumb and tap skills with the other
-  - All content is data (classes, 9 skills, enemies, dungeons, 12 affixes, 6 legendaries, three stories), so a new class or dungeon is a data change
-  - Persistent loot with rarities, random affixes, a shared 60-slot stash and an equip screen with stat previews
-  - Boss attacks are telegraphed with a filling red circle you can dodge out of
-  - The save is versioned with migrations, and a run interrupted by closing the app is settled as a retreat, loot kept
-  - The 40 MB engine ships gzipped and is unzipped in the browser, keeping the web download near 20 MB
+  - 'One Godot 4 project ships to Android (an APK built and signed by GitHub Actions on a version tag) and the browser (Cloudflare Pages), with touch, keyboard and gamepad controls'
+  - 'A follow camera that avoids walls and recentres itself, lock-on that cycles targets and prefers a boss''s weak point, and block, dodge and counter with stamina'
+  - 'Levels are written as data: text layouts assembled into scenes by a tool, with a solver that proves every hero can finish every level'
+  - 'Puzzles per hero: heavy blocks and breakable barriers for Totoy, ropes, distant switches and fire for Nene, hidden paths and magic mechanisms for Boy Teks'
+  - 'An Aswang boss that splits into shadow doubles and dives from the dark, and a Spirit Lantern that lights hidden routes and secrets'
+  - 'Campfire lobby with quests from the Ermitanyo, upgrades from Misteryosong Tao, charms, equipment, a versioned save and mid-level checkpoints that resume on the next launch'
+  - 'CC0 KayKit models recoloured with palette tiles, and folklore creatures built from code, so there''s no 3D modelling tool in the pipeline'
+  - 'Game rules are plain GDScript with 455 GUT tests, and a headless smoke run loads every scene in CI'
 stats:
-  - { value: '67', label: 'unit tests for the game rules' }
-  - { value: '~20 MB', label: 'web download' }
-  - { value: '~8 min', label: 'per dungeon run' }
+  - { value: '455', label: 'unit tests for the game rules' }
+  - { value: '6', label: 'levels in World 1' }
+  - { value: '3', label: 'heroes, each with their own puzzles' }
 ---
 
 ## The idea
 
-I like Diablo and Minecraft Dungeons, but not games that need a long-term commitment. Habulan is the short-session version: walk up to a dungeon, see if you're ready, clear it in a few minutes, keep the loot. It's set in Filipino folklore, with the barrio, the sari-sari store and the creatures every lola warned about.
+I wanted a game I'd actually play on my phone, and a showcase anyone can open in a browser. Habulan borrows the classic 3D-adventure conventions (lock-on combat, item and ability puzzles, hand-built dungeons, multi-phase bosses) and fits them into short levels you pick from a lobby, set in the folklore every lola warned about.
 
 ## What I built
 
-**The field.** A barrio at the south end, a river with two bridges, and six dungeon entrances, harder ones further north. Aling Nena's store buys your spare gear, and Lolo Kanor's well refills potions and lets you switch heroes.
+**The campfire.** Pick a hero, read the Ermitanyo's journal and take his quests, buy upgrades and charms from Misteryosong Tao, change equipment and remap controls.
 
-**Inspect before you commit.** Each entrance has a card with the recommended level, a ready / risky / dangerous chip for each hero, enemies (silhouettes until you've met them), the boss, the best possible reward and your best time.
+**The world map.** World 1, The Haunted Forest: Old Footpath, Broken Bridge, Lantern Clearing, Abandoned Hamlet, the Cursed Forest Shrine dungeon and the Aswang. Each card shows the recommended level and which hero-only extras you haven't found yet.
 
-**Combat.** Your hero attacks the nearest enemy on their own. You move with a floating stick and tap three skills that unlock at levels 1, 3 and 6 and rank up as you level, plus a dodge roll with brief invulnerability. Duwende swarm, tiyanak lie in wait and pounce, aswang lunge. The two bosses (the Hari ng Duwende and a giant tiyanak) summon, burrow and scream, always with a visible wind-up.
+**Three heroes.** Totoy Patintero takes the least damage, staggers enemies, breaks weak barriers and moves heavy blocks. Nene Tirador has the best range and hits weak points, distant switches and ropes. Boy Teks finds secrets, pushes enemies back and works magical mechanisms. You choose one per level and keep them for that level.
 
-**Three heroes, three stories.** The Barbarian is a former bantay hunting the aswang that took their village. The Mage is a babaylan apprentice chasing a stolen anting-anting. The Archer is a hunter marked by a tikbalang. They walk the same dungeons with different dialogue, a personal side room and their own ending.
+**Enemies and the boss.** Bats, wisps, husks, elites and spirit nests, and the Aswang, who splits into shadow doubles and dives from the dark.
 
 ## How it works
 
-- **Godot 4, Compatibility renderer:** the same project runs on phones and in WebGL 2. Low-poly KayKit models (CC0) are recoloured at runtime into folklore creatures, and their 90 animations each were trimmed to the 30 the game uses.
-- **Rules as plain, tested code:** XP, damage, loot rolls, the stash, the shop and saving are pure GDScript classes with 67 GUT tests. The XP curve is pinned by a test so the first dungeon takes a hero from level 1 to 4 and the second from 4 to 7, with no grinding.
-- **Scenes built from data:** rooms, the field and most UI are assembled in code from JSON, which keeps the project small and easy to extend with a gunner class or new dungeons.
-- **Shipping:** a tag builds and signs the APK on GitHub Actions and attaches it to a release. The web build goes to Cloudflare Pages, with the engine gzipped under Pages' 25 MB file limit.
+- **Godot 4.7, Compatibility renderer:** the same project runs on phones and in WebGL 2, in a toon style that stays fast on mid-range Android.
+- **Data-driven levels:** levels are text layouts plus JSON for enemies, puzzles, NPCs and objectives. A builder turns them into scenes, and a validator walks each level as each hero to prove the main path can be finished.
+- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 455 GUT tests, plus a headless smoke run of every scene.
+- **Shipping:** a version tag builds and signs the APK and attaches it to a GitHub release. The web build goes to Cloudflare Pages, with the engine gzipped under Pages' 25 MB file limit.
 
 ## Where it stands
 
-The first playable slice is live: the full field, all three heroes and stories, and the first two dungeons, with the other four sealed. Next are dungeons 3 to 6 with the tikbalang, manananggal and kapre, then a gunner class.
+Version 0.2.0-alpha.4 is live in the browser and as an APK: the lobby, the world map and all six levels of World 1, with all three heroes. Next is a level-design pass (more height and variety, clearer puzzle hints, timed playtests), then World 2, Duwende Village.

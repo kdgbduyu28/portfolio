@@ -12,13 +12,13 @@ tagline: An AI agent that answers questions from documentation and checks its ow
 summary: A retrieval-augmented (RAG) agent built with LangGraph and Claude. It searches the docs, judges whether what it found is good enough, searches again if not, and checks every claim in its answer against the source before replying.
 year: 2026
 status: Source only
-order: 10
-featured: false
+order: 3.1
+featured: true
 accent: '#4338ca'
 repo: https://github.com/kdgbduyu28/groundwork
 role: Agent design, retrieval, evaluation and UI
 stack: [Python, LangGraph, Claude API, FastAPI, PostgreSQL, pgvector, Next.js, Tailwind, pytest, GitHub Actions]
-skills: [AI agents & LLMs, Next.js & Tailwind, Search & retrieval, Python data pipelines, Supabase & PostgreSQL, React & TypeScript, Testing, CI/CD & automation]
+skills: [AI agents & LLMs, Search & retrieval, Python APIs (Django, FastAPI), Next.js & Tailwind, Python data pipelines, Supabase & PostgreSQL, React & TypeScript, Testing, CI/CD & automation]
 highlights:
   - Retries when the search results don't answer the question, instead of guessing
   - Checks each claim against the passage it cites, and labels an answer "unverified" when it can't

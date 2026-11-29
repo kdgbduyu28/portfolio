@@ -14,14 +14,14 @@ tagline: Survey insights for UK car buyers, from a Django REST API that stays fa
 summary: Sukat ("measure" in Filipino) turns a large table of survey answers into dashboards people can filter and share. You can follow brand funnels and NPS month by month, weight results to the UK population, compare groups, build crosstabs, read and search what people wrote, and get findings written out in plain English. It shows which changes are real and which are noise. A Django REST Framework API over Postgres does the work, reading pre-aggregated summary tables so dashboards answer in milliseconds instead of scanning ten million ratings. All data is generated.
 year: 2026
 status: Live
-order: 3.4
+order: 3.2
 featured: true
 accent: '#4F46E5'
 live: https://sukat-insights.pages.dev
 repo: https://github.com/kdgbduyu28/Sukat
 role: Sole engineer. Data model, API, statistics, dashboard and deployment.
 stack: [Python 3.12, Django 5.2, Django REST Framework, drf-spectacular, PostgreSQL, psycopg 3, Gunicorn, React 19, TypeScript, Vite, Tailwind, TanStack Query, Recharts, pytest, Vitest, GitHub Actions, Render, Neon, Cloudflare Pages]
-skills: [Python & Django, React & TypeScript, Dashboards & admin portals, PostgreSQL & database design, Testing, CI/CD & automation, Cloudflare]
+skills: [Python APIs (Django, FastAPI), React & TypeScript, Dashboards & admin portals, PostgreSQL & database design, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'Summary tables cut the brand funnel from 707 ms to 44 ms on 10M ratings, and tests prove they give exactly the same numbers as the raw data'
   - 'Changes and group differences are marked only when they pass a z test (90, 95 or 99%), with margins of error shaded on every brand chart'

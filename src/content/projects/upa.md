@@ -14,7 +14,7 @@ tagline: What rent really costs in the Philippines, and stays you can book, with
 summary: Upa ("rent" in Filipino) is a PostgreSQL showcase. One half is market data. A polite daily scraper collects thousands of public rental and sale listings, and Postgres turns them into medians, neighbourhood breakdowns, gross yields and an "Is this rent fair?" check. The other half is a booking site with demo hosts and stays. The database itself rules out double bookings, decides who sees which bookings and finds stays by typo-tolerant text and distance.
 year: 2026
 status: Live
-order: 3.5
+order: 3.6
 featured: true
 accent: '#A63F24'
 live: https://upa-ph.pages.dev

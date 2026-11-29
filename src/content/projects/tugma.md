@@ -13,7 +13,7 @@ tagline: An open-source Android app that pairs speakers the official apps won't
 summary: Tugma talks to speakers directly over the home network. It makes Sonos stereo pairs from two different models, uses any Sonos speaker as a soundbar's surrounds, controls Linkplay (WiiM, Arylic, Audio Pro), DLNA and Google Cast speakers from any brand, and reaches into Soundcore and Redmi earbuds' own settings. Native Kotlin and Jetpack Compose, GPL-3.0.
 year: 2026
 status: In progress
-order: 7
+order: 3.4
 featured: true
 accent: '#0f5e54'
 repo: https://github.com/kdgbduyu28/Tugma

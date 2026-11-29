@@ -16,7 +16,7 @@ tagline: A pretend shopping app with the features people love about Shopee and L
 summary: A complete shopping app (browse, cart, vouchers, checkout, order tracking) plus the games and social features that keep people coming back. Everything is pretend; no real payments are taken.
 year: 2026
 status: Live
-order: 4
+order: 3.8
 featured: true
 accent: '#f43f5e'
 live: https://pabili.pages.dev

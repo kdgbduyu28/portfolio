@@ -19,7 +19,7 @@ export const MOCKS = [
   'sine-player',
 ] as const;
 
-export const GLYPHS = ['food', 'tooth', 'peso', 'bag', 'graph', 'speakers', 'play'] as const;
+export const GLYPHS = ['food', 'tooth', 'peso', 'bag', 'graph', 'speakers', 'play', 'briefcase'] as const;
 
 // One Markdown file per project in src/content/projects. The file name is the URL.
 const projects = defineCollection({
@@ -35,7 +35,7 @@ const projects = defineCollection({
       status: z.enum(['In production', 'Live', 'Pre-launch', 'In progress', 'Source only']),
       order: z.number(),
       featured: z.boolean().default(false),
-      platforms: z.array(z.enum(['iOS', 'Android', 'Android TV', 'Web'])),
+      platforms: z.array(z.enum(['iOS', 'Android', 'Android TV', 'Web', 'Desktop'])), // Desktop: a command-line tool on macOS, Windows or Linux
 
       // App icon: a real image, or a drawn glyph on the accent colour.
       iconImage: image().optional(),
@@ -74,6 +74,8 @@ const projects = defineCollection({
       // Any other links (second repo, app stores), shown with the live and repo buttons.
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
       team: z.array(z.string()).default(['tim']),
+      // Someone else's project I contributed to: shown as its creator, with the team listed as contributors.
+      credit: z.object({ name: z.string(), url: z.url().optional() }).optional(),
       role: z.string(),
       stack: z.array(z.string()),
       // Each skill listed here links back to this project in the Skills section.

@@ -15,7 +15,7 @@ tagline: What things cost in the Philippines today, from official government dat
 summary: A price tracker for rice, meat, vegetables, fuel, LPG, electricity, water, fares, exchange rates, medicines and gadgets. A Python pipeline reads the government's PDF and CSV reports and the big stores' catalogs twice a day, and publishes them as a fast app with no server to run.
 year: 2026
 status: Live
-order: 3
+order: 3.3
 featured: true
 accent: '#15803d'
 live: https://presyo.pages.dev
