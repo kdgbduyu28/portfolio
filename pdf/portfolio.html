@@ -190,7 +190,7 @@
 <!-- 04 Python -->
 <section class="page">
   <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>04 / 05</span></div>
-  <h1>Python backends and data</h1>
+  <h1>Backends, data and integrations</h1>
 
   <div class="pyproj">
     <div>
@@ -208,26 +208,29 @@
     </div>
   </div>
 
-  <div class="pyproj phone-r">
+  <div class="pyproj phone-r" style="grid-template-columns: 1fr 1.3in">
     <div>
       <h2>Presyo <span class="badge live plain">Live</span> <a class="link" href="https://presyo.pages.dev">presyo.pages.dev</a></h2>
       <p>What things cost in the Philippines today. A Python pipeline reads 19 government and store sources twice a day into static JSON for an Expo web app with no backend.</p>
       <ul class="covers">
         <li>Every place name is matched to a list of 1,736 official places, so "Sta. Cruz" and "Santa Cruz" land in the same town.</li>
         <li>Each source fails on its own: a broken government PDF skips only itself.</li>
-        <li>Wet-market prices on a map, gadget price history with drop alerts, English and Filipino.</li>
-        <li>Feeds the meal planner in Gawain with real prices.</li>
       </ul>
       <p class="stack">Python, httpx, pdfplumber, shapely, GitHub Actions, Expo</p>
     </div>
     <div class="phone"><img src="img/presyo.jpg" alt="Presyo home screen"></div>
   </div>
 
-  <div class="pyproj full">
+  <div class="pyproj pair">
     <div>
       <h2>Groundwork <span class="badge plain">Source only</span> <a class="link" href="https://github.com/kdgbduyu28/groundwork">GitHub ↗</a></h2>
-      <p>An AI agent that answers questions from documentation and checks its own citations. It searches, judges whether the results are good enough, searches again if not, and labels an answer "unverified" when a claim isn't backed by the passage it cites.</p>
-      <p class="stack">Python, LangGraph, Claude API, FastAPI, pgvector, Next.js · hybrid search with re-ranking · 50 golden test questions</p>
+      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites.</p>
+      <p class="stack">Python, LangGraph, Claude API, pgvector · 50 golden test questions</p>
+    </div>
+    <div>
+      <h2>Daloy <span class="badge plain">In progress</span> <a class="link" href="https://github.com/kdgbduyu28/Daloy">GitHub ↗</a></h2>
+      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay.</p>
+      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL · 270 tests</p>
     </div>
   </div>
 </section>

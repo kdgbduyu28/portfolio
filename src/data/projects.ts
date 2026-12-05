@@ -35,6 +35,7 @@ export const SKILL_GROUPS: { title: string; skills: { name: string; blurb: strin
     skills: [
       { name: 'AWS serverless', blurb: 'Lambda, API Gateway, AppSync, Step Functions, EventBridge and DynamoDB.' },
       { name: 'Node.js & GraphQL', blurb: 'REST and GraphQL APIs over dozens of services.' },
+      { name: 'Messaging & integrations', blurb: 'RabbitMQ with an outbox, idempotent consumers, retries and dead letters; partner APIs over REST, GraphQL, webhooks and SOAP.' },
       { name: 'Python APIs (Django, FastAPI)', blurb: 'FastAPI and Django REST Framework on Postgres: typed schemas, OpenAPI docs, job queues and pytest against a real database.' },
       { name: 'Payments (Stripe Connect)', blurb: 'Split tender, payouts, deposit holds, refunds and disputes, to the cent.' },
       { name: 'Supabase & PostgreSQL', blurb: 'Schemas, migrations, PL/pgSQL, triggers and full-text search.' },

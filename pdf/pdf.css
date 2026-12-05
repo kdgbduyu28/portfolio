@@ -201,3 +201,5 @@ b, strong { font-weight: 600; }
 .pyproj .covers li { margin-top: 3px; }
 .pyproj .stack { color: var(--muted); margin-top: 7px; }
 .pyproj.full { grid-template-columns: 1fr; }
+.pyproj.pair { grid-template-columns: 1fr 1fr; gap: 0.35in; }
+.pyproj.pair h2 .link { font-size: 12px; }
