@@ -27,6 +27,7 @@ const links = [
             <li>
               <a
                 href={l.href}
+                data-track={l.label}
                 class="group flex items-center justify-between gap-4 py-4"
                 {...(l.href.endsWith('.pdf') ? { target: '_blank', rel: 'noopener' } : {})}
               >

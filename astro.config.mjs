@@ -8,7 +8,7 @@ import { SITE } from './src/data/site.ts';
 // https://astro.build/config
 export default defineConfig({
   site: SITE.url,
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/stats') })],
   vite: {
     plugins: [tailwindcss()],
   },

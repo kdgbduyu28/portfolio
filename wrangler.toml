@@ -1,0 +1,11 @@
+# Cloudflare Pages config, read by `wrangler pages deploy` (scripts/release.sh) and `wrangler pages dev`.
+name = "timothy-borja"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-10-15"
+
+# Analytics (functions/api/track.ts, functions/api/stats.ts). README → Analytics has the one-time setup.
+[[d1_databases]]
+binding = "DB"
+database_name = "portfolio-analytics"
+database_id = "7e498d64-2acd-4a8a-8fd8-dec2ea96346d"
+migrations_dir = "migrations"

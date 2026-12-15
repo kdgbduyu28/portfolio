@@ -1,0 +1,222 @@
+---
+// Private analytics dashboard. Not linked anywhere, kept out of search and the sitemap.
+// Data comes from /api/stats (functions/api/stats.ts) with the key saved in this browser.
+// Opening this page also stops this browser from being counted (analytics:off).
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Stats" description="Private site analytics." noindex>
+  <section class="wrap pt-14 pb-20 lg:pt-20" id="stats">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Private</p>
+        <h1 class="h-display mt-3 text-4xl sm:text-5xl">Site stats</h1>
+      </div>
+      <div class="flex items-center gap-2" data-when="ready" hidden>
+        <div class="flex rounded-full border border-line p-1 text-sm" role="group" aria-label="Period">
+          <button type="button" data-days="7" class="rounded-full px-3 py-1">7 days</button>
+          <button type="button" data-days="30" class="rounded-full px-3 py-1">30 days</button>
+          <button type="button" data-days="90" class="rounded-full px-3 py-1">90 days</button>
+        </div>
+        <button type="button" data-forget class="btn-ghost text-sm">Forget key</button>
+      </div>
+    </div>
+
+    <form data-when="locked" hidden class="mt-10 flex max-w-md flex-col gap-3">
+      <label for="stats-key" class="text-sm text-muted">Stats key</label>
+      <input
+        id="stats-key"
+        name="key"
+        type="password"
+        autocomplete="current-password"
+        required
+        class="rounded-xl border border-line bg-card px-4 py-3"
+      />
+      <button class="btn-primary self-start">Open stats</button>
+      <p class="text-sm text-muted" data-error></p>
+    </form>
+
+    <p data-when="message" hidden class="mt-10 text-muted"></p>
+
+    <div data-when="ready" hidden>
+      <div class="mt-10 grid grid-cols-3 gap-3" data-totals></div>
+      <div class="mt-6 rounded-2xl border border-line bg-card p-5">
+        <p class="text-sm text-muted">Views per day</p>
+        <div class="mt-4" data-chart></div>
+      </div>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-card p-5"><p class="text-sm text-muted">Top clicks</p><ul class="mt-4 space-y-3" data-list="clicks"></ul></div>
+        <div class="rounded-2xl border border-line bg-card p-5"><p class="text-sm text-muted">Top pages</p><ul class="mt-4 space-y-3" data-list="pages"></ul></div>
+        <div class="rounded-2xl border border-line bg-card p-5"><p class="text-sm text-muted">Came from</p><ul class="mt-4 space-y-3" data-list="referrers"></ul></div>
+        <div class="rounded-2xl border border-line bg-card p-5">
+          <p class="text-sm text-muted">Countries (visitors)</p><ul class="mt-4 space-y-3" data-list="countries"></ul>
+          <p class="mt-6 text-sm text-muted">Devices (visitors)</p><ul class="mt-4 space-y-3" data-list="devices"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  type Row = { name: string | null; n: number };
+  type Click = { label: string | null; target: string | null; path: string; n: number };
+  type Stats = {
+    days: number;
+    since: string;
+    totals: { views: number; visitors: number; clicks: number };
+    daily: { day: string; views: number; visitors: number }[];
+    pages: Row[];
+    clicks: Click[];
+    referrers: Row[];
+    countries: Row[];
+    devices: Row[];
+  };
+
+  const KEY = 'analytics:key';
+  const DAYS = 'analytics:days';
+
+  const esc = (s: unknown) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  // Internal links show as paths, external as host + path.
+  const short = (href: string | null) => {
+    if (!href) return '';
+    try {
+      const u = new URL(href, location.href);
+      if (u.origin === location.origin) return u.pathname + u.hash;
+      return (u.host + u.pathname).replace(/\/$/, '');
+    } catch {
+      return href;
+    }
+  };
+
+  const countryName = (code: string | null) => {
+    if (!code) return 'Unknown';
+    try {
+      return new Intl.DisplayNames(undefined, { type: 'region' }).of(code) ?? code;
+    } catch {
+      return code;
+    }
+  };
+
+  const bars = (items: { name: string; sub?: string; n: number }[]) => {
+    if (!items.length) return '<li class="text-sm text-muted">Nothing yet.</li>';
+    const max = Math.max(...items.map((i) => i.n));
+    return items
+      .map(
+        (i) => `<li>
+          <div class="flex items-baseline justify-between gap-3 text-sm">
+            <span class="min-w-0 truncate"><span class="font-medium">${esc(i.name)}</span>${
+              i.sub ? ` <span class="text-muted">${esc(i.sub)}</span>` : ''
+            }</span>
+            <span class="font-mono tabular-nums">${i.n}</span>
+          </div>
+          <div class="mt-1 h-1.5 rounded-full bg-accent-soft"><div class="h-full rounded-full bg-accent" style="width:${(i.n / max) * 100}%"></div></div>
+        </li>`,
+      )
+      .join('');
+  };
+
+  // Every day in the range, including days with no views.
+  const chart = (s: Stats) => {
+    const byDay = new Map(s.daily.map((d) => [d.day, d]));
+    const days: { day: string; views: number; visitors: number }[] = [];
+    for (let i = s.days - 1; i >= 0; i--) {
+      const day = new Date(Date.now() - i * 86_400_000).toISOString().slice(0, 10);
+      days.push(byDay.get(day) ?? { day, views: 0, visitors: 0 });
+    }
+    const max = Math.max(1, ...days.map((d) => d.views));
+    const w = 100 / days.length;
+    const rects = days
+      .map((d, i) => {
+        const h = (d.views / max) * 100;
+        return `<rect x="${i * w + w * 0.15}" y="${100 - h}" width="${w * 0.7}" height="${h}" rx="0.6" class="fill-accent"><title>${d.day}: ${d.views} views, ${d.visitors} visitors</title></rect>`;
+      })
+      .join('');
+    return `<svg viewBox="0 0 100 100" preserveAspectRatio="none" class="h-40 w-full" role="img" aria-label="Views per day">${rects}</svg>
+      <div class="mt-2 flex justify-between font-mono text-xs text-muted"><span>${days[0].day}</span><span>peak ${max}</span><span>${days[days.length - 1].day}</span></div>`;
+  };
+
+  function init() {
+    const root = document.getElementById('stats');
+    if (!root) return;
+    const $ = <T extends Element>(sel: string) => root.querySelector<T>(sel)!;
+
+    try {
+      localStorage.setItem('analytics:off', '1');
+    } catch {}
+
+    const show = (state: 'locked' | 'ready' | 'message', message = '') => {
+      root.querySelectorAll<HTMLElement>('[data-when]').forEach((el) => (el.hidden = el.dataset.when !== state));
+      if (state === 'message') $('[data-when="message"]').textContent = message;
+    };
+
+    const render = (s: Stats) => {
+      $('[data-totals]').innerHTML = [
+        ['Views', s.totals.views],
+        ['Visitors', s.totals.visitors],
+        ['Clicks', s.totals.clicks],
+      ]
+        .map(
+          ([label, n]) =>
+            `<div class="rounded-2xl border border-line bg-card p-5"><p class="text-sm text-muted">${label}</p><p class="h-display mt-1 text-3xl tabular-nums">${n}</p></div>`,
+        )
+        .join('');
+      $('[data-chart]').innerHTML = chart(s);
+      $('[data-list="clicks"]').innerHTML = bars(
+        s.clicks.map((c) => ({ name: c.label || short(c.target) || '(no label)', sub: `${short(c.target)} · on ${c.path}`, n: c.n })),
+      );
+      $('[data-list="pages"]').innerHTML = bars(s.pages.map((r) => ({ name: r.name ?? '', n: r.n })));
+      $('[data-list="referrers"]').innerHTML = bars(s.referrers.map((r) => ({ name: r.name ?? '', n: r.n })));
+      $('[data-list="countries"]').innerHTML = bars(s.countries.map((r) => ({ name: countryName(r.name), n: r.n })));
+      $('[data-list="devices"]').innerHTML = bars(s.devices.map((r) => ({ name: r.name ?? 'Unknown', n: r.n })));
+      root.querySelectorAll<HTMLButtonElement>('[data-days]').forEach((b) => {
+        const on = Number(b.dataset.days) === s.days;
+        b.classList.toggle('bg-ink', on);
+        b.classList.toggle('text-paper', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+    };
+
+    const load = async (key: string, days: string) => {
+      const res = await fetch(`/api/stats?days=${days}`, { headers: { authorization: `Bearer ${key}` } }).catch(() => null);
+      if (!res) return show('message', "Couldn't reach the stats API.");
+      if (res.status === 401) {
+        localStorage.removeItem(KEY);
+        show('locked');
+        $('[data-error]').textContent = 'That key is wrong.';
+        return;
+      }
+      if (!res.ok) {
+        const body = (await res.json().catch(() => ({}))) as { error?: string };
+        return show('message', body.error ?? `Stats API error ${res.status}.`);
+      }
+      localStorage.setItem(KEY, key);
+      localStorage.setItem(DAYS, days);
+      render((await res.json()) as Stats);
+      show('ready');
+    };
+
+    $<HTMLFormElement>('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const key = new FormData(e.currentTarget as HTMLFormElement).get('key');
+      if (typeof key === 'string' && key) load(key, localStorage.getItem(DAYS) ?? '30');
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-days]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const key = localStorage.getItem(KEY);
+        if (key) load(key, b.dataset.days!);
+      }),
+    );
+    $('[data-forget]').addEventListener('click', () => {
+      localStorage.removeItem(KEY);
+      show('locked');
+    });
+
+    const saved = localStorage.getItem(KEY);
+    if (saved) load(saved, localStorage.getItem(DAYS) ?? '30');
+    else show('locked');
+  }
+
+  document.addEventListener('astro:page-load', init);
+</script>

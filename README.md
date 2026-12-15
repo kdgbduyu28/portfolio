@@ -85,6 +85,40 @@ Messages arrive with Reply-To set to the visitor, so hitting reply answers them.
 
 Cloudflare's test keys always pass: build with `PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build`, put `TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA` and the other three values in `.dev.vars`, then run `npx wrangler pages dev dist`.
 
+## Analytics
+
+The site counts its own page views and clicks; no third-party script, no cookies, no IPs stored.
+
+- **What's sent:** every page view (page transitions included) and every click on a link or button go to `/api/track` (`functions/api/track.ts`) as a beacon from `src/layouts/Base.astro`. A link's name is its `data-track` attribute if it has one, else its text.
+- **What's stored** (Cloudflare D1, table in `migrations/0001_events.sql`): page, click label and link, external referrer host, country, device type, and a visitor hash that changes daily (hash of a secret + date + IP + browser; the IP itself is never kept). Bots are dropped by user agent.
+- **Reading it:** open [/stats](https://timothy-borja.pages.dev/stats) and enter your `STATS_KEY`. It's kept in that browser, and that browser stops being counted. The page is `noindex` and not in the sitemap.
+
+### Turning it on (once)
+
+```bash
+npx wrangler d1 create portfolio-analytics
+```
+
+Paste the `database_id` it prints into `wrangler.toml` (replacing `REPLACE_WITH_D1_DATABASE_ID`), then:
+
+```bash
+npx wrangler d1 migrations apply portfolio-analytics --remote
+```
+
+```bash
+npx wrangler pages secret put STATS_KEY --project-name timothy-borja
+```
+
+Use a long random value for the key (`openssl rand -hex 24`), then redeploy with `./scripts/release.sh`. With `wrangler.toml` present, Pages reads bindings from it instead of the dashboard; secrets are unaffected.
+
+### Testing locally
+
+```bash
+npx wrangler d1 migrations apply portfolio-analytics --local
+```
+
+Put `STATS_KEY=dev` in `.dev.vars`, run `npm run build && npx wrangler pages dev dist`, browse a few pages, then open `/stats` with key `dev`. Helper tests: `node --test tests/*.test.ts`.
+
 ## Deploy
 
 ```bash

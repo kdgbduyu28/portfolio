@@ -9,9 +9,11 @@ import { SITE } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Keep the page out of search engines (the private /stats page). */
+  noindex?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
@@ -24,6 +26,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -58,6 +61,53 @@ const ogImage = new URL('/og.png', Astro.site);
         apply(document);
         document.addEventListener('astro:before-swap', (e) => apply(e.newDocument));
       })();
+    </script>
+
+    <!--
+      Analytics: one beacon per page view (page transitions included) and per click on a link or
+      button, to /api/track (functions/api/track.ts). No cookies. A browser that has opened
+      /stats sets analytics:off and never sends anything. Add data-track="…" to name a link.
+    -->
+    <script>
+      const OFF = 'analytics:off';
+      const off = () => {
+        try {
+          return localStorage.getItem(OFF) === '1' || location.pathname.startsWith('/stats');
+        } catch {
+          return false;
+        }
+      };
+      const send = (event: Record<string, string>) => {
+        if (off()) return;
+        const body = JSON.stringify({ ...event, path: location.pathname });
+        if (!navigator.sendBeacon?.('/api/track', body)) {
+          fetch('/api/track', { method: 'POST', body, keepalive: true }).catch(() => {});
+        }
+      };
+
+      let first = true;
+      document.addEventListener('astro:page-load', () => {
+        // Only the first page of a visit has a meaningful referrer.
+        send({ type: 'view', referrer: first ? document.referrer : '' });
+        first = false;
+      });
+
+      document.addEventListener(
+        'click',
+        (e) => {
+          const el = (e.target as Element | null)?.closest?.('a[href], button, [data-track]');
+          if (!el) return;
+          const label =
+            el.getAttribute('data-track') ||
+            el.getAttribute('aria-label') ||
+            el.textContent?.replace(/\s+/g, ' ').trim() ||
+            el.getAttribute('title') ||
+            '';
+          const href = el.getAttribute('href');
+          send({ type: 'click', label, target: href ? new URL(href, location.href).href : '' });
+        },
+        { capture: true },
+      );
     </script>
 
     <!-- App-like page transitions; icons morph between the app list and each app's page. -->
