@@ -93,6 +93,14 @@ The site counts its own page views and clicks; no third-party script, no cookies
 - **What's stored** (Cloudflare D1, table in `migrations/0001_events.sql`): page, click label and link, external referrer host, country, device type, and a visitor hash that changes daily (hash of a secret + date + IP + browser; the IP itself is never kept). Bots are dropped by user agent.
 - **Reading it:** open [/stats](https://timothy-borja.pages.dev/stats) and enter your `STATS_KEY`. It's kept in that browser, and that browser stops being counted. The page is `noindex` and not in the sitemap.
 
+### Error and CSP reports from the apps
+
+The site also collects reports from the other live apps; both show on /stats (last 7 days, grouped).
+
+- **`POST /api/report/error`** (`functions/api/report/error.ts`): JSON `{app, message, stack?, url?, ua?, release?}`. `app` must be one of `APPS` in `functions/_lib/reports.ts`; message is cut to 500 chars, stack to 4000. CORS allows the apps' `*.pages.dev` origins (and their preview deploys, and localhost). 10 reports per IP per minute (429 after that). Answers 204 when stored.
+- **`POST /api/report/csp`** (`functions/api/report/csp.ts`): takes `application/csp-report` (report-uri) and `application/reports+json` (report-to). Stored once per (directive, blocked host, page origin) with a count. Reports from pages outside the apps' origins are dropped.
+- Tables in `migrations/0002_reports.sql`.
+
 ### Turning it on (once)
 
 ```bash

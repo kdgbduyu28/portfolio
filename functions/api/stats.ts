@@ -49,6 +49,21 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
        WHERE type = 'view' AND day >= ?1 GROUP BY device ORDER BY n DESC`),
   ]);
 
+  // Error and CSP reports from the apps (functions/api/report/*): always the last 7 days, grouped.
+  const weekAgo = Date.now() - 7 * 86_400_000;
+  const [errors, csp] = await env.DB.batch([
+    env.DB.prepare(
+      `SELECT app, message, COUNT(*) AS n, MAX(ts) AS last_ts,
+              (SELECT e2.url FROM error_reports e2 WHERE e2.app = e.app AND e2.message = e.message ORDER BY e2.ts DESC LIMIT 1) AS url,
+              (SELECT e2.release FROM error_reports e2 WHERE e2.app = e.app AND e2.message = e.message ORDER BY e2.ts DESC LIMIT 1) AS release
+       FROM error_reports e WHERE ts >= ?1 GROUP BY app, message ORDER BY n DESC, last_ts DESC LIMIT 50`,
+    ).bind(weekAgo),
+    env.DB.prepare(
+      `SELECT directive, blocked_host, document_origin, count AS n, last_seen AS last_ts, sample
+       FROM csp_reports WHERE last_seen >= ?1 ORDER BY count DESC, last_seen DESC LIMIT 50`,
+    ).bind(weekAgo),
+  ]);
+
   const t = (totals.results[0] ?? {}) as Record<string, number | null>;
   return json({
     days,
@@ -60,5 +75,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     referrers: referrers.results,
     countries: countries.results,
     devices: devices.results,
+    errors: errors.results,
+    csp: csp.results,
   });
 };

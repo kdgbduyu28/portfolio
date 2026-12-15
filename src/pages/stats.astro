@@ -53,6 +53,10 @@ import Base from '../layouts/Base.astro';
           <p class="mt-6 text-sm text-muted">Devices (visitors)</p><ul class="mt-4 space-y-3" data-list="devices"></ul>
         </div>
       </div>
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <div class="rounded-2xl border border-line bg-card p-5"><p class="text-sm text-muted">App errors (last 7 days)</p><ul class="mt-4 space-y-3" data-list="errors"></ul></div>
+        <div class="rounded-2xl border border-line bg-card p-5"><p class="text-sm text-muted">CSP violations (last 7 days)</p><ul class="mt-4 space-y-3" data-list="csp"></ul></div>
+      </div>
     </div>
   </section>
 </Base>
@@ -60,6 +64,8 @@ import Base from '../layouts/Base.astro';
 <script>
   type Row = { name: string | null; n: number };
   type Click = { label: string | null; target: string | null; path: string; n: number };
+  type ErrorRow = { app: string; message: string; n: number; last_ts: number; url: string | null; release: string | null };
+  type CspRow = { directive: string; blocked_host: string; document_origin: string; n: number; last_ts: number; sample: string | null };
   type Stats = {
     days: number;
     since: string;
@@ -70,6 +76,8 @@ import Base from '../layouts/Base.astro';
     referrers: Row[];
     countries: Row[];
     devices: Row[];
+    errors: ErrorRow[];
+    csp: CspRow[];
   };
 
   const KEY = 'analytics:key';
@@ -170,6 +178,21 @@ import Base from '../layouts/Base.astro';
       $('[data-list="referrers"]').innerHTML = bars(s.referrers.map((r) => ({ name: r.name ?? '', n: r.n })));
       $('[data-list="countries"]').innerHTML = bars(s.countries.map((r) => ({ name: countryName(r.name), n: r.n })));
       $('[data-list="devices"]').innerHTML = bars(s.devices.map((r) => ({ name: r.name ?? 'Unknown', n: r.n })));
+      const when = (ts: number) => new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+      $('[data-list="errors"]').innerHTML = bars(
+        (s.errors ?? []).map((e) => ({
+          name: `${e.app}: ${e.message}`,
+          sub: [e.release, short(e.url), `last ${when(e.last_ts)}`].filter(Boolean).join(' · '),
+          n: e.n,
+        })),
+      );
+      $('[data-list="csp"]').innerHTML = bars(
+        (s.csp ?? []).map((c) => ({
+          name: `${c.directive} → ${c.blocked_host}`,
+          sub: [short(c.document_origin), c.sample ? short(c.sample) : null, `last ${when(c.last_ts)}`].filter(Boolean).join(' · '),
+          n: c.n,
+        })),
+      );
       root.querySelectorAll<HTMLButtonElement>('[data-days]').forEach((b) => {
         const on = Number(b.dataset.days) === s.days;
         b.classList.toggle('bg-ink', on);
