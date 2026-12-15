@@ -7,6 +7,8 @@ iconImage: ../../assets/projects/habulan-icon.png
 device: browser
 screens:
   - { image: ../../assets/projects/habulan-footpath.jpg, caption: 'Old Footpath, World 1: Totoy follows the objective marker toward a ledge in the Haunted Forest' }
+  - { image: ../../assets/projects/habulan-ravine.jpg, caption: 'Broken Bridge, World 1: the trail climbs out of the forest and crosses a ravine on a plank bridge' }
+  - { image: ../../assets/projects/habulan-arena.jpg, caption: 'The Aswang''s arena: stone pillars to hide behind when she dives from the dark' }
   - { image: ../../assets/projects/habulan-lobby.jpg, caption: 'The campfire lobby: pick a hero, take quests, buy upgrades and change equipment' }
   - { image: ../../assets/projects/habulan-map.jpg, caption: 'The world map: World 1, The Haunted Forest, with the hero-only extras still to find' }
   - { image: ../../assets/projects/habulan-level.jpg, caption: 'Each level card: recommended level, missing extras, and the hero you take in' }
@@ -29,13 +31,14 @@ highlights:
   - 'One Godot 4 project ships to Android (an APK built and signed by GitHub Actions on a version tag) and the browser (Cloudflare Pages), with touch, keyboard and gamepad controls'
   - 'A follow camera that avoids walls and recentres itself, lock-on that cycles targets and prefers a boss''s weak point, and block, dodge and counter with stamina'
   - 'Levels are written as data: text layouts assembled into scenes by a tool, with a solver that proves every hero can finish every level'
+  - 'Per-level heightmaps raise the forest into hills around the paths, and a playtime estimator holds every World 1 level to an 8–12 minute target for each hero'
   - 'Puzzles per hero: heavy blocks and breakable barriers for Totoy, ropes, distant switches and fire for Nene, hidden paths and magic mechanisms for Boy Teks'
   - 'An Aswang boss that splits into shadow doubles and dives from the dark, and a Spirit Lantern that lights hidden routes and secrets'
   - 'Campfire lobby with quests from the Ermitanyo, upgrades from Misteryosong Tao, charms, equipment, a versioned save and mid-level checkpoints that resume on the next launch'
   - 'CC0 KayKit models recoloured with palette tiles, and folklore creatures built from code, so there''s no 3D modelling tool in the pipeline'
-  - 'Game rules are plain GDScript with 455 GUT tests, and a headless smoke run loads every scene in CI'
+  - 'Game rules are plain GDScript with 482 GUT tests, and a headless smoke run loads every scene in CI'
 stats:
-  - { value: '455', label: 'unit tests for the game rules' }
+  - { value: '482', label: 'unit tests for the game rules' }
   - { value: '6', label: 'levels in World 1' }
   - { value: '3', label: 'heroes, each with their own puzzles' }
 ---
@@ -58,9 +61,9 @@ I wanted a game I'd actually play on my phone, and a showcase anyone can open in
 
 - **Godot 4.7, Compatibility renderer:** the same project runs on phones and in WebGL 2, in a toon style that stays fast on mid-range Android.
 - **Data-driven levels:** levels are text layouts plus JSON for enemies, puzzles, NPCs and objectives. A builder turns them into scenes, and a validator walks each level as each hero to prove the main path can be finished.
-- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 455 GUT tests, plus a headless smoke run of every scene.
+- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 482 GUT tests, plus a headless smoke run of every scene.
 - **Shipping:** a version tag builds and signs the APK and attaches it to a GitHub release. The web build goes to Cloudflare Pages, with the engine gzipped under Pages' 25 MB file limit.
 
 ## Where it stands
 
-Version 0.2.0-alpha.4 is live in the browser and as an APK: the lobby, the world map and all six levels of World 1, with all three heroes. Next is a level-design pass (more height and variety, clearer puzzle hints, timed playtests), then World 2, Duwende Village.
+Version 0.2.0 is live in the browser and as an APK: the lobby, the world map and all six levels of World 1, with all three heroes. The levels climb to lookouts, cross ravines on bridges and mix ambushes, elites and signposted puzzles, at roughly 8–12 minutes each. Next is World 2, Duwende Village.
