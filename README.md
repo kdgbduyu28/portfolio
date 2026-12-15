@@ -2,6 +2,11 @@
 
 Tim Borja's portfolio site: case studies with live demos, work history, skills tied to the projects that prove them, the résumé and technical portfolio as PDFs, and a contact form.
 
+<p align="center">
+  <img src="docs/screenshot.png" alt="The portfolio site on a desktop browser" width="72%">
+  <img src="docs/screenshot-mobile.png" alt="The portfolio site on a phone" width="22%">
+</p>
+
 Built with [Astro](https://astro.build) and Tailwind CSS 4. Every page is static HTML, so it's fast and search engines can read it. The contact form is the only server code: one Cloudflare Pages Function.
 
 ## Run it
