@@ -26,3 +26,8 @@ pnpm-debug.log*
 # Cloudflare local secrets (wrangler pages dev)
 .dev.vars
 .wrangler/
+
+# Secrets and local settings
+.env.*
+.claude/settings.local.json
+!.env.example
