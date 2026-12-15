@@ -1,0 +1,37 @@
+name: Monitor
+
+# Loads every live app in headless Chromium and pings the Render APIs (monitor/check.mjs).
+# A failing target gets one open issue "Monitor: <name> failing" (commented on each failing run),
+# closed again when it passes.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check live sites and APIs
+        run: node monitor/check.mjs
+        env:
+          MONITOR_ISSUES: '1'
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

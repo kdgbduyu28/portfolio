@@ -101,6 +101,10 @@ The site also collects reports from the other live apps; both show on /stats (la
 - **`POST /api/report/csp`** (`functions/api/report/csp.ts`): takes `application/csp-report` (report-uri) and `application/reports+json` (report-to). Stored once per (directive, blocked host, page origin) with a count. Reports from pages outside the apps' origins are dropped.
 - Tables in `migrations/0002_reports.sql`.
 
+### Monitoring
+
+`.github/workflows/monitor.yml` runs `monitor/check.mjs` every 6 hours (and on demand): each live app is loaded in headless Chromium (HTTP 200, no uncaught page errors, body text, HSTS + nosniff headers) and the Kita and Sukat APIs' health routes are pinged. A failing target gets one open issue, `Monitor: <name> failing`, which is closed when it passes again. Run it locally with `node monitor/check.mjs` (after `npx playwright install chromium`).
+
 ### Turning it on (once)
 
 ```bash
