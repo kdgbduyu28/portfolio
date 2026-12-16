@@ -33,7 +33,7 @@ highlights:
   - 'Reconciliation in integer centavos finds short payouts, two payouts in one deposit, stuck COD remittances and fees charged twice, each explained in plain language'
   - 'An MCP server exposes the same read-only tools to Claude Desktop or any MCP client, per-seller and under the same row-level security'
 stats:
-  - { value: '198', label: 'backend and frontend tests' }
+  - { value: '207', label: 'backend and frontend tests' }
   - { value: '30', label: 'SQL attack queries refused' }
   - { value: '6', label: 'eval sets on known answers' }
 ---

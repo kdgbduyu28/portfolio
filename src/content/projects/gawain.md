@@ -40,7 +40,7 @@ highlights:
   - Optional sign-in syncs a household across phones and browsers, and keeps working offline in between
   - "Smart-home triggers: a Home Assistant sensor, an NFC tag or a button can mark a chore done or start the washer timer, and reminders can be spoken on a Sonos or Nest speaker"
 stats:
-  - { value: '188', label: 'automated tests' }
+  - { value: '189', label: 'automated tests' }
   - { value: '3', label: 'platforms, one codebase' }
   - { value: '0', label: 'sign-ups needed; sync is optional' }
 ---

@@ -27,13 +27,13 @@ const tiles = [
   {
     key: 'pwa',
     title: 'Web apps that feel installed',
-    text: 'Installable web apps with a manifest, service workers and Web Push, served from Cloudflare\'s edge with fast static pages and proper link previews.',
-    apps: pick('pabili', 'gawain', 'clinic-platform', 'bayarin'),
+    text: 'Installable web apps with a manifest, offline service workers and Web Push, served from Cloudflare\'s edge with fast static pages, security headers and proper link previews.',
+    apps: pick('pabili', 'presyo', 'lipad', 'gawain', 'clinic-platform', 'bayarin'),
   },
   {
     key: 'auth',
     title: 'Sign-in and accounts, done properly',
-    text: 'Email and Google sign-in, password reset, bot protection with Turnstile, roles per account, and every rule enforced by the database rather than the page.',
+    text: 'Email and Google sign-in, two-step sign-in with an authenticator app, password reset, bot protection with Turnstile, roles per account, and every rule enforced by the database rather than the page.',
     apps: pick('clinic-platform', 'gawain', 'food-delivery-platform'),
   },
   {
@@ -45,8 +45,8 @@ const tiles = [
   {
     key: 'offline',
     title: 'Built for bad Wi-Fi',
-    text: "Clients that tell 'no internet' apart from 'our servers are down', pause polling while offline and resync the moment you're back.",
-    apps: pick('food-delivery-platform', 'gawain'),
+    text: "Clients that tell 'no internet' apart from 'our servers are down', keep a read-only copy for when the Wi-Fi drops, pause polling while offline and resync the moment you're back.",
+    apps: pick('food-delivery-platform', 'clinic-platform', 'gawain', 'presyo'),
   },
   {
     key: 'track',
@@ -63,8 +63,8 @@ const tiles = [
   {
     key: 'release',
     title: 'One command to the stores',
-    text: 'fastlane and EAS pipelines that ship four apps to TestFlight, the App Store and Google Play, with dry runs and recovery.',
-    apps: pick('food-delivery-platform', 'pabili'),
+    text: 'fastlane and EAS pipelines that ship four apps to TestFlight, the App Store and Google Play, with dry runs and recovery, and one shared GitHub Actions workflow that builds signed Android releases for four Expo apps.',
+    apps: pick('food-delivery-platform', 'kanta', 'gawain', 'pabili', 'presyo'),
   },
   {
     key: 'adaptive',

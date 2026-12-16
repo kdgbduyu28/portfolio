@@ -64,13 +64,13 @@
 <section class="page">
   <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>02 / 05</span></div>
   <h1>D-Touch Health Platform <span class="badge">Pre-launch</span></h1>
-  <p class="lede">Clinic management SaaS web app for many clinics on one backend: booking board, tooth charting, prescriptions, treatment estimates, and billing with GCash and QR Ph.</p>
-  <p class="meta">Sole engineer · Jan 2024 – present · Rewritten from Flutter to React Native · Running on test data only</p>
+  <p class="lede">Clinic management SaaS web app for many clinics on one backend: booking board, tooth charting, prescriptions, treatment estimates, and billing with GCash and QR Ph, two-step sign-in and booking without an account.</p>
+  <p class="meta">Sole engineer · Jan 2024 – present · Rewritten from Flutter to React Native · First clinic set up, no patient records yet</p>
 
   <div class="stats">
     <div><b>4</b><span>apps on one backend</span></div>
-    <div><b>96</b><span>row-level security policies</span></div>
-    <div><b>192</b><span>tests</span></div>
+    <div><b>132</b><span>row-level security policies</span></div>
+    <div><b>256</b><span>app tests</span></div>
   </div>
 
   <h2 class="label">How it fits together</h2>
@@ -91,7 +91,7 @@
           <dl>
             <dt>Problem</dt><dd>Many clinics share one database, so a bug in any app could expose another clinic's data.</dd>
             <dt>Fix</dt><dd>Enforced every permission in PostgreSQL with row-level security.</dd>
-            <dt>Result</dt><dd>720+ automated database tests prove each clinic sees only its own data.</dd>
+            <dt>Result</dt><dd>795 automated database tests prove each clinic sees only its own data.</dd>
           </dl>
         </div>
         <div class="story">
@@ -146,7 +146,7 @@
   <p class="meta">Sole engineer · Python, FastAPI, PostgreSQL, React · Synthetic data · AI checked with a scripted model so far</p>
 
   <div class="stats">
-    <div><b>198</b><span>backend and frontend tests</span></div>
+    <div><b>207</b><span>backend and frontend tests</span></div>
     <div><b>30</b><span>SQL attack queries refused</span></div>
     <div><b>6</b><span>eval sets on known answers</span></div>
   </div>
@@ -224,13 +224,13 @@
   <div class="pyproj pair">
     <div>
       <h2>Groundwork <span class="badge plain">Source only</span> <a class="link" href="https://github.com/kdgbduyu28/groundwork">GitHub ↗</a></h2>
-      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites.</p>
-      <p class="stack">Python, LangGraph, Claude API, pgvector · 50 golden test questions</p>
+      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites. A Next.js UI streams the agent's steps live.</p>
+      <p class="stack">Python, LangGraph, Claude API, pgvector · 50 golden test questions · 85 tests</p>
     </div>
     <div>
       <h2>Daloy <span class="badge plain">In progress</span> <a class="link" href="https://github.com/kdgbduyu28/Daloy">GitHub ↗</a></h2>
-      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay.</p>
-      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL · 270 tests</p>
+      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay. Brands integrate through a public API with signed webhooks.</p>
+      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL · 353 tests</p>
     </div>
   </div>
 </section>
@@ -266,7 +266,7 @@
       <div class="phone"><img src="img/gawain.jpg" alt="Gawain today screen"></div>
       <h2>Gawain <span class="badge live plain">Live</span></h2>
       <p>Fits chores between meetings and plans weekly meals priced with Presyo data.</p>
-      <p class="stack">Expo, Supabase · 188 tests</p>
+      <p class="stack">Expo, Supabase · 189 tests</p>
       <p class="links"><a href="https://gawain-ccn.pages.dev">gawain-ccn.pages.dev</a></p>
     </div>
   </div>

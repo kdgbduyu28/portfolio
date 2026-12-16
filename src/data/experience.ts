@@ -29,13 +29,13 @@ export const EXPERIENCE: Job[] = [
     title: 'Sole engineer, clinic management SaaS',
     org: 'D-Touch Health Platform · business project',
     period: 'Jan 2024 – Present',
-    context: '4 React Native Web apps · Supabase / PostgreSQL · pre-launch, running on test data',
+    context: '4 React Native Web apps · Supabase / PostgreSQL · pre-launch, first clinic set up',
     project: 'clinic-platform',
     points: [
-      'Many clinics on one Supabase backend; no app server: 96 RLS policies, 100+ PL/pgSQL functions and 720+ checks for tenant isolation.',
+      'Many clinics on one Supabase backend; no app server: 132 RLS policies, 150+ PL/pgSQL functions and 795 checks for tenant isolation.',
       'Web-first: installable web apps with Web Push on Cloudflare Pages, with Android builds from the same code.',
-      'Exclusion constraints make double-booking impossible.',
-      'Booking board, tooth charting, billing with GCash / QR Ph, prescriptions, treatment estimates, CSV import with dry-run and undo, and a trigger-based audit log. 192 Vitest tests.',
+      'Exclusion constraints make double-booking impossible; two-step sign-in a clinic can require, enforced by the database on every request.',
+      'Booking board, tooth charting, billing with GCash / QR Ph, prescriptions, treatment estimates, CSV import with dry-run and undo, guest booking with SMS codes, patient data export and deletion requests, and a trigger-based audit log. 256 Vitest tests.',
     ],
   },
   {
