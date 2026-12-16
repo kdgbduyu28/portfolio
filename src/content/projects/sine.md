@@ -46,7 +46,7 @@ A "What this TV can play" screen lists the Dolby Vision profiles, HDR formats, d
 
 ## How it works
 
-- **Media3 first:** ExoPlayer on the TV's hardware decoders, with Jellyfin's FFmpeg build for audio formats the TV can't decode. Dolby Vision profiles 7 and 8 fall back to their HDR10 base layer when the chip can't decode them. Profile 5 has no base layer, so Sine says so instead of showing wrong colours.
+- **Media3 first:** ExoPlayer on the TV's hardware decoders, with Jellyfin's FFmpeg build for audio formats the TV can't decode. Dolby Vision profiles 7 and 8 fall back to their HDR10 base layer when the chip can't decode them. Profile 5 has no base layer, so Sine says so instead of showing wrong colors.
 - **mpv as the fallback:** libmpv runs behind Media3's `Player` interface through `SimpleBasePlayer`, so the player screen, track lists, subtitle delay and resume work the same on both. Sine switches by itself when Media3 reports an unsupported container or codec.
 - **One proxy for every source:** each source has its own Media3 data source, and a small localhost proxy with range requests lets mpv read all of them the same way.
 - **Media servers:** Jellyfin, Emby and Plex over their HTTP APIs, with direct play, the server's subtitles, and progress written back so you can finish on your phone. Plex signs in with a plex.tv link code.

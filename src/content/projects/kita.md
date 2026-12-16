@@ -11,7 +11,7 @@ screens:
   - { image: ../../assets/projects/kita-taxes.png, caption: 'Taxes: RR 16-2023 withholding per platform and quarter, checked against the BIR 2307s on file' }
   - { image: ../../assets/projects/kita-forecast.png, caption: 'A 13-week payout forecast and a borrowing capacity with every line of the formula shown' }
   - { image: ../../assets/projects/kita-phone.png, device: phone, caption: 'On a phone: the same overview, laid out for one hand', bar: '#ffffff', barText: dark }
-tagline: Where a Philippine online seller's money went, across Shopee, Lazada, TikTok and their own store, with an AI copilot that has to show its sources
+tagline: Where a Philippine online seller's money went, across Shopee, Lazada, TikTok Shop and their own store, with an AI copilot that has to show its sources
 summary: Kita ("earnings" in Filipino) gives an online seller one honest view of their money. It reconciles Shopee, Lazada and TikTok Shop reports, payment gateways and bank deposits into one ledger, flags short payouts, double-charged fees and missing refunds, checks the 1% withholding tax against BIR Form 2307s, forecasts the next 13 weeks of cash and shares a report with a lender. On top sits an AI copilot that answers questions like "why was my Lazada payout lower?" from the ledger, and the AI around it (report column mapping, 2307 reading, product matching) is built so code, not the model, decides what's true. All demo data is synthetic.
 year: 2026
 status: Live
@@ -46,7 +46,7 @@ I built Kita to do that job, and to try AI features where a wrong answer costs r
 
 ## What I built
 
-**Overview** shows a month as a waterfall from gross sales through vouchers, commission, fees, shipping, refunds and withholding to net, and what each channel still owes. **Ledger** lists every money event with an order drawer. **Channels** imports Shopee, Lazada and TikTok reports in any column layout, and has connectors for PayMongo, Xendit, Shopify and Xero. **Exceptions** lists what reconciliation found, each with a plain explanation and an "Ask AI" button. **Taxes** compares withholding per platform and quarter with the 2307s on file, with an upload that reads a 2307's fields. **Forecast** projects 13 weeks of payouts and an illustrative borrowing capacity, and **Share** gives a lender a link as a web page, JSON API or PDF, with expiry, a view log and revoke.
+**Overview** shows a month as a waterfall from gross sales through vouchers, commission, fees, shipping, refunds and withholding to net, and what each channel still owes. **Ledger** lists every money event with an order drawer. **Channels** imports Shopee, Lazada and TikTok Shop reports in any column layout, and has connectors for PayMongo, Xendit, Shopify and Xero. **Exceptions** lists what reconciliation found, each with a plain explanation and an "Ask AI" button. **Taxes** compares withholding per platform and quarter with the 2307s on file, with an upload that reads a 2307's fields. **Forecast** projects 13 weeks of payouts and an illustrative borrowing capacity, and **Share** gives a lender a link as a web page, JSON API or PDF, with expiry, a view log and revoke.
 
 The **Copilot** answers questions from the ledger with citations and can suggest a change for the seller to approve. It never writes anything itself.
 

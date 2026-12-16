@@ -14,7 +14,7 @@ screens:
   - { image: ../../assets/projects/habulan-level.jpg, caption: 'Each level card: recommended level, missing extras, and the hero you take in' }
   - { image: ../../assets/projects/habulan-phone.jpg, device: phone, caption: 'On a phone, held sideways: the campfire lobby', bar: '#0B0B10', barText: light }
 tagline: A 3D action-adventure set in Filipino folklore, with lock-on combat and puzzles, for phones and the browser
-summary: Habulan ("tag", the street game) is a third-person 3D action-adventure. From a campfire lobby you pick one of three heroes, pick a level on the world map and play it through. Totoy fights up close with an arnis stick and a trash-can lid, Nene picks off weak points and distant switches with her slingshot, and Boy Teks controls the field with Teks cards. Every level can be finished by any hero, and each hides extras only one of them can reach. World 1, The Haunted Forest, has four levels, a dungeon and the Aswang as its boss.
+summary: Habulan ("tag", the street game) is a third-person 3D action-adventure. From a campfire lobby you pick one of three heroes, pick a level on the world map and play it through. Totoy fights up close with an arnis stick and a trash-can lid, Nene picks off weak points and distant switches with her slingshot, and Boy Teks controls the field with Teks cards. Every level can be finished by any hero, and each hides extras only one of them can reach. World 1, The Haunted Forest, has six levels (four in the forest, a dungeon and the Aswang boss fight).
 year: 2026
 status: Live
 order: 9
@@ -29,13 +29,13 @@ stack: [Godot 4.7, GDScript, GL Compatibility renderer, GUT, KayKit low-poly ass
 skills: [Game development (Godot), Product design, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'One Godot 4 project ships to Android (an APK built and signed by GitHub Actions on a version tag) and the browser (Cloudflare Pages), with touch, keyboard and gamepad controls'
-  - 'A follow camera that avoids walls and recentres itself, lock-on that cycles targets and prefers a boss''s weak point, and block, dodge and counter with stamina'
+  - 'A follow camera that avoids walls and recenters itself, lock-on that cycles targets and prefers a boss''s weak point, and block, dodge and counter with stamina'
   - 'Levels are written as data: text layouts assembled into scenes by a tool, with a solver that proves every hero can finish every level'
   - 'Per-level heightmaps raise the forest into hills around the paths, and a playtime estimator holds every World 1 level to an 8–12 minute target for each hero'
   - 'Puzzles per hero: heavy blocks and breakable barriers for Totoy, ropes, distant switches and fire for Nene, hidden paths and magic mechanisms for Boy Teks'
   - 'An Aswang boss that splits into shadow doubles and dives from the dark, and a Spirit Lantern that lights hidden routes and secrets'
   - 'Campfire lobby with quests from the Ermitanyo, upgrades from Misteryosong Tao, charms, equipment, a versioned save and mid-level checkpoints that resume on the next launch'
-  - 'CC0 KayKit models recoloured with palette tiles, and folklore creatures built from code, so there''s no 3D modelling tool in the pipeline'
+  - 'CC0 KayKit models recolored with palette tiles, and folklore creatures built from code, so there''s no 3D modeling tool in the pipeline'
   - 'Game rules are plain GDScript with 482 GUT tests, and a headless smoke run loads every scene in CI'
 stats:
   - { value: '482', label: 'unit tests for the game rules' }

@@ -44,7 +44,7 @@ stats:
 
 A Filipino household pays a lot of bills, and they don't line up. Meralco, Maynilad, the fiber plan, rent, a credit card or two, SSS. Some are the same every month and some change. Each one has its own due date, and paper bills arrive late or not at all.
 
-Renewals are worse because they're rare. A driver's license or a passport comes up every few years, so nobody remembers until it has already expired. Car registration depends on the last digit of the plate, which few people know by heart.
+Renewals are worse because they're rare. A driver's license or a passport comes up every few years, so nobody remembers until it has already expired. Car registration depends on the last two digits of the plate, which few people know by heart.
 
 ## What I built
 

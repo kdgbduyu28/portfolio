@@ -85,7 +85,7 @@ The backend is the largest part of the project and entirely mine: I designed the
 
 ## Shipping safely
 
-Releases go out roughly weekly. Unreleased features sit behind **release locks that fail closed**: a global setting, an environment allow-list and a per-campus switch, so a feature stays off unless every one says on. Stripe dispute handling (67 unit tests) and server-side rider auto-accept (38 unit tests) are built this way and piloting before launch.
+Releases go out roughly weekly. Unreleased features sit behind **release locks that fail closed**: a global setting, an environment allow-list and a per-campus switch, so a feature stays off unless all three say on. Stripe dispute handling (67 unit tests) and server-side rider auto-accept (38 unit tests) are built this way and being piloted before launch.
 
 An audit log of who changed which account or setting used to full-scan a ~64k-item table. It now reads from a sparse DynamoDB index that holds only audit-worthy rows.
 

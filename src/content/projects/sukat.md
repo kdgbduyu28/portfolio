@@ -26,7 +26,7 @@ skills: [Python APIs (Django, FastAPI), React & TypeScript, Dashboards & admin p
 highlights:
   - 'Summary tables cut the brand funnel from 707 ms to 44 ms on 10M ratings, and tests prove they give exactly the same numbers as the raw data'
   - 'Changes and group differences are marked only when they pass a z test (90, 95 or 99%), with margins of error shaded on every brand chart'
-  - Survey weighting by rim weighting (raking), with significance tests on the effective base, (Σw)² / Σw²
+  - Rim weighting (raking) to the UK population, with significance tests on the effective base, (Σw)² / Σw²
   - 'Open-ended comments coded into themes and searchable with Postgres full-text search: stemming, web syntax, ranking, a GIN index'
   - A monthly CSV import that validates the whole file, bulk-loads with COPY, re-weights, rebuilds summaries and sends a Django signal that alerts brand watchers
   - Answers cached under a data version, sent with ETags (304 Not Modified) and Server-Timing headers

@@ -11,8 +11,8 @@ screens:
   - { image: ../../assets/projects/upa-stay.png, caption: 'A stay with its live availability calendar and night-by-night price' }
   - { image: ../../assets/projects/upa-hood.png, caption: 'Under the hood: the SQL behind each feature, some runnable live' }
   - { image: ../../assets/projects/upa-phone.png, device: phone, caption: 'On a phone: stay search and the 1-bedroom rent market', bar: '#1c1918', barText: light }
-tagline: What rent really costs in the Philippines, and stays you can book, with PostgreSQL doing the hard parts
-summary: Upa ("rent" in Filipino) is a PostgreSQL showcase. One half is market data. A polite daily scraper collects thousands of public rental and sale listings, and Postgres turns them into medians, neighbourhood breakdowns, gross yields and an "Is this rent fair?" check. The other half is a booking site with demo hosts and stays. The database itself rules out double bookings, decides who sees which bookings and finds stays by typo-tolerant text and distance.
+tagline: What rent really costs in the Philippines, plus short stays you can book, with PostgreSQL doing the hard parts
+summary: Upa ("rent" in Filipino) is a PostgreSQL showcase. One half is market data. A polite daily scraper collects thousands of public rental and sale listings, and Postgres turns them into medians, neighborhood breakdowns, gross yields and an "Is this rent fair?" check. The other half is a booking site with demo hosts and stays. The database itself rules out double bookings, decides who sees which bookings and finds stays by typo-tolerant text and distance.
 year: 2026
 status: Live
 order: 3.6
@@ -31,7 +31,7 @@ highlights:
   - Market statistics from percentiles, GROUPING SETS and window functions in a materialized view refreshed after every scrape
   - '"Is this rent fair?" ranks a rent among comparable listings with a hypothetical-set aggregate'
   - The scraper sends a page of listings as JSON, and one MERGE … RETURNING statement inserts, updates and writes price history
-  - Host dashboard updates live over Realtime; pg_cron completes stays, adds partitions and resets the demo nightly
+  - The host dashboard updates live over Realtime; pg_cron completes stays, adds partitions and resets the demo nightly
 stats:
   - { value: '5,000+', label: 'listings across 14 cities' }
   - { value: '51', label: 'SQL and scraper tests' }
@@ -44,7 +44,7 @@ I wanted a project whose impressive parts live in the database, not in app code.
 
 ## What I built
 
-**Merkado** (market) reads Dot Property's public listings once a day: condos, houses, apartments and townhouses, for rent and for sale, in 14 cities. It sorts newest first and rotates through deeper pages day by day, one request every three seconds, honouring robots.txt. Reposts of the same unit by different agents are grouped with trigram similarity so they count once. The site shows medians, the middle half of prices, ₱/m², neighbourhood breakdowns, gross rental yield, short-stay versus long-lease income using AirDNA figures, and the BSP's national price index. Individual scraped listings are never shown, only aggregates.
+**Merkado** (market) reads Dot Property's public listings once a day: condos, houses, apartments and townhouses, for rent and for sale, in 14 cities. It sorts newest first and rotates through deeper pages day by day, one request every three seconds, honoring robots.txt. Reposts of the same unit by different agents are grouped with trigram similarity so they count once. The site shows medians, the middle half of prices, ₱/m², neighborhood breakdowns, gross rental yield, short-stay versus long-lease income using AirDNA figures, and the BSP's national price index. Individual scraped listings are never shown, only aggregates.
 
 **Stays** is a booking site with 148 demo stays across 18 cities. Guests search by text, map area, dates, guests, price and amenities, see a night-by-night price that includes seasonal rates, and request or instantly book. Hosts confirm requests on a dashboard that updates live, block dates and set holiday pricing.
 

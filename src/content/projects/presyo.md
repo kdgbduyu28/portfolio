@@ -67,7 +67,7 @@ Each price shows where it came from and when it was last updated, so you can che
 - **Store prices:** Apple's own store pages embed their price data, the local Apple resellers run Shopify with a public product feed, and Samsung has a product-finder API. A price is stored only when it changes, so history stays small.
 - **Build:** precomputes small JSON files per source and place, with headline items and sparklines, so the app never filters large files.
 - **App (Expo / React Native):** resolves the nearest place on the device and fetches one small file per source. Hosting is static, so there is no server to run.
-- **Automation:** GitHub Actions runs test → fetch → commit → build → deploy at 12:00 and 20:00 Manila time. Failures are logged as warnings and the build still ships with the data that did arrive, and a health check warns when a source stops producing new documents. A separate workflow builds the Android APK on each version tag; the APK reads the same published data, so it stays current without a new release.
+- **Automation:** GitHub Actions runs test → fetch → commit → build → deploy at 12:00 and 20:00 Manila time. Failures are logged as warnings, and the build still ships with the data that did arrive. A health check warns when a source stops producing new documents. A separate workflow builds the Android APK on each version tag; the APK reads the same published data, so it stays current without a new release.
 
 ## Try it
 

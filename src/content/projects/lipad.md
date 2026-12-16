@@ -27,7 +27,7 @@ highlights:
   - Search one-way or round trip by exact date or "any day this month", then sort by cheapest, fastest or fewest stops and filter by airline
   - The trip planner ranks destinations by money left over, then re-checks real round-trip fares for the top eight and re-ranks
   - Long-weekend picker built from Philippine holidays joined with weekends
-  - Book opens the airline's own site first, then Trip.com, then Aviasales as a fallback, like Skyscanner
+  - The Book button opens the airline's own site first, then Trip.com, then Aviasales as a fallback, like Skyscanner
   - Cloudflare Pages Functions keep the API token server-side and cache answers at the edge for two hours
   - Every price shows how old it is, and group totals for kids and infants are labeled estimates
   - 40 route pages such as /flights/mnl-tyo are pre-rendered with their own titles so search engines can index them
@@ -44,7 +44,7 @@ Skyscanner and CheapOair started by showing prices and sending people to the air
 
 ## What I built
 
-**Flight search** works like a meta-search site. Pick from and to (a search box over 3,700+ airports and cities, with local names like Boracay, Siargao and Clark), dates or a whole month, and travelers. Results show the airline, stops, travel time and how long ago the price was seen. A price calendar colours each day of a month from cheap to pricey.
+**Flight search** works like a meta-search site. Pick from and to (a search box over 3,700+ airports and cities, with local names like Boracay, Siargao and Clark), dates or a whole month, and travelers. Results show the airline, stops, travel time and how long ago the price was seen. A price calendar colors each day of a month from cheap to pricey.
 
 **Book** never sells a ticket. It opens the airline's own website first, then Trip.com, then Aviasales, each showing its own final price.
 

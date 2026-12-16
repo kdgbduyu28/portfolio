@@ -11,7 +11,7 @@ screens:
   - { image: ../../assets/projects/daloy-dead-letter.png, caption: 'A dead letter: what failed on each attempt, ready to replay, edit and replay, or discard with a reason' }
   - { image: ../../assets/projects/daloy-chaos.png, caption: 'The chaos panel: break any simulated partner, or run a scenario, and watch Daloy recover' }
   - { image: ../../assets/projects/daloy-phone.png, device: phone, caption: 'The brand portal on a phone: only that brand''s orders, with no internals', bar: '#ffffff', barText: dark }
-tagline: The integration hub of a 3PL warehouse, where every order reaches the warehouse and carrier, or waits for a person to fix and replay it
+tagline: An integration hub for a 3PL, where every order reaches the warehouse and the courier, or waits for a person to fix and replay it
 summary: Daloy ("flow" in Filipino) sits between a fictional Philippine 3PL's client brands and the systems that ship their orders. Orders arrive from Shopify webhooks, a Shopee-like marketplace's signed API and a retailer's SOAP purchase orders. Daloy runs each one through the warehouse and courier as a saga with undo steps, sends tracking and stock back to every channel, and parks anything that keeps failing as a dead letter that staff can inspect, edit and replay. Brands can also plug in directly through a public REST API and signed webhooks. Every partner is a simulator with a chaos panel, so failures can be caused on purpose. All data is synthetic.
 year: 2026
 status: In progress

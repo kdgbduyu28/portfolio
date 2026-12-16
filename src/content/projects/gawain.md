@@ -11,7 +11,7 @@ screens:
   - { image: ../../assets/projects/gawain-chores.png, caption: Due from when you last did it, bar: '#f4f5f3' }
   - { image: ../../assets/projects/gawain-list.png, caption: Shopping list with run-out predictions, bar: '#f4f5f3' }
   - { image: ../../assets/projects/gawain-pantry.png, caption: Pantry that learns how long things last, bar: '#f4f5f3' }
-tagline: A chore and meal-planning app for working from home that fits housework into the gaps between your meetings
+tagline: A chore and meal-planning app for people who work from home, fitting housework into the gaps between meetings
 summary: Chores repeat from the last time you actually did them, not on fixed dates. Gawain reads your calendar, suggests chores that fit before your next meeting, holds the washer reminder until your call ends, keeps a pantry and grocery list that reminds you when you leave the house, and plans a week of Filipino meals to a budget using this week's government prices. It can sync a household across devices and take events from smart-home buttons and sensors.
 year: 2026
 status: Live
@@ -26,7 +26,7 @@ role: Sole engineer. Product design and development.
 stack: [Expo SDK 57, React Native, Expo Router, TypeScript, Zustand, Supabase, PostgreSQL, Supabase Realtime, expo-calendar, expo-location, expo-notifications, Service Worker, Cloudflare Pages Functions, Home Assistant, Open-Meteo, Vitest, PGlite, GitHub Actions]
 skills: [React Native & Expo, Web apps & PWAs, React & TypeScript, Supabase & PostgreSQL, Database security (RLS), Product design, Testing, CI/CD & automation, Cloudflare]
 highlights:
-  - Repeats from when you last did it, so doing a chore late moves the next one too, and nothing nags on the wrong day
+  - Chores repeat from when you last did them, so doing one late moves the next one too, and nothing nags on the wrong day
   - "Chores on set days too (collection days, rent on the 15th), chores taken in turns across the household, and a week recap"
   - Laundry that checks the weather and tells you to wait out the rain, beat it, or bring the clothes in
   - Finds free time between meetings and suggests chores that fit, keeping work-hour breaks short and a buffer before each call

@@ -29,7 +29,7 @@ skills: [React Native & Expo, Web apps & PWAs, React & TypeScript, Product desig
 highlights:
   - Full shopping flow, from search and categories to cart, vouchers, an address book, checkout and order tracking
   - "Shopping tools: compare up to three products side by side, price alerts at your target, Buy Again at today's prices, Recently Viewed and a monthly budget that warns you at checkout"
-  - Engagement features modelled on the big apps (daily coins, spin the wheel, Slash It, group buys, live selling, a virtual garden)
+  - Engagement features modeled on the big apps (daily coins, spin the wheel, Slash It, group buys, live selling, a virtual garden)
   - Shop pages, chat with sellers, ratings with photos, likes and following
   - Yearly "Wrapped" summary and achievements
   - Dark mode, Filipino/English toggle and local phone notifications

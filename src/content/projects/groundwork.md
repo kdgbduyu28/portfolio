@@ -51,7 +51,7 @@ An agent that answers questions about the LangGraph documentation, so anyone can
 - **Search:** two kinds of search run side by side. One matches meaning (embeddings in pgvector); the other matches exact words like class names (Postgres full-text). The results are merged and re-ranked by a cross-encoder.
 - **Agent:** LangGraph, with Claude handling triage, query rewriting, grading, writing and fact-checking.
 - **API and UI:** FastAPI streams every step to a Next.js chat UI, which lights up each step of the graph as it runs and links each citation to the exact section of the docs.
-- **Evaluation:** a golden set of labelled questions, each checked against the live docs, plus an ablation script that turns each part on one at a time to measure what it adds.
+- **Evaluation:** a golden set of labeled questions, each checked against the live docs, plus an ablation script that turns each part on one at a time to measure what it adds.
 - **Tests:** 73 pytest tests cover the agent's nodes, retrieval, evals and API; the UI's trace is a pure function of the event stream, so its 12 Vitest tests need no browser.
 
 ## Try it

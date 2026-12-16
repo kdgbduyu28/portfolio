@@ -62,8 +62,8 @@ There's also a Headphones tab for Bluetooth: a 10-band EQ with a separate profil
 - **Google Cast:** mDNS discovery with `NsdManager`, then CASTV2 over TLS: length-prefixed protobuf frames I encode by hand, plus the JSON receiver and media namespaces.
 - **EQ:** Android's `DynamicsProcessing` on the global mix where the phone allows it, and on each music app's audio session, kept running by a foreground service. AutoEQ parametric filters are evaluated as biquads and sampled onto the EQ's bands.
 - **Linkplay:** the `httpapi.asp` command API (HTTPS on WiiM), with a planner for multiroom groups and left/right channels, the same plan-then-confirm flow as Sonos.
-- **Earbuds:** Bluetooth RFCOMM sessions with framing and checksums for Soundcore, and Redmi's authenticated protocol including its challenge-response handshake. The Redmi files keep Gadgetbridge's AGPL-3.0 licence.
-- **Lint as a safety net:** Android lint runs each phase. It has already caught calls to APIs that only exist on newer Android versions, which would have crashed older phones.
+- **Earbuds:** Bluetooth RFCOMM sessions with framing and checksums for Soundcore, and Redmi's authenticated protocol including its challenge-response handshake. The Redmi files keep Gadgetbridge's AGPL-3.0 license.
+- **Lint as a safety net:** Android lint runs on every phase. It has already caught calls to APIs that only exist on newer Android versions, which would have crashed older phones.
 
 ## Where it stands
 

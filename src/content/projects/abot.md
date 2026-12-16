@@ -28,7 +28,7 @@ skills: [React Native & Expo, Web apps & PWAs, React & TypeScript, Native Androi
 highlights:
   - 'The key lives after the # in the link, so neither the static host nor the signaling server ever sees it'
   - 'Connection setup is sealed with AES-256-GCM under a key derived from the link, so the server can''t swap fingerprints and the data channel''s encryption is end to end'
-  - 'An optional PIN checked with an HMAC challenge, so the PIN never crosses the wire; five wrong tries locks that receiver out'
+  - 'An optional PIN checked with an HMAC challenge, so the PIN never crosses the wire; five wrong tries lock that receiver out'
   - '64 KiB chunks with backpressure and receiver acknowledgements, a SHA-256 check per file, and resume from the next missing chunk after a dropped connection'
   - 'Saves straight to disk in Chrome and Edge, and serves up to five receivers at once'
   - 'Signaling on a Cloudflare Worker with one Durable Object per room, which relays sealed messages only'

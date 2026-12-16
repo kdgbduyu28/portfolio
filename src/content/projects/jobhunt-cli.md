@@ -10,7 +10,7 @@ screens:
   - { image: ../../assets/projects/jobhunt-boards.png, caption: 'Leads per day and each job board’s health, with failed runs marked' }
   - { image: ../../assets/projects/jobhunt-dark.png, caption: 'The same page in dark mode, as one offline file that also works on a phone' }
   - { image: ../../assets/projects/jobhunt-cli.png, caption: 'The CLI help I added, and the test suite I grew from 16 to 29 tests' }
-tagline: A job search that runs on your own machine every morning, built by Christian Daguio, which I hardened, tested and put under CI
+tagline: A job search that runs on your own machine every morning. Christian Daguio built it; I hardened it, added tests and put it under CI
 summary: jobhunt-cli reads job boards like JobStreet, LinkedIn and Upwork through the user's own signed-in Chrome, so it sees what a normal user sees. Claude Code then shortlists and scores the fresh postings and writes a tailored CV and cover letter for the best ones. Christian Daguio created it. I read through the whole codebase and opened a pull request that fixes real bugs, adds tests for every job board and runs the suite on Linux, macOS and Windows.
 year: 2026
 status: Source only
