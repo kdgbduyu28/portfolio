@@ -12,6 +12,7 @@ screens:
   - { image: ../../assets/projects/habulan-shrine.jpg, caption: 'Cursed Forest Shrine, the World 1 dungeon: moonlight falls through the broken roof' }
   - { image: ../../assets/projects/habulan-arena.jpg, caption: 'The Aswang waits above her arena, with stone pillars to hide behind when she dives' }
   - { image: ../../assets/projects/habulan-lobby.jpg, caption: 'The campfire lobby: pick a hero, take quests, buy upgrades and change equipment' }
+  - { image: ../../assets/projects/habulan-talk.jpg, caption: 'Conversations: the Ermitanyo welcomes the children while the hero you picked listens' }
   - { image: ../../assets/projects/habulan-map.jpg, caption: 'The world map: World 1, The Haunted Forest, with the hero-only extras still to find' }
   - { image: ../../assets/projects/habulan-level.jpg, caption: 'Each level card: recommended level, missing extras, and the hero you take in' }
   - { image: ../../assets/projects/habulan-phone.jpg, device: phone, caption: 'On a phone, held sideways: the campfire lobby', bar: '#0B0B10', barText: light }
@@ -38,10 +39,11 @@ highlights:
   - 'Puzzles per hero: heavy blocks and breakable barriers for Totoy, ropes, distant switches and fire for Nene, hidden paths and magic mechanisms for Boy Teks'
   - 'An Aswang boss that splits into shadow doubles and dives from the dark, and a Spirit Lantern that lights hidden routes and secrets'
   - 'Campfire lobby with quests from the Ermitanyo, upgrades from Misteryosong Tao, charms, equipment, a versioned save and mid-level checkpoints that resume on the next launch'
+  - 'Menus, conversations and the fight display share one hand-painted brush style, with enemy health bars, warnings for attacks from off screen, a skippable tutorial and graphics settings'
   - 'CC0 KayKit models recolored with palette tiles, and folklore creatures and plants built from code, so there''s no 3D modeling tool in the pipeline'
-  - 'Game rules are plain GDScript with 506 GUT tests, and a headless smoke run loads every scene in CI'
+  - 'Game rules are plain GDScript with 570 GUT tests, and a headless smoke run loads every scene in CI'
 stats:
-  - { value: '506', label: 'unit tests for the game rules' }
+  - { value: '570', label: 'unit tests for the game rules' }
   - { value: '6', label: 'levels in World 1' }
   - { value: '3', label: 'heroes, each with their own puzzles' }
 ---
@@ -65,9 +67,9 @@ I wanted a game I'd actually play on my phone, and a showcase anyone can open in
 - **Godot 4.7, Compatibility renderer:** the same project runs on phones and in WebGL 2, in a toon style that stays fast on mid-range Android.
 - **Data-driven levels:** levels are text layouts plus JSON for enemies, puzzles, NPCs and objectives. A builder turns them into scenes, and a validator walks each level as each hero to prove the main path can be finished.
 - **Atmosphere on a phone budget:** the sky, blended ground, cliffs and water are shaders, and the plants are small generated meshes drawn in batches. In the views I compared, the web version draws about a third of the triangles it did before the forest was rebuilt.
-- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 506 GUT tests, plus a headless smoke run of every scene.
+- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 570 GUT tests, plus a headless smoke run of every scene.
 - **Shipping:** a version tag builds and signs the APK and attaches it to a GitHub release. The web build goes to Cloudflare Pages, with the engine gzipped under Pages' 25 MB file limit.
 
 ## Where it stands
 
-Version 0.3.0 is live in the browser and as an APK: the lobby, the world map and all six levels of World 1, with all three heroes. It rebuilt the look of World 1, with winding trails, landmarks such as balete trees, a village well, kalesas and anito shrines, and night, wind and river sounds. The levels climb to lookouts, cross ravines on bridges and mix ambushes, elites and signposted puzzles, at roughly 8–12 minutes each. Next is World 2, Duwende Village.
+Version 0.4.0 is live in the browser and as an APK: the lobby, the world map and all six levels of World 1, with all three heroes. It rebuilt the camp and every menu around the hero drawings, and added enemy health bars, a skippable tutorial for first-time players and fuller graphics settings. The levels climb to lookouts, cross ravines on bridges and mix ambushes, elites and signposted puzzles, at roughly 8–12 minutes each. Next is World 2, Duwende Village.
