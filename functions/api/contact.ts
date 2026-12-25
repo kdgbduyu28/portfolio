@@ -12,6 +12,8 @@
 //                         (until a domain is verified, "Portfolio <onboarding@resend.dev>" can only
 //                          send to the email address of your Resend account)
 
+import { contactProblems, readContact } from '../_lib/contact.ts';
+
 interface Env {
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
@@ -19,22 +21,8 @@ interface Env {
   CONTACT_FROM?: string;
 }
 
-type Body = {
-  name?: unknown;
-  email?: unknown;
-  topic?: unknown;
-  message?: unknown;
-  website?: unknown; // honeypot
-  elapsed?: unknown; // ms between page load and submit
-  'cf-turnstile-response'?: unknown;
-};
-
 const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
-
-const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Nobody writes a real message in under 3 seconds.
 const MIN_FILL_MS = 3000;
@@ -45,28 +33,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return json({ error: "The contact form isn't set up yet." }, 503);
   }
 
-  let body: Body;
-  try {
-    body = await request.json();
-  } catch {
-    return json({ error: 'Invalid request.' }, 400);
-  }
+  const contact = readContact(await request.json().catch(() => null));
+  if (!contact) return json({ error: 'Invalid request.' }, 400);
+  const { name, email, topic, message, website, elapsed, token } = contact;
 
   // Bots fill the hidden field, or submit faster than anyone can type.
   // Pretend it worked so they don't learn anything.
-  const elapsed = Number(body.elapsed);
-  if (str(body.website, 200) || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return json({ ok: true });
+  if (website || !Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) return json({ ok: true });
 
-  // No line breaks in anything that ends up in the subject line.
-  const name = str(body.name, 100).replace(/\s+/g, ' ');
-  const email = str(body.email, 200);
-  const topic = str(body.topic, 100).replace(/\s+/g, ' ') || 'General';
-  const message = str(body.message, 5000);
-  if (!name || !EMAIL.test(email) || message.length < 10) {
-    return json({ error: 'Please fill in your name, a valid email and a message.' }, 400);
-  }
-
-  const token = str(body['cf-turnstile-response'], 2048);
+  const problems = contactProblems(contact);
+  if (problems.length) return json({ error: problems.map((p) => p.text).join(' ') }, 400);
   if (!token) return json({ error: 'Please complete the check above the button.' }, 400);
 
   const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {

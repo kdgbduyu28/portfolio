@@ -22,6 +22,11 @@ test('parseEvent rejects junk', () => {
   assert.equal(parseEvent({ type: 'view' }, HOST), null);
 });
 
+test('parseEvent never keeps what a mailto link carries', () => {
+  const target = 'mailto:tim@example.com?subject=Portfolio%20from%20Ana&body=Private';
+  assert.equal(parseEvent({ type: 'click', path: '/contact/', label: 'Email it instead', target }, HOST)?.target, 'mailto:tim@example.com');
+});
+
 test('parseEvent accepts a view and a click', () => {
   assert.deepEqual(parseEvent({ type: 'view', path: '/projects/kita' }, HOST), {
     type: 'view',

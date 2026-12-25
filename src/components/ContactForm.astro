@@ -8,7 +8,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 
 {
   siteKey ? (
-    <form class="space-y-5" data-contact data-email={SITE.email} novalidate>
+    <form class="space-y-5" method="post" data-contact data-email={SITE.email} novalidate>
       <div class="grid gap-5 sm:grid-cols-2">
         <label class="block">
           <span class="text-sm font-medium">Your name</span>
@@ -39,11 +39,16 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
       </label>
       <div class="cf-turnstile" data-sitekey={siteKey} data-theme="auto" data-size="flexible" />
       <div class="flex flex-wrap items-center gap-4">
-        <button type="submit" class="btn-primary disabled:opacity-60" data-submit>
+        <button type="submit" class="btn-primary aria-disabled:opacity-60" data-submit>
           Send message
         </button>
-        <p class="text-sm" role="status" aria-live="polite" data-status />
+        <p id="contact-status" class="text-sm" role="status" aria-live="polite" data-status />
       </div>
+      <noscript>
+        <p class="text-sm">
+          This form needs JavaScript. You can email me at <a class="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> instead.
+        </p>
+      </noscript>
       {/* Shown only when sending fails, so the visitor's message isn't lost. */}
       <div hidden data-fallback>
         <a class="btn-ghost" data-fallback-link>Email it instead</a>
@@ -63,7 +68,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 <style>
   @reference '../styles/global.css';
   .field {
-    @apply mt-1.5 block w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-base text-ink transition outline-none placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/15;
+    @apply mt-1.5 block w-full rounded-xl border border-muted/80 bg-card px-3.5 py-2.5 text-base text-ink transition outline-hidden placeholder:text-muted focus:border-accent focus:ring-4 focus:ring-accent/15;
   }
   .field[aria-invalid='true'] {
     @apply border-rose-500;
@@ -71,7 +76,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 </style>
 
 <script>
-  type Turnstile = { render: (el: HTMLElement, opts: Record<string, string>) => void; reset: () => void };
+  import { contactProblems } from '../../functions/_lib/contact.ts';
+
+  type Turnstile = { render: (el: HTMLElement, opts: Record<string, string>) => string; reset: (id: string) => void };
+  const turnstile = () => (window as unknown as { turnstile?: Turnstile }).turnstile;
 
   function setup() {
     const form = document.querySelector<HTMLFormElement>('[data-contact]');
@@ -81,16 +89,20 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
     // Load Turnstile once, then render the widget explicitly. That works the same on a full page load
     // and after an in-app page transition.
     const widget = form.querySelector<HTMLElement>('.cf-turnstile');
+    let widgetId: string | undefined;
     if (widget) {
       const render = () => {
-        const ts = (window as unknown as { turnstile?: Turnstile }).turnstile;
+        if (!widget.isConnected) return; // left the page before Turnstile loaded
+        const ts = turnstile();
         if (!ts) return void setTimeout(render, 150);
         if (!widget.dataset.rendered) {
           widget.dataset.rendered = '1';
-          ts.render(widget, { sitekey: widget.dataset.sitekey!, theme: 'auto', size: 'flexible' });
+          // The flexible widget is at least 300px wide; the smallest phones get the compact one.
+          const size = widget.clientWidth < 280 ? 'compact' : 'flexible';
+          widgetId = ts.render(widget, { sitekey: widget.dataset.sitekey!, theme: 'auto', size });
         }
       };
-      if (!document.querySelector('script[data-turnstile]')) {
+      if (!turnstile() && !document.querySelector('script[data-turnstile]')) {
         const script = document.createElement('script');
         script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
         script.async = true;
@@ -107,30 +119,50 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
     const fallbackLink = form.querySelector<HTMLAnchorElement>('[data-fallback-link]')!;
     const say = (text: string, ok: boolean) => {
       status.textContent = text;
-      status.className = `text-sm ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
+      status.className = `text-sm ${ok ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`;
     };
+
+    const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]');
+    const mark = (el: Element, bad: boolean) => {
+      if (bad) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', status.id);
+      } else {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    };
+    fields.forEach((el) => el.addEventListener('input', () => mark(el, false)));
+    let sending = false;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      let valid = true;
-      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required], textarea[required]').forEach((el) => {
-        const bad = !el.checkValidity();
-        el.setAttribute('aria-invalid', String(bad));
-        valid &&= !bad;
-      });
-      if (!valid) return say('Please fill in your name, a valid email and a message.', false);
-
+      if (sending) return;
       const body = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const problems = contactProblems({ name: body.name.trim(), email: body.email.trim(), message: body.message.trim() });
+      const bad = [...fields].filter((el) => problems.some((p) => p.field === el.name));
+      fields.forEach((el) => mark(el, bad.includes(el)));
+      if (bad.length) {
+        say(problems.map((p) => p.text).join(' '), false);
+        bad[0].focus();
+        return;
+      }
+
       // How long the visitor spent on the form. Bots submit instantly; the server drops those.
       body.elapsed = String(Date.now() - loadedAt);
       fallback.hidden = true;
-      submit.disabled = true;
+      sending = true;
+      // Not `disabled`: that would drop the keyboard focus from the button.
+      submit.setAttribute('aria-disabled', 'true');
       say('Sending…', true);
       try {
         const res = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(body),
+        }).catch(() => {
+          // The browser's own text ("Failed to fetch") means nothing to a visitor.
+          throw new Error("Couldn't reach the server. Check your connection.");
         });
         const data = (await res.json().catch(() => ({}))) as { error?: string };
         if (!res.ok) throw new Error(data.error ?? 'Something went wrong.');
@@ -144,9 +176,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
         fallbackLink.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
         fallback.hidden = false;
       } finally {
-        submit.disabled = false;
+        sending = false;
+        submit.removeAttribute('aria-disabled');
         // A Turnstile token works once; get a fresh one for the next try.
-        (window as unknown as { turnstile?: Turnstile }).turnstile?.reset();
+        if (widgetId) turnstile()?.reset(widgetId);
       }
     });
   }
