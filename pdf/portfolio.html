@@ -70,7 +70,7 @@
   <div class="stats">
     <div><b>4</b><span>apps on one backend</span></div>
     <div><b>132</b><span>row-level security policies</span></div>
-    <div><b>256</b><span>app tests</span></div>
+    <div><b>287</b><span>app tests</span></div>
   </div>
 
   <h2 class="label">How it fits together</h2>
@@ -146,7 +146,7 @@
   <p class="meta">Sole engineer · Python, FastAPI, PostgreSQL, React · Synthetic data · AI checked with a scripted model so far</p>
 
   <div class="stats">
-    <div><b>207</b><span>backend and frontend tests</span></div>
+    <div><b>220</b><span>backend and frontend tests</span></div>
     <div><b>30</b><span>SQL attack queries refused</span></div>
     <div><b>6</b><span>eval sets on known answers</span></div>
   </div>
@@ -215,6 +215,7 @@
       <ul class="covers">
         <li>Every place name is matched to a list of 1,736 official places, so "Sta. Cruz" and "Santa Cruz" land in the same town.</li>
         <li>Each source fails on its own: a broken government PDF skips only itself.</li>
+        <li>About 200 static HTML price pages with structured data, checked by Lighthouse CI.</li>
       </ul>
       <p class="stack">Python, httpx, pdfplumber, shapely, GitHub Actions, Expo</p>
     </div>
@@ -224,13 +225,13 @@
   <div class="pyproj pair">
     <div>
       <h2>Groundwork <span class="badge plain">Source only</span> <a class="link" href="https://github.com/kdgbduyu28/groundwork">GitHub ↗</a></h2>
-      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites. A Next.js UI streams the agent's steps live.</p>
+      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites. A Next.js UI streams the agent's steps live. A weekly job flags golden labels whose evidence has moved.</p>
       <p class="stack">Python, LangGraph, Claude API, pgvector · 50 golden test questions · 85 tests</p>
     </div>
     <div>
       <h2>Daloy <span class="badge plain">In progress</span> <a class="link" href="https://github.com/kdgbduyu28/Daloy">GitHub ↗</a></h2>
-      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay. Brands integrate through a public API with signed webhooks.</p>
-      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL · 353 tests</p>
+      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay. Brands integrate through a public API with signed webhooks. OpenTelemetry traces an order across RabbitMQ, and Playwright tests drive the dashboard.</p>
+      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL · 392 tests</p>
     </div>
   </div>
 </section>
@@ -266,7 +267,7 @@
       <div class="phone"><img src="img/gawain.jpg" alt="Gawain today screen"></div>
       <h2>Gawain <span class="badge live plain">Live</span></h2>
       <p>Fits chores between meetings and plans weekly meals priced with Presyo data.</p>
-      <p class="stack">Expo, Supabase · 189 tests</p>
+      <p class="stack">Expo, Supabase · 191 tests</p>
       <p class="links"><a href="https://gawain-ccn.pages.dev">gawain-ccn.pages.dev</a></p>
     </div>
   </div>
@@ -274,8 +275,8 @@
   <div class="apps2 apps3">
     <div class="app">
       <h2>Upa <span class="badge live plain">Live</span></h2>
-      <p>Rent statistics from 5,000+ scraped listings and a booking site where Postgres rules out double bookings.</p>
-      <p class="stack">Expo, PostgreSQL, PostGIS</p>
+      <p>Rent statistics from 5,000+ listings, static rent pages for search engines, and stays Postgres won't double-book.</p>
+      <p class="stack">Expo, PostgreSQL, PostGIS · 69 tests</p>
       <p class="links"><a href="https://upa-ph.pages.dev">upa-ph.pages.dev</a></p>
     </div>
     <div class="app">
@@ -296,11 +297,11 @@
     <div>
       <h2 class="label">Skills</h2>
       <dl class="skills">
-        <dt>Web &amp; frontend</dt><dd>React, TypeScript, Next.js, Tailwind, PWAs</dd>
-        <dt>Mobile</dt><dd>Flutter, Dart, React Native, Expo, Kotlin</dd>
+        <dt>Web &amp; frontend</dt><dd>React, TypeScript, Next.js, PWAs, Playwright</dd>
+        <dt>Mobile</dt><dd>Flutter, React Native, Expo, Kotlin, Maestro</dd>
         <dt>Backend</dt><dd>Python (FastAPI, Django), Node.js, GraphQL</dd>
         <dt>AI</dt><dd>LLM agents, tool use, RAG, evals, MCP</dd>
-        <dt>Cloud &amp; tools</dt><dd>AWS Lambda, Supabase, PostgreSQL, Cloudflare, GitHub Actions, EAS</dd>
+        <dt>Cloud &amp; tools</dt><dd>AWS Lambda, Supabase, PostgreSQL, Cloudflare, GitHub Actions, OpenTelemetry</dd>
       </dl>
     </div>
     <div class="contact">
