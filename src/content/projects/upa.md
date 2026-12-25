@@ -21,8 +21,8 @@ accent: '#A63F24'
 live: https://upa-ph.pages.dev
 repo: https://github.com/kdgbduyu28/Upa
 role: Sole engineer. Database design, scraper, app and automation.
-stack: [PostgreSQL 17, PostGIS, pg_trgm, pg_cron, Supabase (Auth, Realtime, Storage), Expo, React Native Web, TypeScript, Leaflet, Node.js, cheerio, PGlite, Vitest, GitHub Actions, Cloudflare Pages]
-skills: [PostgreSQL & database design, Supabase & PostgreSQL, Database security (RLS), Search & retrieval, Web apps & PWAs, React Native & Expo, React & TypeScript, Testing, CI/CD & automation, Cloudflare]
+stack: [PostgreSQL 17, PostGIS, pg_trgm, pg_cron, Supabase (Auth, Realtime, Storage), Expo, React Native Web, TypeScript, Leaflet, Node.js, cheerio, PGlite, Vitest, schema.org JSON-LD, Lighthouse CI, GitHub Actions, Cloudflare Pages]
+skills: [PostgreSQL & database design, Supabase & PostgreSQL, Database security (RLS), Search & retrieval, Web apps & PWAs, SEO & static pages, Accessibility, React Native & Expo, React & TypeScript, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'Double bookings are impossible: an exclusion constraint on date ranges rejects overlapping nights, even when two guests book at once'
   - Row-level security decides what each person sees; guests see their trips, hosts see bookings on their own stays
@@ -31,10 +31,11 @@ highlights:
   - Market statistics from percentiles, GROUPING SETS and window functions in a materialized view refreshed after every scrape
   - '"Is this rent fair?" ranks a rent among comparable listings with a hypothetical-set aggregate'
   - The scraper sends a page of listings as JSON, and one MERGE … RETURNING statement inserts, updates and writes price history
+  - 'Plain HTML rent pages per city and neighborhood for search engines, with structured data and a sitemap, written at release time from the same public functions the app calls'
   - The host dashboard updates live over Realtime; pg_cron completes stays, adds partitions and resets the demo nightly
 stats:
   - { value: '5,000+', label: 'listings across 14 cities' }
-  - { value: '51', label: 'SQL and scraper tests' }
+  - { value: '69', label: 'SQL, scraper and page tests' }
   - { value: '0', label: 'double bookings possible' }
 ---
 
@@ -54,7 +55,9 @@ I wanted a project whose impressive parts live in the database, not in app code.
 - **Permissions in the database:** the browser talks to Postgres through Supabase, so row-level security policies decide who reads which bookings, drafts and reviews. Writes go through SQL functions that check the rules.
 - **Search:** a weighted `tsvector` generated column plus `pg_trgm` word similarity, with each query word matched separately. The fuzzy threshold was tuned from measured scores so "baguoi" finds Baguio but "pool" doesn't match "power".
 - **Market stats:** a materialized view counts each listing in every month its first-seen to last-seen range overlaps, at the price it had then. Price history is partitioned by month.
-- **Tests without Docker:** 51 tests run every migration in PGlite (Postgres compiled to WebAssembly) with PostGIS, covering constraints, policies, search, statistics and the scraper's parser against saved pages.
+- **A dedupe that outgrew its timeout:** grouping reposts compared every pair of listings in a city and normalized both names each time, until the scrape's last step hit the two-minute statement limit. A migration now normalizes each name once and joins on price bands 3.1% wide on a log scale, so two prices within the 3% rule always land in the same band or the next one. The matching rules didn't change.
+- **Rent pages for search engines:** the app is drawn in the browser, so a crawler sees no figures. The release script also writes plain HTML pages with no JavaScript for each city and neighborhood, with breadcrumb and dataset markup, a canonical link and a sitemap. A figure needs at least 5 listings and a page at least 10, and each page shows the date of its data.
+- **Tests without Docker:** 58 tests run the migrations in PGlite (Postgres compiled to WebAssembly) with PostGIS and check the scraper against saved pages, covering constraints, policies, search and statistics. 11 more cover the rent pages, and CI fails if Lighthouse scores a city page under 95 for SEO or accessibility, or under 90 for performance.
 
 ## Where it stands
 
