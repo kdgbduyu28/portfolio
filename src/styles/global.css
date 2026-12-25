@@ -13,6 +13,7 @@
   --color-muted: #6b665c;
   --color-line: #e6e1d6;
   --color-card: #ffffff;
+  --color-money: #166534;
   --color-accent: #0d7c6c;
   --color-accent-soft: #d9efe9;
 }
@@ -24,6 +25,7 @@
   --color-muted: #a29d92;
   --color-line: #2a2924;
   --color-card: #181815;
+  --color-money: #4ade80;
   --color-accent: #3fc7ad;
   --color-accent-soft: #11332c;
 }
