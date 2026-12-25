@@ -37,12 +37,12 @@ highlights:
   - An audit log written by database triggers, so no client can skip it
   - Consent recorded per Privacy Policy version and per clinic, under the Data Privacy Act (RA 10173)
   - A nightly backup job that encrypts each database dump before storing it, and app errors reported to the platform's own database instead of a third-party service, so patient data stays in one place
-  - Rewritten from Flutter to React Native for Web, about 33,800 lines and 80 routes, with 256 Vitest tests
+  - Rewritten from Flutter to React Native for Web, about 33,800 lines and 80 routes, with 287 Vitest tests
   - "The same code runs on Android: GitHub Actions builds an APK of each app per version, with phone versions of the web-only controls (pickers, calendar taps) and room for the system bars"
 stats:
   - { value: '132', label: 'RLS policies' }
   - { value: '795', label: 'database checks' }
-  - { value: '256', label: 'Vitest tests' }
+  - { value: '287', label: 'Vitest tests' }
 ---
 
 ## What it is
