@@ -52,9 +52,9 @@ highlights:
   - 'Campfire lobby with quests from the Ermitanyo, upgrades from Misteryosong Tao, charms, equipment, a versioned save and mid-level checkpoints that resume on the next launch'
   - 'Menus, conversations and the fight display share one hand-painted brush style, with enemy health bars, warnings for attacks from off screen, a skippable tutorial and graphics settings'
   - 'CC0 KayKit models recolored with palette tiles, and folklore creatures and plants built from code, so there''s no 3D modeling tool in the pipeline'
-  - 'Game rules are plain GDScript with 770 GUT tests, and a headless smoke run loads every scene in CI'
+  - 'Game rules are plain GDScript with 771 GUT tests, and a headless smoke run loads every scene in CI'
 stats:
-  - { value: '770', label: 'unit tests for the game rules' }
+  - { value: '771', label: 'unit tests for the game rules' }
   - { value: '36', label: 'levels across six worlds' }
   - { value: '3', label: 'heroes, each with their own puzzles' }
 ---
@@ -78,9 +78,9 @@ I wanted a game I'd actually play on my phone, and a showcase anyone can open in
 - **Godot 4.7, Compatibility renderer:** the same project runs on phones and in WebGL 2, in a toon style that stays fast on mid-range Android.
 - **Data-driven levels:** levels are text layouts plus JSON for enemies, puzzles, NPCs and objectives. A builder turns them into scenes, and a validator walks each level as each hero to prove the main path can be finished.
 - **Atmosphere on a phone budget:** the sky, blended ground, cliffs and water are shaders, and the plants are small generated meshes drawn in batches. In the views I compared, the web version draws about a third of the triangles it did before the forest was rebuilt.
-- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 770 GUT tests, plus a headless smoke run of every scene.
+- **Rules as plain, tested code:** combat numbers, XP, upgrades, quests, saving and the solver are pure GDScript with 771 GUT tests, plus a headless smoke run of every scene.
 - **Shipping:** a version tag builds and signs the APK and attaches it to a GitHub release. The web build goes to Cloudflare Pages, with the engine gzipped under Pages' 25 MB file limit.
 
 ## Where it stands
 
-Version 1.3.0 is live in the browser and as an APK, and the game is complete: six worlds, 36 levels, all three heroes, an ending with credits, and harder dawn trials after it. The levels are designed for roughly 8–17 minutes each, with a shorter boss fight at the end of each world. Saves from earlier versions carry on where they left off. So far it has been tested mostly on a computer, in the browser and with automated runs, rather than on many phones.
+Version 1.4.0 is live in the browser and as an APK, and the game is complete: six worlds, 36 levels, all three heroes, an ending with credits, and harder dawn trials after it. The levels are designed for roughly 8–17 minutes each, with a shorter boss fight at the end of each world. Saves from earlier versions carry on where they left off. So far it has been tested mostly on a computer, in the browser and with automated runs, rather than on many phones.
