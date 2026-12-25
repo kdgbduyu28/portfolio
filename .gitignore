@@ -31,3 +31,7 @@ pnpm-debug.log*
 .env.*
 .claude/settings.local.json
 !.env.example
+
+# Playwright
+playwright-report/
+test-results/
