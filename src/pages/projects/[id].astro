@@ -10,6 +10,7 @@ import { getProjects, type Project } from '../../data/projects';
 import { deviceOf } from '../../data/screens';
 import { memberById } from '../../data/team';
 import { SITE } from '../../data/site';
+import { projectData } from '../../data/structured';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -51,7 +52,7 @@ const info = [
 ];
 ---
 
-<Base title={data.title} description={data.summary}>
+<Base title={`${data.title} case study`} description={data.tagline} jsonLd={projectData(project)}>
   <article style={`--accent:${data.accent}`}>
     <!-- Header -->
     <header class="relative overflow-hidden">

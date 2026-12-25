@@ -7,11 +7,12 @@ import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
 import { getProjects } from '../data/projects';
 import { SITE } from '../data/site';
+import { person, website } from '../data/structured';
 
 const projects = await getProjects();
 ---
 
-<Base>
+<Base jsonLd={[person, website]}>
   <Hero projects={projects} />
 
   <!-- Apps -->
