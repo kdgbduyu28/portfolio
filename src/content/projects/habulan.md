@@ -83,4 +83,4 @@ I wanted a game I'd actually play on my phone, and a showcase anyone can open in
 
 ## Where it stands
 
-Version 1.0.0 is live in the browser and as an APK, and the game is complete: six worlds, 36 levels, all three heroes, an ending with credits, and harder dawn trials after it. The levels are designed for roughly 8–17 minutes each, with a shorter boss fight at the end of each world. Saves from earlier versions carry on where they left off. So far it has been tested mostly on a computer, in the browser and with automated runs, rather than on many phones.
+Version 1.0.1 is live in the browser and as an APK, and the game is complete: six worlds, 36 levels, all three heroes, an ending with credits, and harder dawn trials after it. The levels are designed for roughly 8–17 minutes each, with a shorter boss fight at the end of each world. Saves from earlier versions carry on where they left off. So far it has been tested mostly on a computer, in the browser and with automated runs, rather than on many phones.
