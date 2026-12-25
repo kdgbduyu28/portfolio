@@ -11,16 +11,18 @@ import { deviceOf } from '../data/screens';
 interface Props {
   project: Project;
   maxScreens?: number;
+  /** Level of the card's title, one below the heading above the cards. */
+  heading?: 'h2' | 'h3';
 }
 
-const { project, maxScreens = 3 } = Astro.props;
+const { project, maxScreens = 3, heading: Heading = 'h3' } = Astro.props;
 const { data } = project;
 const href = `/projects/${project.id}`;
 const screens = data.screens.slice(0, maxScreens);
 ---
 
 <article
-  class="group relative flex flex-col overflow-hidden rounded-[28px] border border-line bg-card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,0.45)] sm:p-6"
+  class="group relative flex flex-col overflow-hidden rounded-[28px] border border-line bg-card p-5 transition duration-300 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(0,0,0,0.45)] sm:p-6 has-[[data-card-link]:focus-visible]:outline-2 has-[[data-card-link]:focus-visible]:outline-offset-3 has-[[data-card-link]:focus-visible]:outline-accent"
   data-skills={data.skills.join('|')}
   style={`--accent:${data.accent}`}
 >
@@ -33,9 +35,9 @@ const screens = data.screens.slice(0, maxScreens);
   <div class="relative flex items-start gap-4">
     <AppIcon project={project} size={72} transitionName={`icon-${project.id}`} />
     <div class="min-w-0 flex-1">
-      <h3 class="font-display text-[1.35rem] leading-tight font-semibold tracking-tight">
-        <a href={href} class="after:absolute after:inset-0 after:z-[1] focus-visible:outline-none">{data.title}</a>
-      </h3>
+      <Heading class="font-display text-[1.35rem] leading-tight font-semibold tracking-tight">
+        <a href={href} data-card-link class="after:absolute after:inset-0 after:z-[1] focus-visible:outline-none">{data.title}</a>
+      </Heading>
       <p class="mt-1 line-clamp-2 text-sm text-muted">{data.tagline}</p>
     </div>
     <span
@@ -47,18 +49,21 @@ const screens = data.screens.slice(0, maxScreens);
   <dl class="relative mt-5 grid grid-cols-3 divide-x divide-line border-y border-line py-3 text-center">
     {
       data.stats.slice(0, 3).map((s) => (
-        <div class="px-2">
-          <dd class="font-display text-lg leading-tight font-semibold" style={`color:${data.accent}`}>
-            {s.value}
-          </dd>
+        <div class="flex flex-col-reverse justify-end px-2">
           <dt class="mt-0.5 line-clamp-2 text-[11px] leading-tight text-muted">{s.label}</dt>
+          <dd class="project-ink font-display text-lg leading-tight font-semibold">{s.value}</dd>
         </div>
       ))
     }
   </dl>
 
   <!-- Screens scroll sideways; they sit above the card link so swiping works on touch. -->
-  <div class="relative z-[2] -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 sm:-mx-6 sm:px-6 [scrollbar-width:none]">
+  <div
+    class="relative z-[2] -mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 focus-visible:-outline-offset-2 sm:-mx-6 sm:px-6 [scrollbar-width:none]"
+    role="group"
+    aria-label={`${data.title} screens`}
+    data-scroller
+  >
     {
       screens.map((s) => {
         const device = deviceOf(project, s);

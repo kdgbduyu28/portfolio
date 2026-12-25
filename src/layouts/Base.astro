@@ -112,10 +112,26 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': json
             el.getAttribute('title') ||
             '';
           const href = el.getAttribute('href');
-          send({ type: 'click', label, target: href ? new URL(href, location.href).href : '' });
+          // A mailto link can carry the visitor's message: send the address only.
+          const target = href ? new URL(href, location.href).href.replace(/^(mailto:[^?]*).*/i, '$1') : '';
+          send({ type: 'click', label, target });
         },
         { capture: true },
       );
+    </script>
+
+    <!-- Rows that scroll sideways (data-scroller) get a tab stop while they overflow, so arrow keys can scroll them. -->
+    <script>
+      const rows = new ResizeObserver((entries) =>
+        entries.forEach(({ target }) => {
+          if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0');
+          else target.removeAttribute('tabindex');
+        }),
+      );
+      document.addEventListener('astro:page-load', () => {
+        rows.disconnect();
+        document.querySelectorAll('[data-scroller]').forEach((el) => rows.observe(el));
+      });
     </script>
 
     <!-- App-like page transitions; icons morph between the app list and each app's page. -->
@@ -128,7 +144,7 @@ const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': json
       >Skip to content</a
     >
     <Header />
-    <main id="main" class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 scroll-mt-16 outline-none">
       <slot />
     </main>
     <Footer />

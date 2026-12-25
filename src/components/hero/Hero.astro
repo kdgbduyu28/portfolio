@@ -39,7 +39,7 @@ const platforms = [
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="/projects" class="btn bg-white text-stone-900 hover:bg-accent hover:text-white">See my work</a>
+        <a href="/projects" class="btn bg-white text-stone-900 hover:bg-accent hover:text-paper">See my work</a>
         {
           SITE.resume && (
             <a href={SITE.resume} target="_blank" rel="noopener" class="btn border border-white/20 text-white hover:border-white">
@@ -76,11 +76,11 @@ const platforms = [
             ['15+', 'web & mobile apps'],
             ['4+', 'years'],
           ].map(([v, l]) => (
-            <div>
+            <div class="flex flex-col-reverse justify-end">
+              <dt class="mt-0.5 text-xs text-white/50">{l}</dt>
               <dd class="h-display text-2xl text-white sm:text-3xl">
                 {v}
               </dd>
-              <dt class="mt-0.5 text-xs text-white/50">{l}</dt>
             </div>
           ))
         }

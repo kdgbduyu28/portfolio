@@ -20,7 +20,7 @@ const { rows, accent, compact = false } = Astro.props;
         <div class:list={['grid items-stretch', compact ? 'grid-cols-[52px_1fr] gap-2' : 'gap-1.5 sm:grid-cols-[110px_1fr] sm:gap-3']}>
           <p
             class:list={[
-              'self-center font-mono tracking-[0.12em] text-stone-400 uppercase',
+              'self-center font-mono tracking-[0.12em] text-stone-500 uppercase',
               compact ? 'text-[7px]' : 'text-[10px]',
             ]}
           >
@@ -44,7 +44,7 @@ const { rows, accent, compact = false } = Astro.props;
               >
                 <p class:list={['font-semibold', compact ? 'truncate text-[8px]' : 'text-xs leading-snug sm:text-[13px]']}>{item.name}</p>
                 {item.note && (
-                  <p class:list={['font-mono text-stone-500', compact ? 'truncate text-[6.5px]' : 'mt-0.5 text-[10px] leading-snug']}>
+                  <p class:list={['font-mono text-stone-600', compact ? 'truncate text-[6.5px]' : 'mt-0.5 text-[10px] leading-snug']}>
                     {item.note}
                   </p>
                 )}

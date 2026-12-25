@@ -18,7 +18,7 @@ const icons: Record<string, string> = {
 };
 ---
 
-<span class:list={['inline-flex items-center gap-1.5 text-muted', className]} aria-label={`Runs on ${platforms.join(', ')}`}>
+<span class:list={['inline-flex items-center gap-1.5 text-muted', className]} role="img" aria-label={`Runs on ${platforms.join(', ')}`}>
   {
     platforms.map((p) => (
       <svg viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true">

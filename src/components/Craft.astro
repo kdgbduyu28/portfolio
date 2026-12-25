@@ -869,3 +869,13 @@ const tiles = [
     }
   }
 </style>
+
+<script>
+  // SVG motion can't be switched off from CSS, so pause the map for people who prefer less motion.
+  document.addEventListener('astro:page-load', () => {
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const map = document.querySelector<SVGSVGElement>('.v-track svg');
+    map?.pauseAnimations();
+    map?.setCurrentTime(2);
+  });
+</script>
