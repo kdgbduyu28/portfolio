@@ -136,6 +136,24 @@ npx wrangler d1 migrations apply portfolio-analytics --local
 
 Put `STATS_KEY=dev` in `.dev.vars`, run `npm run build && npx wrangler pages dev dist`, browse a few pages, then open `/stats` with key `dev`. Helper tests: `node --test tests/*.test.ts`.
 
+## Tests
+
+CI runs all of these on every pull request and push to `main` (`.github/workflows/ci.yml`).
+
+- **Type check:** `npx astro check`.
+- **Unit tests** (`tests/`): the functions' input handling, with `node --test --experimental-strip-types tests/*.test.ts`.
+- **Browser tests** (`e2e/`, Playwright and axe): every page in the built sitemap is checked for WCAG 2.1 AA in light and dark, one `h1`, a title and description, script errors, and sideways scrolling at 320 px. They also look for broken internal links, anchors and files, and cover the phone tab bar by keyboard and the contact form (sent, server error, offline).
+
+The browser tests use the built site in `dist/`, block every outside request and stub `/api/contact`, so nothing is sent:
+
+```bash
+npx playwright install chromium
+PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run build
+npm run test:e2e
+```
+
+That build has Turnstile's test key in it, so build again before deploying (`./scripts/release.sh` does).
+
 ## Deploy
 
 ```bash
