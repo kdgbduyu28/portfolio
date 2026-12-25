@@ -11,12 +11,16 @@ interface Props {
   description?: string;
   /** Keep the page out of search engines (the private /stats page). */
   noindex?: boolean;
+  /** schema.org objects for this page, written as one JSON-LD graph. */
+  jsonLd?: object[];
 }
 
-const { title, description = SITE.description, noindex = false } = Astro.props;
+const { title, description = SITE.description, noindex = false, jsonLd = [] } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/og.png', Astro.site);
+// Escaped so no text in it can close the script tag.
+const ldJson = JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd }).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -34,11 +38,15 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="theme-color" content="#0f0f0d" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={`${SITE.name}, ${SITE.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.length > 0 && <script is:inline type="application/ld+json" set:html={ldJson} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,6 +120,20 @@ const ogImage = new URL('/og.png', Astro.site);
       );
     </script>
 
+    <!-- Rows that scroll sideways (data-scroller) get a tab stop while they overflow, so arrow keys can scroll them. -->
+    <script>
+      const rows = new ResizeObserver((entries) =>
+        entries.forEach(({ target }) => {
+          if (target.scrollWidth > target.clientWidth) target.setAttribute('tabindex', '0');
+          else target.removeAttribute('tabindex');
+        }),
+      );
+      document.addEventListener('astro:page-load', () => {
+        rows.disconnect();
+        document.querySelectorAll('[data-scroller]').forEach((el) => rows.observe(el));
+      });
+    </script>
+
     <!-- App-like page transitions; icons morph between the app list and each app's page. -->
     <ClientRouter />
   </head>
@@ -122,7 +144,7 @@ const ogImage = new URL('/og.png', Astro.site);
       >Skip to content</a
     >
     <Header />
-    <main id="main" class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 scroll-mt-16 outline-none">
       <slot />
     </main>
     <Footer />

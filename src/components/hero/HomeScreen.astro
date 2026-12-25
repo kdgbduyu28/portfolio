@@ -579,6 +579,10 @@ const dockIcons: Record<string, string> = {
         view.hidden = true;
         // Stop a live app when its view closes.
         view.querySelector('iframe')?.remove();
+        const bar = view.querySelector<HTMLElement>('.app-bar')!;
+        bar.hidden = false;
+        const run = bar.querySelector('[data-run]');
+        if (run) run.lastChild!.textContent = ' Run live';
         trigger.focus({ preventScroll: true });
       };
       if (reduce()) return done();
@@ -634,7 +638,11 @@ const dockIcons: Record<string, string> = {
         frame.addEventListener('load', () => {
           frame.classList.remove('opacity-0');
           // The live app has its own buttons; leave just the home bar to get back.
-          btn.closest('.app-bar')?.remove();
+          const bar = btn.closest<HTMLElement>('.app-bar')!;
+          if (bar.contains(document.activeElement)) {
+            btn.closest('.app-view')!.querySelector<HTMLElement>('[data-close]')!.focus({ preventScroll: true });
+          }
+          bar.hidden = true;
         });
       }),
     );

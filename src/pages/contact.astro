@@ -14,7 +14,7 @@ const links = [
 
 <Base title="Contact" description={`Get in touch with ${SITE.name} about a project, a role or a collaboration.`}>
   <section class="wrap grid gap-14 pt-14 lg:grid-cols-[1fr_1.15fr] lg:pt-20">
-    <div>
+    <div class="min-w-0">
       <p class="eyebrow">Contact</p>
       <h1 class="h-display mt-3 text-5xl sm:text-6xl">Let's build something.</h1>
       <p class="mt-5 max-w-md text-lg text-muted">
@@ -42,7 +42,7 @@ const links = [
       </ul>
       <p class="mt-6 text-sm text-muted">Based in {SITE.location}. Contract or direct engagement, remote worldwide.</p>
     </div>
-    <div class="rounded-3xl border border-line bg-card p-6 sm:p-8">
+    <div class="min-w-0 rounded-3xl border border-line bg-card p-6 sm:p-8">
       <ContactForm />
     </div>
   </section>

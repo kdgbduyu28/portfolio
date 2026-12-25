@@ -20,8 +20,8 @@ featured: true
 accent: '#1D64B8'
 repo: https://github.com/kdgbduyu28/Daloy
 role: Sole engineer. Architecture, messaging, workflow engine, connectors, simulators and dashboard.
-stack: [Node.js 24, TypeScript, Fastify 5, TypeBox, OpenAPI 3.1, HMAC webhooks, PostgreSQL, Kysely, Row Level Security, RabbitMQ, amqplib, XSLT, AES-256-GCM, React 19, Vite, TanStack Query, Tailwind, Vitest, GitHub Actions, Cloudflare Pages]
-skills: [Messaging & integrations, Node.js & GraphQL, PostgreSQL & database design, Database security (RLS), Dashboards & admin portals, React & TypeScript, Testing, CI/CD & automation, Cloudflare]
+stack: [Node.js 24, TypeScript, Fastify 5, TypeBox, OpenAPI 3.1, HMAC webhooks, PostgreSQL, Kysely, Row Level Security, RabbitMQ, amqplib, XSLT, AES-256-GCM, OpenTelemetry, React 19, Vite, TanStack Query, Tailwind, Vitest, Playwright, axe, GitHub Actions, Cloudflare Pages]
+skills: [Messaging & integrations, Node.js & GraphQL, PostgreSQL & database design, Database security (RLS), Dashboards & admin portals, React & TypeScript, Observability, Accessibility, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'A transactional outbox: an order change and the messages it causes are saved together, then published with confirms, so a crash can repeat a message but never lose one'
   - 'Idempotent consumers record each message id in the same transaction as the work, so duplicate deliveries do nothing'
@@ -32,9 +32,12 @@ highlights:
   - 'A chaos panel breaks any simulated partner with 500s, timeouts, 429 storms, duplicate or out-of-order webhooks'
   - 'A public REST API for brands: hashed per-brand API keys that run under that brand''s row-level security, Idempotency-Key on order creation, rate limits, keyset paging and an OpenAPI reference generated from the same schemas the server validates with'
   - 'Partner webhooks written in the same transaction as the change, HMAC-signed, retried for up to 6 hours, resendable, and refused on private addresses (SSRF) both on save and before every delivery'
+  - 'OpenTelemetry tracing follows one order from the HTTP request through the outbox and RabbitMQ to the partner call, with retries in the same trace and no customer data in the spans'
+  - 'Alerts before it is too late: when a quarter of an order''s time to ship is left, when it runs out, and when a partner starts failing well above its usual rate'
+  - 'Field mapping without code: staff choose which of a shop''s fields fill each order field, and preview it on a sample order'
   - 'Driving that chaos found two real bugs: retries sent to every queue, and a connection-pool deadlock; both now have tests'
 stats:
-  - { value: '353', label: 'API and dashboard tests' }
+  - { value: '392', label: 'API and dashboard tests' }
   - { value: '5', label: 'simulated partners' }
   - { value: '4', label: 'retry tiers before a dead letter' }
 ---
@@ -52,10 +55,13 @@ An **API and workers** that take orders from three kinds of sales channel and ru
 - **Outbox and relay:** writes and their messages share one transaction; a relay publishes them with publisher confirms.
 - **Consumers:** at-least-once delivery, deduplicated by message id. Failures go to retry tiers, then to a parking queue copied into Postgres.
 - **Workflow engine:** each order's run is locked and versioned, so out-of-order events are retried, not misapplied. Cancelling runs the undo steps in reverse.
+- **Tracing (off by default):** the trace context is saved in the outbox row with the message, so it survives the queue and any crash in between. Spans hold ids, partner names and status codes, never payloads, addresses, URLs or error messages, and tests check that.
+- **Watching for trouble:** each order gets a ship-by time, 24 hours by default and adjustable per brand. A brand's late orders share one alert, so a stopped warehouse doesn't send hundreds. Once there are enough calls to judge by, a partner is reported when at least half of them fail, or when a fifth do and that's double its usual rate. Once it's back, staff can replay all of that partner's dead letters in one step.
+- **Field mapping:** on a Shopify or marketplace connection, an order field can be filled from up to three of the shop's fields, such as address line 1 plus line 2. The same rules apply to webhooks and to the backup poll.
 - **Roles:** support can replay a dead letter as it is; only engineers can edit the payload first, and the API enforces it.
 - **Webhooks out:** each business event fans out over RabbitMQ to one delivery per subscription, signed with `Daloy-Signature`. A brand endpoint that fails 20 times in a row is switched off instead of filling the dead letters, and the connection is pinned to the address that passed the SSRF check, so DNS rebinding can't redirect it.
-- **Tests:** 330 Vitest tests against a real Postgres and RabbitMQ, including a live end-to-end run through the simulators, plus 23 dashboard tests, in GitHub Actions.
+- **Tests:** 364 Vitest tests against a real Postgres and RabbitMQ, including a live end-to-end run through the simulators, plus 28 dashboard tests. Another 25 Playwright tests drive the real dashboard, API and broker in a browser, from replaying a dead letter to a brand seeing only its own orders, and check every page for WCAG 2.1 A and AA problems with axe. All of them run in GitHub Actions.
 
 ## Where it stands
 
-Plans 1 to 6 of 9 are built: the messaging backbone, simulators, workflow engine, connectors, dashboard, and the public API with partner webhooks. Next are AI failure triage over runbooks and past incidents, and a public demo.
+Plans 1 to 6 of 9 are built: the messaging backbone, simulators, workflow engine, connectors, dashboard, and the public API with partner webhooks. Tracing, the alerts, field mapping and browser tests came after that. Next are AI failure triage over runbooks and past incidents, and a public demo.

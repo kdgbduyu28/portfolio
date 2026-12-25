@@ -52,7 +52,7 @@ const tabs = [
     justify-content: space-around;
     padding: 6px;
     border-radius: 26px;
-    background: color-mix(in oklab, var(--color-card) 78%, transparent);
+    background: color-mix(in oklab, var(--color-card) 94%, transparent);
     backdrop-filter: saturate(1.6) blur(18px);
     -webkit-backdrop-filter: saturate(1.6) blur(18px);
     box-shadow:
@@ -80,7 +80,7 @@ const tabs = [
     height: 22px;
   }
   .tab.active {
-    color: var(--color-accent);
+    color: color-mix(in oklab, var(--color-accent) 80%, var(--color-ink));
     background: color-mix(in oklab, var(--color-accent) 12%, transparent);
   }
   .tab:active {

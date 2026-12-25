@@ -27,3 +27,30 @@ jobs:
         run: npx astro check
       - name: Test
         run: node --test --experimental-strip-types tests/*.test.ts
+
+  browser:
+    name: Browser and accessibility tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build the site
+        run: npm run build
+        env:
+          # Cloudflare's public test key, so the contact form is built. Turnstile itself is blocked in the tests.
+          PUBLIC_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - name: Keep the report
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7

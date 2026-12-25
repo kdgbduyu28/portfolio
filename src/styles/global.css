@@ -13,6 +13,7 @@
   --color-muted: #6b665c;
   --color-line: #e6e1d6;
   --color-card: #ffffff;
+  --color-money: #166534;
   --color-accent: #0d7c6c;
   --color-accent-soft: #d9efe9;
 }
@@ -24,6 +25,7 @@
   --color-muted: #a29d92;
   --color-line: #2a2924;
   --color-card: #181815;
+  --color-money: #4ade80;
   --color-accent: #3fc7ad;
   --color-accent-soft: #11332c;
 }
@@ -36,6 +38,7 @@
   body {
     @apply bg-paper text-ink font-sans antialiased;
     text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
   }
   ::selection {
     background: var(--color-accent);
@@ -70,6 +73,17 @@
   @apply inline-flex items-center rounded-full border border-line bg-card px-2.5 py-1 text-xs font-medium text-muted;
 }
 
+/* A project's own colour (--accent), shifted until text on or in it is readable in both themes. */
+@utility project-ink {
+  color: color-mix(in oklab, var(--accent) 85%, black);
+  &:where(.dark, .dark *) {
+    color: color-mix(in oklab, var(--accent) 50%, white);
+  }
+}
+@utility project-fill {
+  background: color-mix(in oklab, var(--accent) 85%, black);
+}
+
 @layer components {
   /* Case-study body copy rendered from Markdown. */
   .prose-case h2 {
@@ -101,6 +115,8 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    /* Without this, endless animations flicker instead of stopping. */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

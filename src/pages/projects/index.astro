@@ -32,7 +32,7 @@ const skills = SKILL_GROUPS.flatMap((g) => g.skills.map((s) => s.name)).filter((
 
   <section class="wrap pb-10">
     <div class="grid gap-6 md:grid-cols-2" data-grid>
-      {projects.map((p) => <AppCard project={p} />)}
+      {projects.map((p) => <AppCard project={p} heading="h2" />)}
     </div>
     <p class="mt-6 text-sm text-muted" aria-live="polite" data-count></p>
   </section>

@@ -21,8 +21,8 @@ accent: '#0F8A4B'
 live: https://kita-ph-aa0.pages.dev
 repo: https://github.com/kdgbduyu28/Kita
 role: Sole engineer. Product design, data model, reconciliation, AI features, evals and deployment.
-stack: [Python 3.12, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 17, pgvector, Row Level Security, sqlglot, fastembed, LlamaIndex, MCP, Ollama, Gemini API, Claude API, React, TypeScript, Vite, Tailwind, TanStack Query, Recharts, pytest, Vitest, GitHub Actions, Render, Supabase, Cloudflare Pages]
-skills: [AI agents & LLMs, Search & retrieval, Python APIs (Django, FastAPI), Supabase & PostgreSQL, Database security (RLS), Dashboards & admin portals, React & TypeScript, Testing, CI/CD & automation, Cloudflare]
+stack: [Python 3.12, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 17, pgvector, Row Level Security, sqlglot, fastembed, LlamaIndex, MCP, Ollama, Gemini API, Claude API, React, TypeScript, Vite, Tailwind, TanStack Query, Recharts, pytest, Vitest, Playwright, axe, GitHub Actions, Render, Supabase, Cloudflare Pages]
+skills: [AI agents & LLMs, Search & retrieval, Python APIs (Django, FastAPI), Supabase & PostgreSQL, Database security (RLS), Dashboards & admin portals, React & TypeScript, Accessibility, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'A hand-written agent loop (about 150 lines, no framework) that works on Ollama, Gemini or Claude: one schema-validated step at a time, read-only tools, and every peso amount in an answer must appear in a tool result or it retries and warns'
   - 'Safe text-to-SQL: sqlglot allows a single SELECT over read-only views, run as a read-only role inside the seller''s row-level security, with a 5 s timeout and a 200-row cap; 30 attack queries are refused in CI'
@@ -31,9 +31,10 @@ highlights:
   - 'The model maps report columns but never does arithmetic: every imported row must reconcile or the mapping is rejected, across 40 generated report layouts in English and Filipino'
   - 'An eval set for every AI feature, graded against the demo generator''s known answers, with a score table per model so model choices are measured, not assumed'
   - 'Reconciliation in integer centavos finds short payouts, two payouts in one deposit, stuck COD remittances and fees charged twice, each explained in plain language'
+  - 'Playwright tests open the demo in a real browser and check each page they visit for WCAG 2.1 A and AA problems with axe'
   - 'An MCP server exposes the same read-only tools to Claude Desktop or any MCP client, per-seller and under the same row-level security'
 stats:
-  - { value: '207', label: 'backend and frontend tests' }
+  - { value: '220', label: 'backend and frontend tests' }
   - { value: '30', label: 'SQL attack queries refused' }
   - { value: '6', label: 'eval sets on known answers' }
 ---
@@ -60,6 +61,10 @@ The **Copilot** answers questions from the ledger with citations and can suggest
 ## How it's built
 
 FastAPI and SQLAlchemy on Postgres 17 with pgvector. Money is integer centavos, dates are Manila dates, and every seller table has forced row-level security with the seller set per transaction. A deterministic generator builds a year of a demo bag shop with planted problems: a ₱1,204.00 short payout, a double shipping fee, a stuck COD remittance, a missing and a wrong 2307. The React dashboard is served from Cloudflare Pages, which proxies `/api` to the API on Render so session cookies stay first-party. GitHub Actions run the tests, migrations, a nightly demo reset and the sync tick.
+
+**Riding out a sleeping server.** The API is on a free plan that sleeps when nobody uses it, and it refused most of the scheduled sync calls while it slept. The sync job now wakes it with a cheap health check, waits longer if the server asks, backs off on 429 and 502, and only then runs the sync, which is safe to repeat. The dashboard does the same for people: it says the server is waking up, retries by itself and opens when it's ready, instead of falling back to the sign-in page.
+
+**Browser tests.** Six Playwright tests run in CI against a real API and a freshly seeded database: sign-in, overview, exceptions, taxes, the copilot page and the waking-up screen. Each one also runs axe, and the contrast and labeling problems it found are fixed.
 
 ## Where it stands
 

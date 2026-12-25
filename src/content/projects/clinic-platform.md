@@ -10,7 +10,7 @@ screens:
   - { mock: clinic-patient, caption: Patient booking, device: phone }
   - { mock: clinic-board, caption: Front-desk status board }
 tagline: Clinic management SaaS for many independent clinics, with every authorization rule enforced in PostgreSQL
-summary: Four React Native apps (patient, doctor, front desk, admin), on the web and as Android builds, on one Supabase Postgres backend, serving any number of clinics. There is no custom application server; tenant isolation, roles and privacy all live in the database. D-Touch Dental is the first clinic, set up on the production database ahead of launch, with no patient records yet.
+summary: Four React Native apps (patient, doctor, front desk, admin), on the web and as Android builds, on one Supabase Postgres backend, serving any number of clinics. There is no custom application server; tenant isolation, roles and privacy all live in the database. The first clinic is set up on the production database ahead of launch, with no patient records yet.
 year: 2024
 status: Pre-launch
 order: 2
@@ -21,12 +21,13 @@ links:
   - { label: Backend repo, url: 'https://github.com/kdgbduyu28/health-platform-be' }
   - { label: Android APKs, url: 'https://github.com/kdgbduyu28/health-platform-fe/releases' }
 role: Sole engineer. Product, front end, database and deployment.
-stack: [React Native for Web, Expo Router, React 19, TypeScript, TanStack Query, Supabase, PostgreSQL 17, Row Level Security, PL/pgSQL, Deno Edge Functions, Web Push, Cloudflare Pages, Turnstile, Vitest, GitHub Actions]
-skills: [React Native & Expo, Dashboards & admin portals, Web apps & PWAs, React & TypeScript, Supabase & PostgreSQL, Database security (RLS), Product design, Testing, CI/CD & automation, Cloudflare]
+stack: [React Native for Web, Expo Router, React 19, TypeScript, TanStack Query, Supabase, PostgreSQL 17, Row Level Security, PL/pgSQL, Deno Edge Functions, Web Push, Cloudflare Pages, Turnstile, Vitest, Playwright, axe, GitHub Actions]
+skills: [React Native & Expo, Dashboards & admin portals, Web apps & PWAs, React & TypeScript, Supabase & PostgreSQL, Database security (RLS), Product design, Accessibility, Observability, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 132 Row Level Security policies across 37 tables; tables deny by default
   - 795 database checks verify tenant isolation and every role's access
   - Two-step sign-in (authenticator app) that a clinic can require of all staff, enforced by the database on every request, plus a screen lock with a staff PIN on shared tablets
+  - Browser tests for booking, staff sign-in, the idle lock and the patient form, with automated WCAG 2.1 A and AA checks, on every change
   - Booking without an account, confirmed by a one-time code, and text reminders through a local SMS gateway with opt-out and a daily cap
   - Patients can download all their data or ask for it to be deleted, and the clinic answers each request on record
   - Exclusion constraints make double-booking impossible for any doctor or patient chart
@@ -36,12 +37,12 @@ highlights:
   - An audit log written by database triggers, so no client can skip it
   - Consent recorded per Privacy Policy version and per clinic, under the Data Privacy Act (RA 10173)
   - A nightly backup job that encrypts each database dump before storing it, and app errors reported to the platform's own database instead of a third-party service, so patient data stays in one place
-  - Rewritten from Flutter to React Native for Web, about 33,800 lines and 80 routes, with 256 Vitest tests
+  - Rewritten from Flutter to React Native for Web, about 33,800 lines and 80 routes, with 287 Vitest tests
   - "The same code runs on Android: GitHub Actions builds an APK of each app per version, with phone versions of the web-only controls (pickers, calendar taps) and room for the system bars"
 stats:
   - { value: '132', label: 'RLS policies' }
   - { value: '795', label: 'database checks' }
-  - { value: '256', label: 'Vitest tests' }
+  - { value: '287', label: 'Vitest tests' }
 ---
 
 ## What it is
@@ -68,6 +69,12 @@ There is no custom application server and no role logic in client queries. The a
 ## Ready for a real clinic
 
 The first clinic is moving off paper, so the last round of work was about what a real clinic needs on day one: a read-only offline view for when the Wi-Fi drops, an idle lock with a staff PIN for shared tablets, a paper-chart import that adds a patient's history in one undoable step, a nightly backup job that encrypts each dump before it is stored, and a page where the platform operator sees problems the apps reported.
+
+## Tested in a browser, on invented data
+
+13 Playwright tests run in CI on every change. They cover booking with and without an account, staff sign-in with the second step, the idle lock and the patient form, and run axe on the screens along the way. A stand-in backend inside the browser answers every request with made-up people, and a request to any other host fails the test, so the tests can't reach a real clinic.
+
+The idle lock takes the records behind it out of reach of the keyboard and screen readers, not only out of sight. The test presses Tab 40 times on the lock screen and fails if focus ever leaves it.
 
 ## Privacy
 

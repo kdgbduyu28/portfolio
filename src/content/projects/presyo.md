@@ -23,8 +23,8 @@ repo: https://github.com/kdgbduyu28/Presyo
 links:
   - { label: Android APK, url: 'https://github.com/kdgbduyu28/Presyo/releases' }
 role: Sole engineer. Data pipeline, app and automation.
-stack: [Python, uv, httpx, pdfplumber, shapely, pytest, Expo, React Native Web, TypeScript, Zustand, GitHub Actions, Cloudflare Pages]
-skills: [Python data pipelines, Web apps & PWAs, React Native & Expo, React & TypeScript, CI/CD & automation, Cloudflare, Product design]
+stack: [Python, uv, httpx, pdfplumber, shapely, pytest, Expo, React Native Web, TypeScript, Zustand, schema.org JSON-LD, Lighthouse CI, GitHub Actions, Cloudflare Pages]
+skills: [Python data pipelines, Web apps & PWAs, SEO & static pages, Accessibility, React Native & Expo, React & TypeScript, CI/CD & automation, Cloudflare, Product design]
 highlights:
   - "19 sources: DA, PSA, DOE, DTI, DOH, BSP, Meralco, MWSS and LTFRB reports, plus Apple, Samsung and five local gadget stores"
   - Phone, tablet, laptop and console prices across stores with price history, recent drops and 30-day lows, and Apple prices abroad converted at the BSP rate
@@ -35,6 +35,7 @@ highlights:
   - What your basket cost each week or month, and any price shared as an image card
   - 1,736 PSGC places and 39 geocoded wet markets, matched from messy place names like "Sta. Cruz" or "City of Cebu"
   - Updates itself twice a day with GitHub Actions, then rebuilds and redeploys; a version tag also builds the Android APK
+  - "About 200 plain HTML price pages for search engines, one per product plus category lists, generated in Python with structured data and a sitemap on every deploy"
   - "No backend: everything is precomputed, and the app picks the nearest place on the device"
   - Each source runs on its own, so one government site being down doesn't stop the update
   - English and Filipino throughout, dark mode, saved preferences and a desktop layout as well as a phone layout
@@ -67,7 +68,8 @@ Each price shows where it came from and when it was last updated, so you can che
 - **Store prices:** Apple's own store pages embed their price data, the local Apple resellers run Shopify with a public product feed, and Samsung has a product-finder API. A price is stored only when it changes, so history stays small.
 - **Build:** precomputes small JSON files per source and place, with headline items and sparklines, so the app never filters large files.
 - **App (Expo / React Native):** resolves the nearest place on the device and fetches one small file per source. Hosting is static, so there is no server to run.
-- **Automation:** GitHub Actions runs test → fetch → commit → build → deploy at 12:00 and 20:00 Manila time. Failures are logged as warnings, and the build still ships with the data that did arrive. A health check warns when a source stops producing new documents. A separate workflow builds the Android APK on each version tag; the APK reads the same published data, so it stays current without a new release.
+- **Price pages (Python):** the app is drawn in the browser, so a crawler sees no prices. After the web build, a generator turns the same JSON into about 200 HTML pages with no JavaScript under [/prices/](https://presyo.pages.dev/prices/), plus a sitemap. Government prices are marked up as datasets and gadgets as products with store offers. Food nobody reported lately and gadgets with a single offer get no page. CI runs Lighthouse on six of the pages and fails under 95 for SEO or accessibility, or under 90 for performance.
+- **Automation:** GitHub Actions runs test → fetch → commit → build → deploy at 12:00 and 20:00 Manila time. Failures are logged as warnings, and the build still ships with the data that did arrive. If the price pages fail to build, the new prices go out without them. A health check warns when a source stops producing new documents. A separate workflow builds the Android APK on each version tag; the APK reads the same published data, so it stays current without a new release.
 
 ## Try it
 

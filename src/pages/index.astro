@@ -7,11 +7,12 @@ import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
 import { getProjects } from '../data/projects';
 import { SITE } from '../data/site';
+import { person, website } from '../data/structured';
 
 const projects = await getProjects();
 ---
 
-<Base>
+<Base jsonLd={[person, website]}>
   <Hero projects={projects} />
 
   <!-- Apps -->
@@ -45,7 +46,7 @@ const projects = await getProjects();
         web or mobile engineer. I usually reply within a day or two.
       </p>
       <div class="relative mt-8 flex flex-wrap gap-3">
-        <a href="/contact" class="btn bg-white text-stone-900 hover:bg-accent hover:text-white">Send a message</a>
+        <a href="/contact" class="btn bg-white text-stone-900 hover:bg-accent hover:text-paper">Send a message</a>
         <a href={`mailto:${SITE.email}`} class="btn border border-white/25 hover:border-white">{SITE.email}</a>
       </div>
     </div>

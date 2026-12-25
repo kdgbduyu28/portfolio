@@ -57,7 +57,7 @@ const slots = [
     </div>
     <span class="price">₱1,200</span>
   </div>
-  <button type="button" tabindex="-1">Confirm booking</button>
+  <span class="button">Confirm booking</span>
   <span class="tag">Sample data</span>
 </div>
 
@@ -191,8 +191,10 @@ const slots = [
   .price {
     font-weight: 800;
   }
-  button {
+  .button {
+    display: block;
     width: 100%;
+    text-align: center;
     margin-top: 0.8em;
     padding: 0.85em;
     border: 0;

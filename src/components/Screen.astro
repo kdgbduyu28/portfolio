@@ -146,6 +146,8 @@ const liveUrl = live && project.data.embed ? project.data.live : undefined;
         frame.addEventListener('load', () => {
           frame.classList.remove('opacity-0');
           content.querySelector('[data-live-poster]')?.remove();
+          // The button is about to go; keep the keyboard where the app now is.
+          if (cta?.contains(document.activeElement)) frame.focus();
           cta?.remove();
         });
       });
