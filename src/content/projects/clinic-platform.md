@@ -24,11 +24,14 @@ role: Sole engineer. Product, front end, database and deployment.
 stack: [React Native for Web, Expo Router, React 19, TypeScript, TanStack Query, Supabase, PostgreSQL 17, Row Level Security, PL/pgSQL, Deno Edge Functions, Web Push, Cloudflare Pages, Turnstile, Vitest, Playwright, axe, GitHub Actions]
 skills: [React Native & Expo, Dashboards & admin portals, Web apps & PWAs, React & TypeScript, Supabase & PostgreSQL, Database security (RLS), Product design, Accessibility, Observability, Testing, CI/CD & automation, Cloudflare]
 highlights:
-  - 132 Row Level Security policies across 37 tables; tables deny by default
-  - 795 database checks verify tenant isolation and every role's access
+  - 142 Row Level Security policies across 42 tables; tables deny by default
+  - 892 database checks verify tenant isolation and every role's access
   - Two-step sign-in (authenticator app) that a clinic can require of all staff, enforced by the database on every request, plus a screen lock with a staff PIN on shared tablets
   - Browser tests for booking, staff sign-in, the idle lock and the patient form, with automated WCAG 2.1 A and AA checks, on every change
   - Booking without an account, confirmed by a one-time code, and text reminders through a local SMS gateway with opt-out and a daily cap
+  - A public patient form behind a QR code at the clinic's door; staff review each one before it touches a chart, and unreviewed forms are deleted after 30 days
+  - Clinicians can sign a visit note, which locks it; anything learned later goes in a dated addendum
+  - Admins can see who opened a patient's record, and when
   - Patients can download all their data or ask for it to be deleted, and the clinic answers each request on record
   - Exclusion constraints make double-booking impossible for any doctor or patient chart
   - Prescriptions the patient can read and print, priced treatment estimates the patient accepts before they're billed, and x-rays and photos on the chart in private storage
@@ -37,11 +40,11 @@ highlights:
   - An audit log written by database triggers, so no client can skip it
   - Consent recorded per Privacy Policy version and per clinic, under the Data Privacy Act (RA 10173)
   - A nightly backup job that encrypts each database dump before storing it, and app errors reported to the platform's own database instead of a third-party service, so patient data stays in one place
-  - Rewritten from Flutter to React Native for Web, about 33,800 lines and 80 routes, with 287 Vitest tests
+  - Rewritten from Flutter to React Native for Web, about 37,000 lines and 88 routes, with 287 Vitest tests
   - "The same code runs on Android: GitHub Actions builds an APK of each app per version, with phone versions of the web-only controls (pickers, calendar taps) and room for the system bars"
 stats:
-  - { value: '132', label: 'RLS policies' }
-  - { value: '795', label: 'database checks' }
+  - { value: '142', label: 'RLS policies' }
+  - { value: '892', label: 'database checks' }
   - { value: '287', label: 'Vitest tests' }
 ---
 
@@ -50,15 +53,15 @@ stats:
 Small clinics in the Philippines often run on paper logbooks, Messenger and a spreadsheet. This platform gives each clinic four apps, one for each person's job, built for landscape tablets and desktops:
 
 - **Patient:** book and reschedule (with or without an account), a four-step intake form a guardian can complete, visit history, prescriptions, treatment estimates to accept or decline, shared x-rays and photos, and a private calendar feed.
-- **Doctor:** day, week and month views, tooth charting (FDI or Universal), clinician-only notes, prescriptions to write, void and print, x-rays and photos on the chart, and patient handover.
-- **Front desk:** a drag-and-drop status board from confirmed to arrived, in consultation and completed, plus walk-ins, recall lists and a reminder to everyone due for a check-up in one go.
+- **Doctor:** day, week and month views, tooth charting (FDI or Universal), clinician-only notes that can be signed and locked, prescriptions to write, void and print, x-rays and photos on the chart, and patient handover.
+- **Front desk:** a drag-and-drop status board from confirmed to arrived, in consultation and completed, plus walk-ins, a recall list to work through, forms sent from the QR page, and an end-of-day page that shows money by method and visits nobody closed or billed.
 - **Admin:** staff invite codes with approval, billing with GCash, QR Ph, bank transfer or cash, treatment estimates that turn into bills, reports on visits, no-shows, doctors and services, an expense ledger, CSV import and export, and the audit log.
 
 It started as one dental practice with three hard-coded clinic identities. It is now multi-tenant: clinics are data rows, the clinic type switches dental features on per vertical, and each clinic has its own public page.
 
 ## The database is the backend
 
-There is no custom application server and no role logic in client queries. The apps talk to PostgREST and Supabase Auth, and **PostgreSQL enforces every rule**: 132 Row Level Security policies, 150+ PL/pgSQL functions and 60+ triggers, checked by 795 database tests.
+There is no custom application server and no role logic in client queries. The apps talk to PostgREST and Supabase Auth, and **PostgreSQL enforces every rule**: 142 Row Level Security policies, 150+ functions and 60+ triggers, checked by 892 database tests.
 
 - **A role that leaked across tenants.** Roles used to live on the global user profile, so one clinic's admin could promote a person at another clinic. Roles now sit on each clinic membership, a trigger restricts branch-locked admins, and a guard keeps every clinic's last full admin.
 - **Overlap rules that respect privacy.** Scheduling clashes are checked per patient chart, not per person. A person-wide rule would let one clinic discover that the same patient has a booking at another.

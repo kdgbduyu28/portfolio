@@ -47,16 +47,16 @@
       <span class="k">Result</span>About 4M fewer database reads every day.
     </div>
     <div class="story">
-      <h3>One-command releases</h3>
-      <span class="k">Problem</span>Four apps each needed builds for TestFlight, the App Store and Google Play.
-      <span class="k">Fix</span>Built one release pipeline that covers every app and store.
-      <span class="k">Result</span>One command ships all four apps.
+      <h3>Kitchen tickets, once</h3>
+      <span class="k">Problem</span>Kitchens needed printed tickets, never two for one order.
+      <span class="k">Fix</span>Printers ask the server for work, and a conditional write allows one ticket per order.
+      <span class="k">Result</span>Live in five stores, about 8 seconds from accept to ticket.
     </div>
   </div>
 
   <div class="also">
     <b>Also built</b>
-    Payments with Stripe Connect and two campus meal-plan systems, including split payment · Dispute and chargeback handling · Automatic rider assignment behind release locks · Audit logs for admins and vendors · Tiered Google Maps caching
+    Payments with Stripe Connect and two campus meal-plan systems, including split payment · One command that ships all four apps to TestFlight, the App Store and Google Play, about weekly · 2,000+ automated tests · Rider auto-accept, live on all 9 campuses · Same-day fix for an iOS 27 launch crash · Google Maps caching
   </div>
 </section>
 
@@ -64,12 +64,12 @@
 <section class="page">
   <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>02 / 05</span></div>
   <h1>D-Touch Health Platform <span class="badge">Pre-launch</span></h1>
-  <p class="lede">Clinic management SaaS web app for many clinics on one backend: booking board, tooth charting, prescriptions, treatment estimates, and billing with GCash and QR Ph, two-step sign-in and booking without an account.</p>
+  <p class="lede">Clinic management SaaS web app for many clinics on one backend: booking board, tooth charting, prescriptions, treatment estimates, and billing with GCash and QR Ph, two-step sign-in, a QR patient form and signed visit notes.</p>
   <p class="meta">Sole engineer · Jan 2024 – present · Rewritten from Flutter to React Native · First clinic set up, no patient records yet</p>
 
   <div class="stats">
     <div><b>4</b><span>apps on one backend</span></div>
-    <div><b>132</b><span>row-level security policies</span></div>
+    <div><b>142</b><span>row-level security policies</span></div>
     <div><b>287</b><span>app tests</span></div>
   </div>
 
@@ -91,7 +91,7 @@
           <dl>
             <dt>Problem</dt><dd>Many clinics share one database, so a bug in any app could expose another clinic's data.</dd>
             <dt>Fix</dt><dd>Enforced every permission in PostgreSQL with row-level security.</dd>
-            <dt>Result</dt><dd>795 automated database tests prove each clinic sees only its own data.</dd>
+            <dt>Result</dt><dd>892 automated database tests prove each clinic sees only its own data.</dd>
           </dl>
         </div>
         <div class="story">
@@ -146,7 +146,7 @@
   <p class="meta">Sole engineer · Python, FastAPI, PostgreSQL, React · Synthetic data · AI checked with a scripted model so far</p>
 
   <div class="stats">
-    <div><b>220</b><span>backend and frontend tests</span></div>
+    <div><b>333</b><span>backend and frontend tests</span></div>
     <div><b>30</b><span>SQL attack queries refused</span></div>
     <div><b>6</b><span>eval sets on known answers</span></div>
   </div>
@@ -201,7 +201,7 @@
         <li>Changes are flagged only when a z test passes, with margins of error on every chart.</li>
         <li>Rim weighting, Postgres full-text search, ETags and a monthly CSV import with COPY.</li>
       </ul>
-      <p class="stack">Django, DRF, PostgreSQL, React · 240+ tests</p>
+      <p class="stack">Django, DRF, PostgreSQL, React · 250+ tests</p>
     </div>
     <div>
       <div class="browser"><div class="chrome"><i></i><i></i><i></i></div><img src="img/sukat.jpg" alt="Sukat dashboard"></div>
@@ -225,13 +225,13 @@
   <div class="pyproj pair">
     <div>
       <h2>Groundwork <span class="badge plain">Source only</span> <a class="link" href="https://github.com/kdgbduyu28/groundwork">GitHub ↗</a></h2>
-      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites. A Next.js UI streams the agent's steps live. A weekly job flags golden labels whose evidence has moved.</p>
-      <p class="stack">Python, LangGraph, Claude API, pgvector · 50 golden test questions · 85 tests</p>
+      <p>An AI agent that answers from documentation, searches again when results are weak, and labels an answer "unverified" when a claim isn't backed by the passage it cites. Retrieved pages are treated as untrusted, so an answer can only link to the indexed docs. A Next.js UI streams the agent's steps live.</p>
+      <p class="stack">Python, LangGraph, Claude API, pgvector · 50 golden test questions · 163 tests</p>
     </div>
     <div>
       <h2>Daloy <span class="badge plain">In progress</span> <a class="link" href="https://github.com/kdgbduyu28/Daloy">GitHub ↗</a></h2>
-      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay. Brands integrate through a public API with signed webhooks. OpenTelemetry traces an order across RabbitMQ, and Playwright tests drive the dashboard.</p>
-      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL · 392 tests</p>
+      <p>A 3PL's integration hub: orders run through warehouse and courier as a saga with undo steps. Outbox, idempotent consumers and RabbitMQ retry tiers deliver every message or park it for replay. Brands integrate through a public API with signed webhooks. A WooCommerce plugin in PHP connects shops, and OpenTelemetry traces an order across RabbitMQ.</p>
+      <p class="stack">Node.js, TypeScript, RabbitMQ, PostgreSQL, PHP · 486 tests</p>
     </div>
   </div>
 </section>
@@ -246,7 +246,7 @@
       <div class="phone"><img src="img/tugma.jpg" alt="Tugma speakers screen"></div>
       <h2>Tugma <span class="badge plain">In progress</span></h2>
       <p>Open-source controller for Sonos, DLNA, Linkplay and Google Cast speakers, with headphone EQ. Not yet tested on real speakers.</p>
-      <p class="stack">Kotlin, Jetpack Compose · 209 tests</p>
+      <p class="stack">Kotlin, Jetpack Compose · 232 tests</p>
       <p class="links"><a href="https://github.com/kdgbduyu28/Tugma">GitHub ↗</a></p>
     </div>
     <div class="app">
@@ -267,7 +267,7 @@
       <div class="phone"><img src="img/gawain.jpg" alt="Gawain today screen"></div>
       <h2>Gawain <span class="badge live plain">Live</span></h2>
       <p>Fits chores between meetings and plans weekly meals priced with Presyo data.</p>
-      <p class="stack">Expo, Supabase · 191 tests</p>
+      <p class="stack">Expo, Supabase · 216 tests</p>
       <p class="links"><a href="https://gawain-ccn.pages.dev">gawain-ccn.pages.dev</a></p>
     </div>
   </div>
@@ -276,7 +276,7 @@
     <div class="app">
       <h2>Upa <span class="badge live plain">Live</span></h2>
       <p>Rent statistics from 5,000+ listings, static rent pages for search engines, and stays that can't double-book.</p>
-      <p class="stack">Expo, PostgreSQL, PostGIS · 69 tests</p>
+      <p class="stack">Expo, PostgreSQL, PostGIS · 110 tests</p>
       <p class="links"><a href="https://upa-ph.pages.dev">upa-ph.pages.dev</a></p>
     </div>
     <div class="app">
@@ -288,7 +288,7 @@
     <div class="app">
       <h2>Kanta <span class="badge plain">In progress</span></h2>
       <p>One queue for Spotify, YouTube Music, Apple Music and phone files. Not yet tested on a phone.</p>
-      <p class="stack">Expo, Kotlin · 63 tests</p>
+      <p class="stack">Expo, Kotlin · 112 tests</p>
       <p class="links"><a href="https://github.com/kdgbduyu28/Kanta">GitHub ↗</a></p>
     </div>
   </div>

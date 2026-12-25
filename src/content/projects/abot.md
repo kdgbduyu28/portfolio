@@ -23,8 +23,8 @@ repo: https://github.com/kdgbduyu28/Abot
 links:
   - { label: Android APK, url: 'https://github.com/kdgbduyu28/Abot/releases' }
 role: Sole engineer. Protocol, security design, app, signaling server and release pipeline.
-stack: [Expo SDK 57, React Native, React Native Web, TypeScript, WebRTC, react-native-webrtc, Cloudflare Workers, Durable Objects, Cloudflare TURN, AES-256-GCM, HMAC, '@noble crypto', Kotlin, Expo Modules API, Vitest, GitHub Actions, Cloudflare Pages]
-skills: [React Native & Expo, Web apps & PWAs, React & TypeScript, Native Android (Kotlin), Cloudflare, Testing, CI/CD & automation]
+stack: [Expo SDK 57, React Native, React Native Web, TypeScript, WebRTC, react-native-webrtc, Cloudflare Workers, Durable Objects, Cloudflare TURN, AES-256-GCM, HMAC, '@noble crypto', Kotlin, Expo Modules API, Vitest, Playwright, axe, GitHub Actions, Cloudflare Pages]
+skills: [React Native & Expo, Web apps & PWAs, React & TypeScript, Native Android (Kotlin), Cloudflare, Accessibility, Testing, CI/CD & automation]
 highlights:
   - 'The key lives after the # in the link, so neither the static host nor the signaling server ever sees it'
   - 'Connection setup is sealed with AES-256-GCM under a key derived from the link, so the server can''t swap fingerprints and the data channel''s encryption is end to end'
@@ -54,6 +54,7 @@ The **sender** picks files (or drops them on the page, or shares them from anoth
 - **Signaling:** a Cloudflare Worker with one Durable Object per room passes connection setup between the two sides. It's sealed with a key derived from the link key, so the Worker can neither read nor forge it.
 - **Transfer:** WebRTC data channels, directly or through a Cloudflare TURN relay when a direct path isn't possible. Chunks are acknowledged so a slow disk can't flood memory, files are hashed, and a dropped connection resumes where it stopped.
 - **One codebase:** the protocol is plain TypeScript shared by the app, the Worker and the Android build; only file picking and saving differ per platform.
+- **Tests:** 34 unit tests cover the protocol, and 31 Playwright tests send real files between separate browsers and scan every screen with axe.
 
 ## Where it stands
 

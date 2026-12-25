@@ -21,8 +21,8 @@ accent: '#0369A1'
 live: https://lipad.pages.dev
 repo: https://github.com/kdgbduyu28/Lipad
 role: Sole engineer. Product design, API layer, app and deployment.
-stack: [Expo SDK 57, React Native Web, Expo Router (static rendering), TypeScript, Zustand, Cloudflare Pages Functions, Cache API, Travelpayouts Data API, Open-Meteo, Frankfurter, Vitest]
-skills: [React Native & Expo, React & TypeScript, Web apps & PWAs, Cloudflare, Product design, Testing]
+stack: [Expo SDK 57, React Native Web, Expo Router (static rendering), TypeScript, Zustand, Cloudflare Pages Functions, Cache API, Travelpayouts Data API, Open-Meteo, Frankfurter, Vitest, Playwright, axe]
+skills: [React Native & Expo, React & TypeScript, Web apps & PWAs, Cloudflare, Product design, Accessibility, Testing]
 highlights:
   - Search one-way or round trip by exact date or "any day this month", then sort by cheapest, fastest or fewest stops and filter by airline
   - The trip planner ranks destinations by money left over, then re-checks real round-trip fares for the top eight and re-ranks
@@ -56,6 +56,7 @@ Skyscanner and CheapOair started by showing prices and sending people to the air
 - **Token stays on the server:** the app only talks to Cloudflare Pages Functions, which call the fare API, validate input and cache answers at the edge for two hours.
 - **Honest prices:** fares are what travelers found recently, so every price says how old it is. Kids count at the adult fare and infants at 10%, labeled as an estimate. Without an API token the whole site runs on clearly labeled sample prices.
 - **Search engines:** Expo Router's static rendering pre-builds 40 route pages with their own titles and descriptions, and live prices load on the page.
+- **Tests:** 108 Vitest tests cover dates, fares and the API's checks, and 76 Playwright tests go from search to booking and through the planner, with axe accessibility checks, on every change.
 
 ## Where it stands
 

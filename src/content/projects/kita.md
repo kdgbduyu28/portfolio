@@ -34,7 +34,7 @@ highlights:
   - 'Playwright tests open the demo in a real browser and check each page they visit for WCAG 2.1 A and AA problems with axe'
   - 'An MCP server exposes the same read-only tools to Claude Desktop or any MCP client, per-seller and under the same row-level security'
 stats:
-  - { value: '220', label: 'backend and frontend tests' }
+  - { value: '333', label: 'backend and frontend tests' }
   - { value: '30', label: 'SQL attack queries refused' }
   - { value: '6', label: 'eval sets on known answers' }
 ---
@@ -47,7 +47,7 @@ I built Kita to do that job, and to try AI features where a wrong answer costs r
 
 ## What I built
 
-**Overview** shows a month as a waterfall from gross sales through vouchers, commission, fees, shipping, refunds and withholding to net, and what each channel still owes. **Ledger** lists every money event with an order drawer. **Channels** imports Shopee, Lazada and TikTok Shop reports in any column layout, and has connectors for PayMongo, Xendit, Shopify and Xero. **Exceptions** lists what reconciliation found, each with a plain explanation and an "Ask AI" button. **Taxes** compares withholding per platform and quarter with the 2307s on file, with an upload that reads a 2307's fields. **Forecast** projects 13 weeks of payouts and an illustrative borrowing capacity, and **Share** gives a lender a link as a web page, JSON API or PDF, with expiry, a view log and revoke.
+**Overview** shows a month as a waterfall from gross sales through vouchers, commission, fees, shipping, refunds and withholding to net, and what each channel still owes. **Ledger** lists every money event with an order drawer. **Channels** imports Shopee, Lazada and TikTok Shop reports in any column layout, and has connectors for PayMongo, Xendit, Shopify, Xero and, not switched on yet, TikTok Shop. **Exceptions** lists what reconciliation found, each with a plain explanation and an "Ask AI" button, and sums up each week in pesos with the 2307s to chase. **Taxes** compares withholding per platform and quarter with the 2307s on file, with an upload that reads a 2307's fields. **Forecast** projects 13 weeks of payouts and an illustrative borrowing capacity, and **Share** gives a lender a link as a web page, JSON API or PDF, with expiry, a view log and revoke.
 
 The **Copilot** answers questions from the ledger with citations and can suggest a change for the seller to approve. It never writes anything itself.
 
@@ -64,8 +64,8 @@ FastAPI and SQLAlchemy on Postgres 17 with pgvector. Money is integer centavos, 
 
 **Riding out a sleeping server.** The API is on a free plan that sleeps when nobody uses it, and it refused most of the scheduled sync calls while it slept. The sync job now wakes it with a cheap health check, waits longer if the server asks, backs off on 429 and 502, and only then runs the sync, which is safe to repeat. The dashboard does the same for people: it says the server is waking up, retries by itself and opens when it's ready, instead of falling back to the sign-in page.
 
-**Browser tests.** Six Playwright tests run in CI against a real API and a freshly seeded database: sign-in, overview, exceptions, taxes, the copilot page and the waking-up screen. Each one also runs axe, and the contrast and labeling problems it found are fixed.
+**Browser tests.** Nine Playwright tests run in CI against a real API and a freshly seeded database, from sign-in, imports and payout problems to the lender's PDF and the waking-up screen. Each one also runs axe, and the contrast and labeling problems it found are fixed.
 
 ## Where it stands
 
-Live at [kita-ph-aa0.pages.dev](https://kita-ph-aa0.pages.dev): click "Try the demo" (the free API sleeps when idle, so the first load can take a minute). Reconciliation, exceptions, taxes, forecasts and lender links all work on the demo. The copilot and "Ask AI" haven't been checked against a real model yet, so on the live demo they don't answer. Nor have the PayMongo, Xendit, Shopify and Xero connectors been run against their test APIs. Fee rates are illustrative, and nothing here is tax or credit advice.
+Live at [kita-ph-aa0.pages.dev](https://kita-ph-aa0.pages.dev): click "Try the demo" (the free API sleeps when idle, so the first load can take a minute). Reconciliation, exceptions, taxes, forecasts and lender links all work on the demo. The copilot and "Ask AI" haven't been checked against a real model yet, so on the live demo they don't answer. Nor have the PayMongo, Xendit, Shopify and Xero connectors been run against their test APIs. The TikTok Shop connector is written from TikTok's public documentation and tested against a fake TikTok, and stays hidden until an app is approved. Fee rates are illustrative, and nothing here is tax or credit advice.

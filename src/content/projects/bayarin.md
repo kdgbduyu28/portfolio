@@ -34,9 +34,10 @@ highlights:
   - Works out LTO registration deadlines from the plate's last two digits
   - Reminders scheduled on the phone, so they fire with the app closed, with a nudge the day after if a bill is still unpaid; the web version exports a calendar file instead
   - Mark paid and Remind me tomorrow buttons on the reminder itself, working with the app closed (in the source, coming in the next release)
+  - An Android home-screen widget with what's overdue and due this week, and a setting to hide amounts (in the source, coming in the next release)
   - English and Filipino, dark mode, phone and desktop layouts, CSV export, and backup and restore with a nudge when a backup is overdue
 stats:
-  - { value: '58', label: 'logic and widget tests' }
+  - { value: '69', label: 'logic and widget tests' }
   - { value: '10+', label: 'billers the scanner knows' }
   - { value: '0', label: 'accounts; data stays on your device' }
 ---
@@ -62,6 +63,7 @@ The Renewals tab tracks passports, licenses, LTO registration, PRC, NBI and insu
 - **Cycles, not dates:** a bill is a first due date plus an interval. Payments attach to a cycle, so a Meralco bill whose printed due date drifts a few days still lands on the right month.
 - **Reminders:** scheduled locally on Android and iOS. Browsers can't send reminders with the page closed, so the web version exports an `.ics` file with repeating events and alerts.
 - **Reminder buttons (in the source, not in a release yet):** Mark paid and Remind me tomorrow work without opening the app. The tap runs in a background isolate, which hands it to the app if that's open, so only one of them writes the data. Mark paid appears only when the real amount is known, so an estimate is never saved as a payment, and a double tap records one payment. An Android emulator test in GitHub Actions runs the button handler with the real notification plugin and storage. Pressing the button on a real phone, and iOS, are still to be tested.
+- **Home-screen widget (in the source, not in a release yet):** written in Kotlin and drawn from a small snapshot saved whenever a bill changes, so it never has to start Flutter. It moves to the next day on its own, in Manila time. It's drawn on an emulator in CI but hasn't been on a real phone.
 - **Electricity estimates:** reads the Meralco and DOE rate data that [Presyo](/projects/presyo) publishes, so the two apps share one data pipeline.
 
 ## Try it

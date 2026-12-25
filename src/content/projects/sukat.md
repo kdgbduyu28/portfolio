@@ -21,8 +21,8 @@ accent: '#4F46E5'
 live: https://sukat-insights.pages.dev
 repo: https://github.com/kdgbduyu28/Sukat
 role: Sole engineer. Data model, API, statistics, dashboard and deployment.
-stack: [Python 3.12, Django 5.2, Django REST Framework, drf-spectacular, PostgreSQL, psycopg 3, Gunicorn, React 19, TypeScript, Vite, Tailwind, TanStack Query, Recharts, pytest, Vitest, GitHub Actions, Render, Neon, Cloudflare Pages]
-skills: [Python APIs (Django, FastAPI), React & TypeScript, Dashboards & admin portals, PostgreSQL & database design, Testing, CI/CD & automation, Cloudflare]
+stack: [Python 3.12, Django 5.2, Django REST Framework, drf-spectacular, PostgreSQL, psycopg 3, Gunicorn, React 19, TypeScript, Vite, Tailwind, TanStack Query, Recharts, pytest, Vitest, Playwright, axe, GitHub Actions, Render, Neon, Cloudflare Pages]
+skills: [Python APIs (Django, FastAPI), React & TypeScript, Dashboards & admin portals, PostgreSQL & database design, Accessibility, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'Summary tables cut the brand funnel from 707 ms to 44 ms on 10M ratings, and tests prove they give exactly the same numbers as the raw data'
   - 'Changes and group differences are marked only when they pass a z test (90, 95 or 99%), with margins of error shaded on every brand chart'
@@ -31,11 +31,12 @@ highlights:
   - A monthly CSV import that validates the whole file, bulk-loads with COPY, re-weights, rebuilds summaries and sends a Django signal that alerts brand watchers
   - Answers cached under a data version, sent with ETags (304 Not Modified) and Server-Timing headers
   - 'Insights written as sentences, crosstabs, a loyalty and switching matrix, a head-to-head view and a sample size calculator'
+  - 'Charts that work without color or sight: lines differ by dash as well as color, and each chart is also described in words'
   - Every view lives in the URL, so a filtered dashboard can be shared as a link; free hosting end to end on Render, Neon and Cloudflare Pages
 stats:
   - { value: '10M', label: 'ratings, locally' }
   - { value: '16×', label: 'faster funnel from summaries' }
-  - { value: '240+', label: 'backend and frontend tests' }
+  - { value: '250+', label: 'backend and frontend tests' }
 ---
 
 ## The idea
@@ -55,7 +56,7 @@ The generated survey has stories to find: EV ownership rises from 5% to 25% over
 - **Search:** comments are coded into themes on the way in and searched with Postgres full-text search behind a GIN index.
 - **Caching:** answers are cached under a data version that every rebuild bumps, and sent with ETags, so a browser that already has an answer gets a 304 with no body.
 - **API:** Django REST Framework with token auth, one shared filter serializer, a consistent `{data, meta}` envelope and OpenAPI docs. Each "Try the demo" visitor gets a temporary account.
-- **Tests:** 216 pytest tests against a real Postgres, including raw-equals-summary checks on every metric, plus Vitest for the dashboard, all in GitHub Actions.
+- **Tests:** 217 pytest tests against a real Postgres, including raw-equals-summary checks on every metric, 34 Vitest tests for the dashboard, and 64 Playwright tests that use the real app and scan its pages with axe, all in GitHub Actions.
 
 ## Where it stands
 

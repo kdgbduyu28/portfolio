@@ -36,7 +36,7 @@ highlights:
   - Protocol code is plain Kotlin with no Android dependencies, tested against fake households and a desktop CLI
 stats:
   - { value: '6', label: 'brands and protocols, from Sonos to Redmi' }
-  - { value: '209', label: 'protocol, EQ and Bluetooth tests' }
+  - { value: '232', label: 'protocol, EQ and Bluetooth tests' }
   - { value: 'GPL-3', label: 'open source' }
 ---
 
@@ -67,6 +67,6 @@ There's also a Headphones tab for Bluetooth: a 10-band EQ with a separate profil
 
 ## Where it stands
 
-Version 0.2.0 (phases 0–57) is on GitHub, with CI running the 209 tests and lint on every push, and an APK you can install from [Releases](https://github.com/kdgbduyu28/Tugma/releases). The protocol code is tested against fake households and real topology captures from SoCo's test suite, but the app hasn't been tried on real speakers yet. That's next, starting with the CLI's read-only checks and dry runs.
+Version 0.2.0 (phases 0–57) is on GitHub, with CI running 232 tests and lint on every push, and an APK you can install from [Releases](https://github.com/kdgbduyu28/Tugma/releases). The protocol code is tested against fake households and real topology captures from SoCo's test suite, but the app hasn't been tried on real speakers yet. That's next, starting with the CLI's read-only checks and dry runs.
 
 Tugma is unofficial and not affiliated with Sonos, Google or any speaker maker.

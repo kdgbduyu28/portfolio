@@ -20,7 +20,7 @@ featured: true
 accent: '#1D64B8'
 repo: https://github.com/kdgbduyu28/Daloy
 role: Sole engineer. Architecture, messaging, workflow engine, connectors, simulators and dashboard.
-stack: [Node.js 24, TypeScript, Fastify 5, TypeBox, OpenAPI 3.1, HMAC webhooks, PostgreSQL, Kysely, Row Level Security, RabbitMQ, amqplib, XSLT, AES-256-GCM, OpenTelemetry, React 19, Vite, TanStack Query, Tailwind, Vitest, Playwright, axe, GitHub Actions, Cloudflare Pages]
+stack: [Node.js 24, TypeScript, Fastify 5, TypeBox, OpenAPI 3.1, HMAC webhooks, PostgreSQL, Kysely, Row Level Security, RabbitMQ, amqplib, XSLT, AES-256-GCM, OpenTelemetry, PHP, WooCommerce, PHPUnit, React 19, Vite, TanStack Query, Tailwind, Vitest, Playwright, axe, GitHub Actions, Cloudflare Pages]
 skills: [Messaging & integrations, Node.js & GraphQL, PostgreSQL & database design, Database security (RLS), Dashboards & admin portals, React & TypeScript, Observability, Accessibility, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 'A transactional outbox: an order change and the messages it causes are saved together, then published with confirms, so a crash can repeat a message but never lose one'
@@ -35,9 +35,11 @@ highlights:
   - 'OpenTelemetry tracing follows one order from the HTTP request through the outbox and RabbitMQ to the partner call, with retries in the same trace and no customer data in the spans'
   - 'Alerts before it is too late: when a quarter of an order''s time to ship is left, when it runs out, and when a partner starts failing well above its usual rate'
   - 'Field mapping without code: staff choose which of a shop''s fields fill each order field, and preview it on a sample order'
+  - 'A WooCommerce plugin in PHP sends a shop''s orders in the background with retries, checks webhook signatures, and writes tracking back to the order'
+  - 'Failure triage: fixed rules name the likely cause of a dead letter or failing partner with a runbook of next steps, and confirmed causes are kept to find similar failures'
   - 'Driving that chaos found two real bugs: retries sent to every queue, and a connection-pool deadlock; both now have tests'
 stats:
-  - { value: '392', label: 'API and dashboard tests' }
+  - { value: '486', label: 'API and dashboard tests' }
   - { value: '5', label: 'simulated partners' }
   - { value: '4', label: 'retry tiers before a dead letter' }
 ---
@@ -60,8 +62,11 @@ An **API and workers** that take orders from three kinds of sales channel and ru
 - **Field mapping:** on a Shopify or marketplace connection, an order field can be filled from up to three of the shop's fields, such as address line 1 plus line 2. The same rules apply to webhooks and to the backup poll.
 - **Roles:** support can replay a dead letter as it is; only engineers can edit the payload first, and the API enforces it.
 - **Webhooks out:** each business event fans out over RabbitMQ to one delivery per subscription, signed with `Daloy-Signature`. A brand endpoint that fails 20 times in a row is switched off instead of filling the dead letters, and the connection is pinned to the address that passed the SSRF check, so DNS rebinding can't redirect it.
-- **Tests:** 364 Vitest tests against a real Postgres and RabbitMQ, including a live end-to-end run through the simulators, plus 28 dashboard tests. Another 25 Playwright tests drive the real dashboard, API and broker in a browser, from replaying a dead letter to a brand seeing only its own orders, and check every page for WCAG 2.1 A and AA problems with axe. All of them run in GitHub Actions.
+- **Cancelling through the API:** the answer is decided under a lock on the order's workflow, so it's true when it's given: cancelled, being stopped at the warehouse, or refused because a parcel has already left.
+- **WooCommerce plugin:** orders go out through WordPress's Action Scheduler with a stable idempotency key, with shipping fee, cash on delivery and the customer's note. Its 64 PHPUnit tests run on PHP 7.4, 8.1 and 8.4 without a WordPress install.
+- **Triage, rules first:** the cause comes from fixed rules, so it's the same every time. An AI summary can be added on top and is off by default.
+- **Tests:** 450 Vitest tests against a real Postgres and RabbitMQ, including a live end-to-end run through the simulators, plus 36 dashboard tests. Another 26 Playwright tests drive the real dashboard, API and broker in a browser, from replaying a dead letter to a brand seeing only its own orders, and check every page for WCAG 2.1 A and AA problems with axe. All of them run in GitHub Actions.
 
 ## Where it stands
 
-Plans 1 to 6 of 9 are built: the messaging backbone, simulators, workflow engine, connectors, dashboard, and the public API with partner webhooks. Tracing, the alerts, field mapping and browser tests came after that. Next are AI failure triage over runbooks and past incidents, and a public demo.
+Plans 1 to 6 of 9 are built: the messaging backbone, simulators, workflow engine, connectors, dashboard, and the public API with partner webhooks. Tracing, the alerts, field mapping, failure triage, the WooCommerce plugin and browser tests came after that. The plugin hasn't been tried on a real shop yet. Next is a public demo.

@@ -54,18 +54,18 @@ b, strong { font-weight: 600; }
 .resume h1 { font-size: 29px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
 .resume .role { color: var(--accent); font-weight: 500; font-size: 15.5px; margin-top: 7px; }
 .resume .contact { margin-top: 11px; }
-.resume .rule { border: 0; border-top: 1px solid var(--line); margin: 15px 0 15px; }
+.resume .rule { border: 0; border-top: 1px solid var(--line); margin: 12px 0 12px; }
 .resume .summary { font-size: 13.5px; }
-.resume section { margin-top: 15px; }
-.resume .label { display: block; margin-bottom: 9px; }
+.resume section { margin-top: 12px; }
+.resume .label { display: block; margin-bottom: 7px; }
 .resume .label small { font-size: 12.9px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 
 .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .row > :last-child { white-space: nowrap; }
 .resume ul { margin: 5px 0 0 18px; }
 .resume li { margin-top: 1.5px; padding-left: 3px; }
-.resume .job + .job { margin-top: 12px; }
-.resume .proj { margin-top: 7px; }
+.resume .job + .job { margin-top: 9px; }
+.resume .proj { margin-top: 6px; }
 .resume .proj:first-of-type { margin-top: 0; }
 .resume .title { font-weight: 600; }
 .resume .title span { font-weight: 400; color: var(--muted); }

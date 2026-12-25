@@ -41,7 +41,7 @@ highlights:
   - "Smart-home triggers: a Home Assistant sensor, an NFC tag or a button can mark a chore done or start the washer timer, and reminders can be spoken on a Sonos or Nest speaker"
   - Maestro flows run the Android build on an emulator in GitHub Actions, from onboarding to a finished meal plan
 stats:
-  - { value: '191', label: 'automated tests' }
+  - { value: '216', label: 'unit and sync tests' }
   - { value: '3', label: 'platforms, one codebase' }
   - { value: '0', label: 'sign-ups needed; sync is optional' }
 ---
@@ -72,6 +72,7 @@ The Meals tab plans a week of cooking. A short questionnaire covers your budget,
 - **Smart home:** anything that can send a web request (Home Assistant, an iPhone Shortcut on an NFC tag, `curl`) posts "washer finished" or "trash pressed" to the household's secret link. A Pages Function passes it to a Postgres function that only stores a hash of the link's token, and devices pick the event up over Realtime and apply it with the app's own rules: a button press counts as doing the chore, and a washer that finishes mid-meeting reminds you after it.
 - **Meal planning:** recipes, swaps, nutrition per portion and gas or power per dish are plain data and functions with tests. Prices come from Presyo's published JSON, the weather from Open-Meteo, and the plan, kitchen stock and LPG tank sync through the same household sync as chores.
 - **End-to-end tests (Maestro):** pull requests that touch the app build an Android APK and run five flows on an emulator: onboarding, chores, groceries, a week of meals and switching to Filipino. The first run caught a real bug: a chore you had just marked done could be missing from the seven-day count for up to a minute. It's fixed and has a unit test.
+- **Browser tests (Playwright):** 128 checks go through the web app at desktop and phone sizes, from first run to a planned week, with axe looking for accessibility problems on every screen.
 - **Spoken reminders:** reminders can be announced on a speaker through your own Home Assistant. The address and token stay on the device and are left out of backups.
 
 ## Try it

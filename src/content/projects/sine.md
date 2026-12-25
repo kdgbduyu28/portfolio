@@ -31,7 +31,7 @@ highlights:
 stats:
   - { value: '2', label: 'playback engines' }
   - { value: '10', label: 'kinds of source' }
-  - { value: '252', label: 'unit tests' }
+  - { value: '283', label: 'unit tests' }
 ---
 
 ## The problem
@@ -54,4 +54,4 @@ A "What this TV can play" screen lists the Dolby Vision profiles, HDR formats, d
 
 ## Where it stands
 
-All twelve phases are on GitHub. Beyond playback they add a library with posters and cast, Live TV with a guide, music, photos and a library screensaver, offline downloads, subtitle auto-sync, profiles with age limits, Trakt sync, Kodi `.nfo` metadata, Wake-on-LAN for a sleeping NAS, Dolby Vision profile 7 to 8.1 conversion and HDR tone-mapping for TVs without HDR. The whole app builds, with 252 unit tests and lint passing. It hasn't been tried on a real TV or released yet; that's the next step.
+All twelve phases are on GitHub. Beyond playback they add a library with posters and cast, Live TV with a guide, music, photos and a library screensaver, offline downloads, subtitle auto-sync, profiles with age limits, Trakt sync, Kodi `.nfo` metadata, Wake-on-LAN for a sleeping NAS, Dolby Vision profile 7 to 8.1 conversion and HDR tone-mapping for TVs without HDR. The whole app builds, with 283 unit tests and lint passing. It hasn't been tried on a real TV or released yet; that's the next step.

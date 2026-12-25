@@ -23,8 +23,8 @@ repo: https://github.com/kdgbduyu28/Presyo
 links:
   - { label: Android APK, url: 'https://github.com/kdgbduyu28/Presyo/releases' }
 role: Sole engineer. Data pipeline, app and automation.
-stack: [Python, uv, httpx, pdfplumber, shapely, pytest, Expo, React Native Web, TypeScript, Zustand, schema.org JSON-LD, Lighthouse CI, GitHub Actions, Cloudflare Pages]
-skills: [Python data pipelines, Web apps & PWAs, SEO & static pages, Accessibility, React Native & Expo, React & TypeScript, CI/CD & automation, Cloudflare, Product design]
+stack: [Python, uv, httpx, pdfplumber, shapely, pytest, Expo, React Native Web, TypeScript, Zustand, schema.org JSON-LD, Lighthouse CI, Playwright, axe, GitHub Actions, Cloudflare Pages]
+skills: [Python data pipelines, Web apps & PWAs, SEO & static pages, Accessibility, React Native & Expo, React & TypeScript, Testing, CI/CD & automation, Cloudflare, Product design]
 highlights:
   - "19 sources: DA, PSA, DOE, DTI, DOH, BSP, Meralco, MWSS and LTFRB reports, plus Apple, Samsung and five local gadget stores"
   - Phone, tablet, laptop and console prices across stores with price history, recent drops and 30-day lows, and Apple prices abroad converted at the BSP rate
@@ -38,6 +38,7 @@ highlights:
   - "About 200 plain HTML price pages for search engines, one per product plus category lists, generated in Python with structured data and a sitemap on every deploy"
   - "No backend: everything is precomputed, and the app picks the nearest place on the device"
   - Each source runs on its own, so one government site being down doesn't stop the update
+  - 38 browser tests go through the tabs, search, alerts and failed loads, with accessibility checks, on every change
   - English and Filipino throughout, dark mode, saved preferences and a desktop layout as well as a phone layout
 stats:
   - { value: '19', label: 'data sources' }

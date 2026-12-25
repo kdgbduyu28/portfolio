@@ -21,7 +21,7 @@ repo: https://github.com/kdgbduyu28/Kanta
 links:
   - { label: Android APK, url: 'https://github.com/kdgbduyu28/Kanta/releases' }
 role: Engineer. Research, product design and development.
-stack: [React Native, Expo SDK 57, TypeScript, Expo Router, Zustand, Reanimated, expo-sqlite, Kotlin, Expo Modules API, MediaSessionManager, NotificationListenerService, Media3 (ExoPlayer + MediaSession), DynamicsProcessing, Spotify App Remote SDK, LRCLIB, Vitest, JUnit, GitHub Actions]
+stack: [React Native, Expo SDK 57, TypeScript, Expo Router, Zustand, Reanimated, expo-sqlite, Kotlin, Expo Modules API, MediaSessionManager, NotificationListenerService, Media3 (ExoPlayer + MediaSession), DynamicsProcessing, Spotify App Remote SDK, LRCLIB, Vitest, JUnit, Playwright, axe, GitHub Actions]
 skills: [React Native & Expo, Native Android (Kotlin), Testing, Product design, CI/CD & automation]
 highlights:
   - Sees and controls whatever plays in Spotify, YouTube Music or Apple Music through Android's media sessions, with no developer accounts or unofficial APIs
@@ -33,7 +33,7 @@ highlights:
   - An optional Spotify App Remote mode that starts and queues Spotify songs without switching apps
 stats:
   - { value: '4', label: 'sources in one queue' }
-  - { value: '63', label: 'TypeScript and Kotlin tests' }
+  - { value: '112', label: 'TypeScript and Kotlin tests' }
   - { value: '0', label: 'accounts; everything stays on the phone' }
 ---
 
@@ -59,6 +59,6 @@ You save songs by sharing them from any music app, pasting a link, or tapping th
 
 ## Where it stands
 
-Version 0.1.0 is on [GitHub](https://github.com/kdgbduyu28/Kanta), with an APK you can install from [Releases](https://github.com/kdgbduyu28/Kanta/releases). CI runs the 53 TypeScript tests, type-checking, lint and the 10 Kotlin unit tests on every push, and GitHub Actions builds the APK from each version tag. The app hasn't been tried on a real phone yet. Next is a small test app that checks how each music app responds to being controlled, which will tune how Kanta starts songs and spots the end of one.
+Version 0.1.0 is on [GitHub](https://github.com/kdgbduyu28/Kanta), with an APK you can install from [Releases](https://github.com/kdgbduyu28/Kanta/releases). CI runs 90 TypeScript tests, 22 Kotlin unit tests, 26 browser and accessibility tests on the web preview, type-checking and lint on every push, and GitHub Actions builds the APK from each version tag. The app hasn't been tried on a real phone yet. Next is a small test app that checks how each music app responds to being controlled, which will tune how Kanta starts songs and spots the end of one.
 
 Kanta is unofficial and not affiliated with Spotify, Google or Apple.
