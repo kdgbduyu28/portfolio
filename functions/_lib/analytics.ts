@@ -16,6 +16,10 @@ const clip = (v: unknown, max: number): string | null => {
   return s || null;
 };
 
+// A mailto link can carry a whole message ("Email it instead" on the contact form); keep only the address.
+const linkTarget = (v: unknown): string | null =>
+  clip(typeof v === 'string' && /^mailto:/i.test(v) ? v.split('?')[0] : v, 300);
+
 /** Host of an external referrer; null for our own site, junk, or nothing. */
 const referrerHost = (v: unknown, ownHost: string): string | null => {
   if (typeof v !== 'string' || !v) return null;
@@ -37,7 +41,7 @@ export function parseEvent(body: unknown, ownHost: string): TrackEvent | null {
     type: b.type,
     path: b.path.slice(0, 200),
     label: b.type === 'click' ? clip(b.label, 80) : null,
-    target: b.type === 'click' ? clip(b.target, 300) : null,
+    target: b.type === 'click' ? linkTarget(b.target) : null,
     referrer: referrerHost(b.referrer, ownHost),
   };
 }

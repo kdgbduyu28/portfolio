@@ -104,7 +104,9 @@ const ogImage = new URL('/og.png', Astro.site);
             el.getAttribute('title') ||
             '';
           const href = el.getAttribute('href');
-          send({ type: 'click', label, target: href ? new URL(href, location.href).href : '' });
+          // A mailto link can carry the visitor's message: send the address only.
+          const target = href ? new URL(href, location.href).href.replace(/^(mailto:[^?]*).*/i, '$1') : '';
+          send({ type: 'click', label, target });
         },
         { capture: true },
       );
