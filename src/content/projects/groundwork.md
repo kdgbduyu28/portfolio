@@ -26,6 +26,7 @@ highlights:
   - Embeddings and re-ranking run locally, so search itself costs nothing
   - A chat UI that draws the agent's steps live as it works
   - A golden set of 50 test questions to measure whether each part actually helps
+  - A weekly job checks that every labeled page still holds its evidence, so a docs change fails a check instead of quietly lowering the scores
   - 85 backend and UI tests, with ruff and mypy --strict, in GitHub Actions
 stats:
   - { value: '50', label: 'golden test questions' }
@@ -52,6 +53,7 @@ An agent that answers questions about the LangGraph documentation, so anyone can
 - **Agent:** LangGraph, with Claude handling triage, query rewriting, grading, writing and fact-checking.
 - **API and UI:** FastAPI streams every step to a Next.js chat UI, which lights up each step of the graph as it runs and links each citation to the exact section of the docs.
 - **Evaluation:** a golden set of labeled questions, each checked against the live docs, plus an ablation script that turns each part on one at a time to measure what it adds.
+- **Keeping the labels honest:** the docs keep moving, and a stale label looks just like worse search. A scheduled GitHub Actions job re-reads every labeled page once a week, with no API key or database. In December 2026 it caught three labels whose evidence had moved to other pages, and they now point at the right ones.
 - **Tests:** 73 pytest tests cover the agent's nodes, retrieval, evals and API; the UI's trace is a pure function of the event stream, so its 12 Vitest tests need no browser.
 
 ## Try it
