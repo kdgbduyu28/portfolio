@@ -7,7 +7,9 @@
 //
 // Sites: loads each page in headless Chromium, waits for network idle, and checks HTTP 200, no uncaught
 // page errors, some body text (a canvas for the Godot game), and the HSTS + nosniff headers.
-// APIs: GET the health route and expect a 2xx (Render free instances can take ~30-60s to wake up).
+// APIs: GET the health route the way the app does and expect a 2xx. Render's free instances sleep: the
+// first request can take 30-60 s, or be refused with 429 or 502 meanwhile, so those are asked again.
+// Only a server that is still not answering after about 3 minutes counts as failing.
 
 import { chromium } from 'playwright';
 import { execFileSync } from 'node:child_process';
@@ -27,12 +29,15 @@ const SITES = [
 ];
 
 const APIS = [
-  { name: 'kita-api-e97z.onrender.com', url: 'https://kita-api-e97z.onrender.com/api/v1/health' },
+  // Through the web app, as in the browser; named after the API so its issue keeps its title.
+  { name: 'kita-api-e97z.onrender.com', url: 'https://kita-ph-aa0.pages.dev/api/v1/health' },
   { name: 'sukat-api-muad.onrender.com', url: 'https://sukat-api-muad.onrender.com/api/health/' },
 ];
 
 const PAGE_TIMEOUT = 60_000;
 const API_TIMEOUT = 90_000;
+const API_RETRY_WAITS = [20_000, 40_000, 90_000];
+const ASLEEP = new Set([429, 502, 503, 504]);
 
 async function checkSite(browser, site) {
   const { url, canvas = false } = typeof site === 'string' ? { url: site } : site;
@@ -67,13 +72,20 @@ async function checkSite(browser, site) {
 }
 
 async function checkApi({ name, url }) {
-  const problems = [];
   const started = Date.now();
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(API_TIMEOUT), headers: { 'user-agent': 'portfolio-monitor' } });
-    if (!res.ok) problems.push(`HTTP ${res.status}`);
-  } catch (err) {
-    problems.push(`request failed: ${String(err?.message ?? err).slice(0, 200)}`);
+  let problems = [];
+  for (const wait of [...API_RETRY_WAITS, 0]) {
+    problems = [];
+    let retry = true;
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(API_TIMEOUT), headers: { 'user-agent': 'portfolio-monitor' } });
+      if (!res.ok) problems.push(`HTTP ${res.status}`);
+      retry = ASLEEP.has(res.status);
+    } catch (err) {
+      problems.push(`request failed: ${String(err?.message ?? err).slice(0, 200)}`);
+    }
+    if (!problems.length || !retry || !wait) break;
+    await new Promise((done) => setTimeout(done, wait));
   }
   return { name, url, ok: problems.length === 0, problems, ms: Date.now() - started };
 }
