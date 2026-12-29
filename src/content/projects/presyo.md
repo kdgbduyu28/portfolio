@@ -12,7 +12,7 @@ screens:
   - { image: ../../assets/projects/presyo-basket.png, caption: Palengke basket by market, bar: '#f5f5f0' }
   - { image: ../../assets/projects/presyo-rice.png, caption: Rice by wet market, bar: '#f5f5f0' }
 tagline: What things cost in the Philippines today, from official government data and store prices
-summary: A price tracker for rice, meat, vegetables, fuel, LPG, electricity, water, fares, exchange rates, medicines and gadgets. A Python pipeline reads the government's PDF and CSV reports and the big stores' catalogs twice a day, and publishes them as a fast app with no server to run.
+summary: A price tracker for rice, meat, vegetables, fuel, LPG, electricity, water, jeepney, bus and train fares, exchange rates, medicines and gadgets. A Python pipeline reads the government's PDF and CSV reports and the big stores' catalogs twice a day, and publishes them as a fast app with no server to run.
 year: 2026
 status: Live
 order: 3.3
@@ -26,11 +26,12 @@ role: Sole engineer. Data pipeline, app and automation.
 stack: [Python, uv, httpx, pdfplumber, shapely, pytest, Expo, React Native Web, TypeScript, Zustand, schema.org JSON-LD, Lighthouse CI, Playwright, axe, GitHub Actions, Cloudflare Pages]
 skills: [Python data pipelines, Web apps & PWAs, SEO & static pages, Accessibility, React Native & Expo, React & TypeScript, Testing, CI/CD & automation, Cloudflare, Product design]
 highlights:
-  - "19 sources: DA, PSA, DOE, DTI, DOH, BSP, Meralco, MWSS and LTFRB reports, plus Apple, Samsung and five local gadget stores"
+  - "19 sources: DA, PSA, DOE, DTI, DOH, BSP, Meralco, MWSS, LTFRB and other official reports, plus Apple, Samsung and five local gadget stores"
   - Phone, tablet, laptop and console prices across stores with price history, recent drops and 30-day lows, and Apple prices abroad converted at the BSP rate
   - Government price guides for common medicines, read from the DOH's PDF booklets
   - Star an item and get an alert in the app when its price drops below your target
   - "Compare tab: your place against a second one, including electricity and water rates side by side"
+  - LRT-1, LRT-2 and MRT-3 fares between any two stations, and electricity bills from four utilities' own rates
   - Maps of nearby wet markets with an item's price, or your whole basket's total, on each pin
   - What your basket cost each week or month, and any price shared as an image card
   - 1,736 PSGC places and 39 geocoded wet markets, matched from messy place names like "Sta. Cruz" or "City of Cebu"
@@ -54,7 +55,7 @@ Nobody checks five PDFs before going to the market. So the data exists, but most
 
 ## What I built
 
-**Presyo** puts it all in one app: pick a city and see today's prices for rice, meat, fish, vegetables, gasoline and diesel by brand, LPG, electricity rates, a Meralco bill estimate by kWh, water rates, jeepney and bus fares, peso exchange rates and the government's price guide for medicines.
+**Presyo** puts it all in one app: pick a city and see today's prices for rice, meat, fish, vegetables, gasoline and diesel by brand, LPG, electricity rates, an electricity bill estimate by kWh (Meralco, Visayan Electric, Davao Light, Cotabato Light), water rates, jeepney, bus and train fares, peso exchange rates and the government's price guide for medicines.
 
 A Gadgets tab follows phones, tablets, Macs, consoles and games across Apple, Samsung and local resellers, with each model's price history, so you can tell a real sale from a normal price. It also shows what the same iPhone costs in the US, Japan or Singapore, and works out installments.
 
@@ -70,7 +71,7 @@ Each price shows where it came from and when it was last updated, so you can che
 - **Build:** precomputes small JSON files per source and place, with headline items and sparklines, so the app never filters large files.
 - **App (Expo / React Native):** resolves the nearest place on the device and fetches one small file per source. Hosting is static, so there is no server to run.
 - **Price pages (Python):** the app is drawn in the browser, so a crawler sees no prices. After the web build, a generator turns the same JSON into about 200 HTML pages with no JavaScript under [/prices/](https://presyo.pages.dev/prices/), plus a sitemap. Government prices are marked up as datasets and gadgets as products with store offers. Food nobody reported lately and gadgets with a single offer get no page. CI runs Lighthouse on six of the pages and fails under 95 for SEO or accessibility, or under 90 for performance.
-- **Automation:** GitHub Actions runs test → fetch → commit → build → deploy at 12:00 and 20:00 Manila time. Failures are logged as warnings, and the build still ships with the data that did arrive. If the price pages fail to build, the new prices go out without them. A health check warns when a source stops producing new documents. A separate workflow builds the Android APK on each version tag; the APK reads the same published data, so it stays current without a new release.
+- **Automation:** GitHub Actions runs test → fetch → commit → build → deploy at 12:00 and 20:00 Manila time. Failures are logged as warnings, and the build still ships with the data that did arrive. If the price pages fail to build, the new prices go out without them. When a source stops producing new documents, the job opens a GitHub issue that lists it and closes the issue once everything is current; that check is how I found that Meralco had moved its website. A separate workflow builds the Android APK on each version tag; the APK reads the same published data, so it stays current without a new release.
 
 ## Try it
 
