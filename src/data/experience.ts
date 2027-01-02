@@ -33,10 +33,10 @@ export const EXPERIENCE: Job[] = [
     context: '4 React Native Web apps · Supabase / PostgreSQL · pre-launch, first clinic set up',
     project: 'clinic-platform',
     points: [
-      'Many clinics on one Supabase backend with no app server: 142 RLS policies, 150+ database functions and 892 checks for tenant isolation.',
+      'Many clinics on one Supabase backend with no app server: 142 RLS policies, 150+ database functions and 896 checks for tenant isolation.',
       'Web-first: installable web apps with Web Push on Cloudflare Pages, with Android builds from the same code.',
       'Exclusion constraints make double-booking impossible, and a clinic can require two-step sign-in, which the database enforces on every request.',
-      'Booking board, tooth charting, billing with GCash / QR Ph, prescriptions, treatment estimates, CSV import with a dry run and undo, guest booking with SMS codes, a QR patient form, signed visit notes, patient data export and deletion requests, and a trigger-based audit log. 287 Vitest tests and 13 Playwright browser tests.',
+      'Booking board, tooth charting, billing with GCash / QR Ph, prescriptions, treatment estimates, CSV import with a dry run and undo, guest booking with SMS codes, a QR patient form, signed visit notes, patient data export and deletion requests, and a trigger-based audit log. 297 Vitest tests and 20 Playwright browser tests.',
     ],
   },
   {

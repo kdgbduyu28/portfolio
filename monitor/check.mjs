@@ -6,7 +6,7 @@
 //                                             ("Monitor: <name> failing"), using the `gh` CLI
 //
 // Sites: loads each page in headless Chromium, waits for network idle, and checks HTTP 200, no uncaught
-// page errors, some body text (a canvas for the Godot game), and the HSTS + nosniff headers.
+// page errors, some body text (a canvas for the Godot games), and the HSTS + nosniff headers.
 // APIs: GET the health route the way the app does and expect a 2xx. Render's free instances sleep: the
 // first request can take 30-60 s, or be refused with 429 or 502 meanwhile, so those are asked again.
 // Only a server that is still not answering after about 3 minutes counts as failing.
@@ -21,7 +21,10 @@ const SITES = [
   'https://lipad.pages.dev/',
   'https://abot-ph.pages.dev/',
   'https://upa-ph.pages.dev/',
-  { url: 'https://habulan.pages.dev/', canvas: true }, // Godot web export: a canvas, no text
+  // Godot web exports: a canvas, no text
+  { url: 'https://habulan.pages.dev/', canvas: true },
+  { url: 'https://kaskasero.pages.dev/', canvas: true },
+  { url: 'https://ya-ph.pages.dev/', canvas: true },
   'https://kita-ph-aa0.pages.dev/',
   'https://sukat-insights.pages.dev/',
   'https://bayarin-3q5.pages.dev/',

@@ -25,7 +25,7 @@ stack: [React Native for Web, Expo Router, React 19, TypeScript, TanStack Query,
 skills: [React Native & Expo, Dashboards & admin portals, Web apps & PWAs, React & TypeScript, Supabase & PostgreSQL, Database security (RLS), Product design, Accessibility, Observability, Testing, CI/CD & automation, Cloudflare]
 highlights:
   - 142 Row Level Security policies across 42 tables; tables deny by default
-  - 892 database checks verify tenant isolation and every role's access
+  - 896 database checks verify tenant isolation and every role's access
   - Two-step sign-in (authenticator app) that a clinic can require of all staff, enforced by the database on every request, plus a screen lock with a staff PIN on shared tablets
   - Browser tests for booking, staff sign-in, the idle lock and the patient form, with automated WCAG 2.1 A and AA checks, on every change
   - Booking without an account, confirmed by a one-time code, and text reminders through a local SMS gateway with opt-out and a daily cap
@@ -40,12 +40,12 @@ highlights:
   - An audit log written by database triggers, so no client can skip it
   - Consent recorded per Privacy Policy version and per clinic, under the Data Privacy Act (RA 10173)
   - A nightly backup job that encrypts each database dump before storing it, and app errors reported to the platform's own database instead of a third-party service, so patient data stays in one place
-  - Rewritten from Flutter to React Native for Web, about 37,000 lines and 88 routes, with 287 Vitest tests
+  - Rewritten from Flutter to React Native for Web, about 37,000 lines and 88 routes, with 297 Vitest tests
   - "The same code runs on Android: GitHub Actions builds an APK of each app per version, with phone versions of the web-only controls (pickers, calendar taps) and room for the system bars"
 stats:
   - { value: '142', label: 'RLS policies' }
-  - { value: '892', label: 'database checks' }
-  - { value: '287', label: 'Vitest tests' }
+  - { value: '896', label: 'database checks' }
+  - { value: '297', label: 'Vitest tests' }
 ---
 
 ## What it is
@@ -61,7 +61,7 @@ It started as one dental practice with three hard-coded clinic identities. It is
 
 ## The database is the backend
 
-There is no custom application server and no role logic in client queries. The apps talk to PostgREST and Supabase Auth, and **PostgreSQL enforces every rule**: 142 Row Level Security policies, 150+ functions and 60+ triggers, checked by 892 database tests.
+There is no custom application server and no role logic in client queries. The apps talk to PostgREST and Supabase Auth, and **PostgreSQL enforces every rule**: 142 Row Level Security policies, 150+ functions and 60+ triggers, checked by 896 database tests.
 
 - **A role that leaked across tenants.** Roles used to live on the global user profile, so one clinic's admin could promote a person at another clinic. Roles now sit on each clinic membership, a trigger restricts branch-locked admins, and a guard keeps every clinic's last full admin.
 - **Overlap rules that respect privacy.** Scheduling clashes are checked per patient chart, not per person. A person-wide rule would let one clinic discover that the same patient has a booking at another.
@@ -75,7 +75,7 @@ The first clinic is moving off paper, so the last round of work was about what a
 
 ## Tested in a browser, on invented data
 
-13 Playwright tests run in CI on every change. They cover booking with and without an account, staff sign-in with the second step, the idle lock and the patient form, and run axe on the screens along the way. A stand-in backend inside the browser answers every request with made-up people, and a request to any other host fails the test, so the tests can't reach a real clinic.
+20 Playwright tests run in CI on every change. They cover booking with and without an account, staff sign-in with the second step, the idle lock and the patient form, and run axe on the screens along the way. A stand-in backend inside the browser answers every request with made-up people, and a request to any other host fails the test, so the tests can't reach a real clinic.
 
 The idle lock takes the records behind it out of reach of the keyboard and screen readers, not only out of sight. The test presses Tab 40 times on the lock screen and fails if focus ever leaves it.
 

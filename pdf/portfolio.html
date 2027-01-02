@@ -70,7 +70,7 @@
   <div class="stats">
     <div><b>4</b><span>apps on one backend</span></div>
     <div><b>142</b><span>row-level security policies</span></div>
-    <div><b>287</b><span>app tests</span></div>
+    <div><b>297</b><span>app tests</span></div>
   </div>
 
   <h2 class="label">How it fits together</h2>
@@ -91,7 +91,7 @@
           <dl>
             <dt>Problem</dt><dd>Many clinics share one database, so a bug in any app could expose another clinic's data.</dd>
             <dt>Fix</dt><dd>Enforced every permission in PostgreSQL with row-level security.</dd>
-            <dt>Result</dt><dd>892 automated database tests prove each clinic sees only its own data.</dd>
+            <dt>Result</dt><dd>896 automated database tests prove each clinic sees only its own data.</dd>
           </dl>
         </div>
         <div class="story">
@@ -146,7 +146,7 @@
   <p class="meta">Sole engineer · Python, FastAPI, PostgreSQL, React · Synthetic data · AI checked with a scripted model so far</p>
 
   <div class="stats">
-    <div><b>333</b><span>backend and frontend tests</span></div>
+    <div><b>365</b><span>backend and frontend tests</span></div>
     <div><b>30</b><span>SQL attack queries refused</span></div>
     <div><b>6</b><span>eval sets on known answers</span></div>
   </div>
@@ -211,7 +211,7 @@
   <div class="pyproj phone-r" style="grid-template-columns: 1fr 1.3in">
     <div>
       <h2>Presyo <span class="badge live plain">Live</span> <a class="link" href="https://presyo.pages.dev">presyo.pages.dev</a></h2>
-      <p>What things cost in the Philippines today. A Python pipeline reads 19 government and store sources twice a day into static JSON for an Expo web app with no backend.</p>
+      <p>What things cost in the Philippines today. A Python pipeline reads 19 government and store sources twice a day into static JSON for an Expo web app with no backend, and a map shows fuel, market and LPG prices nearby.</p>
       <ul class="covers">
         <li>Every place name is matched to a list of 1,736 official places, so "Sta. Cruz" and "Santa Cruz" land in the same town.</li>
         <li>Each source fails on its own: a broken government PDF skips only itself.</li>
@@ -236,17 +236,17 @@
   </div>
 </section>
 
-<!-- 05 Native and Expo -->
+<!-- 05 Mobile apps and games -->
 <section class="page">
   <div class="runhead"><span><b>Timothy Borja</b> · Technical portfolio · timothy-borja.pages.dev</span><span>05 / 05</span></div>
-  <h1>Native Android and Expo apps</h1>
+  <h1>Mobile apps and games</h1>
 
   <div class="apps4">
     <div class="app">
       <div class="phone"><img src="img/tugma.jpg" alt="Tugma speakers screen"></div>
       <h2>Tugma <span class="badge plain">In progress</span></h2>
-      <p>Open-source controller for Sonos, DLNA, Linkplay and Google Cast speakers, with headphone EQ. Not yet tested on real speakers.</p>
-      <p class="stack">Kotlin, Jetpack Compose · 232 tests</p>
+      <p>Open-source controller for Sonos, DLNA and Cast speakers. Not yet tested on real ones.</p>
+      <p class="stack">Kotlin · 232 tests</p>
       <p class="links"><a href="https://github.com/kdgbduyu28/Tugma">GitHub ↗</a></p>
     </div>
     <div class="app">
@@ -259,7 +259,7 @@
     <div class="app">
       <div class="phone"><img src="img/pabili.jpg" alt="Pabili home screen"></div>
       <h2>Pabili <span class="badge live plain">Live</span></h2>
-      <p>Shopping app concept with cart, vouchers, checkout, order tracking, live selling and price alerts.</p>
+      <p>Shopping app concept with vouchers, checkout and live selling.</p>
       <p class="stack">Expo · Web and Android</p>
       <p class="links"><a href="https://pabili.pages.dev">pabili.pages.dev</a></p>
     </div>
@@ -272,11 +272,11 @@
     </div>
   </div>
 
-  <div class="apps2 apps3">
+  <div class="apps2 apps4r">
     <div class="app">
       <h2>Upa <span class="badge live plain">Live</span></h2>
-      <p>Rent statistics from 5,000+ listings, static rent pages for search engines, and stays that can't double-book.</p>
-      <p class="stack">Expo, PostgreSQL, PostGIS · 110 tests</p>
+      <p>Rent statistics from 5,000+ listings, and stays that can't double-book.</p>
+      <p class="stack">Expo, PostGIS · 110 tests</p>
       <p class="links"><a href="https://upa-ph.pages.dev">upa-ph.pages.dev</a></p>
     </div>
     <div class="app">
@@ -291,6 +291,12 @@
       <p class="stack">Expo, Kotlin · 112 tests</p>
       <p class="links"><a href="https://github.com/kdgbduyu28/Kanta">GitHub ↗</a></p>
     </div>
+    <div class="app">
+      <h2>3D games <span class="badge live plain">Live</span></h2>
+      <p>Habulan (folklore adventure, 36 levels), Kaskasero (Manila traffic racing) and Ya (street jobs).</p>
+      <p class="stack">Godot, GDScript · 1,300+ tests</p>
+      <p class="links"><a href="https://habulan.pages.dev">habulan.pages.dev</a></p>
+    </div>
   </div>
 
   <div class="foot">
@@ -298,7 +304,7 @@
       <h2 class="label">Skills</h2>
       <dl class="skills">
         <dt>Web &amp; frontend</dt><dd>React, TypeScript, Next.js, PWAs, Playwright</dd>
-        <dt>Mobile</dt><dd>Flutter, React Native, Expo, Kotlin, Maestro</dd>
+        <dt>Mobile</dt><dd>Flutter, React Native, Expo, Kotlin, Godot</dd>
         <dt>Backend</dt><dd>Python (FastAPI, Django), Node.js, GraphQL</dd>
         <dt>AI</dt><dd>LLM agents, tool use, RAG, evals, MCP</dd>
         <dt>Cloud &amp; tools</dt><dd>AWS Lambda, Supabase, PostgreSQL, Cloudflare, GitHub Actions, OpenTelemetry</dd>

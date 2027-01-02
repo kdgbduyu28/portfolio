@@ -8,6 +8,7 @@ device: phone
 embed: true
 screens:
   - { image: ../../assets/projects/presyo-home.png, caption: Today's prices near you, bar: '#f5f5f0' }
+  - { image: ../../assets/projects/presyo-map.png, caption: 'Price map: fuel nearby, with estimates marked ~', bar: '#f5f5f0' }
   - { image: ../../assets/projects/presyo-fuel.png, caption: Pump prices by brand, bar: '#f5f5f0' }
   - { image: ../../assets/projects/presyo-basket.png, caption: Palengke basket by market, bar: '#f5f5f0' }
   - { image: ../../assets/projects/presyo-rice.png, caption: Rice by wet market, bar: '#f5f5f0' }
@@ -32,14 +33,14 @@ highlights:
   - Star an item and get an alert in the app when its price drops below your target
   - "Compare tab: your place against a second one, including electricity and water rates side by side"
   - LRT-1, LRT-2 and MRT-3 fares between any two stations, and electricity bills from four utilities' own rates
-  - Maps of nearby wet markets with an item's price, or your whole basket's total, on each pin
+  - "A price map you can move and zoom: fuel stations, market food, your whole basket's total and LPG, cheaper pins in green, estimates marked, and prices you save yourself"
   - What your basket cost each week or month, and any price shared as an image card
   - 1,736 PSGC places and 39 geocoded wet markets, matched from messy place names like "Sta. Cruz" or "City of Cebu"
   - Updates itself twice a day with GitHub Actions, then rebuilds and redeploys; a version tag also builds the Android APK
   - "About 200 plain HTML price pages for search engines, one per product plus category lists, generated in Python with structured data and a sitemap on every deploy"
   - "No backend: everything is precomputed, and the app picks the nearest place on the device"
   - Each source runs on its own, so one government site being down doesn't stop the update
-  - 38 browser tests go through the tabs, search, alerts and failed loads, with accessibility checks, on every change
+  - 55 browser tests go through the tabs, search, alerts and failed loads, with accessibility checks, on every change
   - English and Filipino throughout, dark mode, saved preferences and a desktop layout as well as a phone layout
 stats:
   - { value: '19', label: 'data sources' }
@@ -59,7 +60,7 @@ Nobody checks five PDFs before going to the market. So the data exists, but most
 
 A Gadgets tab follows phones, tablets, Macs, consoles and games across Apple, Samsung and local resellers, with each model's price history, so you can tell a real sale from a normal price. It also shows what the same iPhone costs in the US, Japan or Singapore, and works out installments.
 
-A Compare tab puts your place next to a second one, and a map shows the nearby wet markets with an item's price, or your whole basket's total, on each pin. The app runs in English or Filipino.
+A Compare tab puts your place next to a second one, and a Map tab shows nearby fuel stations, wet markets and LPG with a price on each pin. Most fuel prices are reported per area, not per station, so those pins are marked as estimates, and you can save the price you actually saw. The app runs in English or Filipino.
 
 Each price shows where it came from and when it was last updated, so you can check it against the original report.
 

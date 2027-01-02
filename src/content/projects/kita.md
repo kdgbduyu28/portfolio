@@ -34,7 +34,7 @@ highlights:
   - 'Playwright tests open the demo in a real browser and check each page they visit for WCAG 2.1 A and AA problems with axe'
   - 'An MCP server exposes the same read-only tools to Claude Desktop or any MCP client, per-seller and under the same row-level security'
 stats:
-  - { value: '333', label: 'backend and frontend tests' }
+  - { value: '365', label: 'backend and frontend tests' }
   - { value: '30', label: 'SQL attack queries refused' }
   - { value: '6', label: 'eval sets on known answers' }
 ---
